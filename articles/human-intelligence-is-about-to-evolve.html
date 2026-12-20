@@ -672,7 +672,7 @@ a.cv-wk b svg{flex:0 0 auto;color:var(--a)}
 <div class="cv-herow">
 <p class="ar-kick"><a href="/articles/" style="color: inherit; text-decoration: none">Articles</a> &nbsp;·&nbsp; The future of work</p>
 <h1 class="cv-h1"><span class="cv-wd" style="--i: 0">Human</span> <span class="cv-wd" style="--i: 1">intelligence</span> <span class="cv-wd" style="--i: 2">is</span> <span class="cv-wd cv-fly" style="--i: 3">about</span> <span class="cv-wd cv-fly" style="--i: 4">to evolve.</span></h1>
-<div class="ar-meta"><img src="/img/cv-aneal-s.jpg" alt="" width="40" height="40"><span><b>Aneal Birdi</b></span><span>20 December 2026</span><span>11 minute read</span></div>
+<div class="ar-meta"><img src="/img/cv-aneal-s.jpg" alt="" width="40" height="40"><span><b>Aneal Birdi</b></span><span>20 December 2026</span><span>11 minute read</span><span id="ar-reads" data-service="https://cvcrm-production.up.railway.app" data-slug="human-intelligence-is-about-to-evolve" hidden></span></div>
 <div class="cv-hcta"><a href="#read" class="cv-lnk">Read the article<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></a></div>
 </div>
 </section>
@@ -813,6 +813,20 @@ void de.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(go);}
 })();
 </script>
 
+<script>
+// The reader count. The CRM keeps it: this page asks for the number, and once the article has been open and in view for
+// 15 seconds it tells the CRM it was read. Nothing is stored on this device, and if the CRM cannot be reached no count shows.
+(function(){
+var el=document.getElementById('ar-reads');if(!el||!window.fetch)return;
+var url=el.getAttribute('data-service')+'/public/article-reads',slug=el.getAttribute('data-slug'),done=false,timer;
+function show(d){if(!d||!d.ok||typeof d.reads!=='number'||d.reads<1)return;el.textContent=d.reads.toLocaleString('en-GB')+(d.reads===1?' reader':' readers');el.hidden=false;}
+function json(r){return r.ok?r.json():null;}
+fetch(url+'?slug='+encodeURIComponent(slug)).then(json).then(show).catch(function(){});
+function count(){if(done)return;done=true;fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'slug='+encodeURIComponent(slug)}).then(json).then(show).catch(function(){});}
+function arm(){clearTimeout(timer);if(!done&&document.visibilityState==='visible')timer=setTimeout(count,15000);}
+document.addEventListener('visibilitychange',arm);arm();
+})();
+</script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
