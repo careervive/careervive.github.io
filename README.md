@@ -103,3 +103,11 @@ Later on 20 December 2026: Aneal replaced the first article with a fuller one, "
 January" for "two or three weeks", "displaced" for "lost" (the report's word), and four cuts (a question, a saying, one
 clause that claimed the report's support, and the last line of the washing machine paragraph), with "I think" added to
 one line of his own reasoning.
+
+## The reader count on an article (20 December 2026)
+
+Aneal asked for a readers counter that actually works. The site is static, so the number is kept by the CRM
+(`/public/article-reads`, the same service the CV form uses). The article page asks for the number when it loads, and
+once the article has been open and in view for 15 seconds it tells the CRM it was read. One reader counts once a day.
+No cookie is set and nothing is stored on the reader's device. If the CRM cannot be reached, no count is shown. The
+count is the `ar-reads` element beside the date; a new article gets it by keeping that element with its own `data-slug`.
