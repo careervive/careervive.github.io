@@ -55,7 +55,8 @@ The site can also be served by the CRM service itself (`cvcrm-production` on Rai
 | `/webinar` | `webinar.html` | Future of Work webinar |
 | `/results`, `/about` | | Reviews, and Aneal's story |
 | `/articles/` | `articles/index.html` | The list of articles, newest first |
-| `/articles/where-the-jobs-are-going-in-2027` | `articles/where-the-jobs-are-going-in-2027.html` | The first article, 20 December 2026 |
+| `/articles/human-intelligence-is-about-to-evolve` | `articles/human-intelligence-is-about-to-evolve.html` | The article, 20 December 2026 |
+| `/articles/where-the-jobs-are-going-in-2027` | `articles/where-the-jobs-are-going-in-2027.html` | The first version's address, which forwards to the article above |
 
 Every main button on the site leads to `/cv-score#score`, which is the form.
 
@@ -93,6 +94,12 @@ Aneal asked for an Articles page and his first article, "Where the jobs are goin
 word, with one typing slip corrected ("aThe rejections"). Its figures were checked against the World Economic Forum's own
 press release for the Future of Jobs Report 2027. Articles is in the top menu, the phone menu and the footer of every page.
 
-To add an article: copy `articles/where-the-jobs-are-going-in-2027.html` to a new file name in `articles/`, change the
+To add an article: copy `articles/human-intelligence-is-about-to-evolve.html` to a new file name in `articles/`, change the
 title, description, addresses and date in the head and the words in the `ar-col` block, then add a card for it at the top
 of the list in `articles/index.html` and a line in `sitemap.xml` and `llms.txt`. The newest article goes first.
+
+Later on 20 December 2026: Aneal replaced the first article with a fuller one, "Human intelligence is about to evolve", at
+`/articles/human-intelligence-is-about-to-evolve`. The first address forwards to it. Six edits he agreed are in the text: "the days between Christmas and
+January" for "two or three weeks", "displaced" for "lost" (the report's word), and four cuts (a question, a saying, one
+clause that claimed the report's support, and the last line of the washing machine paragraph), with "I think" added to
+one line of his own reasoning.
