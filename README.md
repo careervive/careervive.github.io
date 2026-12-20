@@ -54,6 +54,8 @@ The site can also be served by the CRM service itself (`cvcrm-production` on Rai
 | `/job-search-os` | `job-search-os.html` | The platform |
 | `/webinar` | `webinar.html` | Future of Work webinar |
 | `/results`, `/about` | | Reviews, and Aneal's story |
+| `/articles/` | `articles/index.html` | The list of articles, newest first |
+| `/articles/where-the-jobs-are-going-in-2027` | `articles/where-the-jobs-are-going-in-2027.html` | The first article, 20 December 2026 |
 
 Every main button on the site leads to `/cv-score#score`, which is the form.
 
@@ -84,3 +86,13 @@ It is the same contract as the Kajabi page it replaces, so the CRM needs no chan
 ## Tested
 
 Served from this folder with `npm start` and tested in a browser at phone and desktop width: every link on every page, both menus, the scroll to the form, the animations, and the form against a stand-in for the CRM (a new send, a CV with no email, a person who already has a score, the CRM being down). No CV has been sent to the real CRM from this build.
+
+## Articles (20 December 2026)
+
+Aneal asked for an Articles page and his first article, "Where the jobs are going in 2027". The article is his text, word for
+word, with one typing slip corrected ("aThe rejections"). Its figures were checked against the World Economic Forum's own
+press release for the Future of Jobs Report 2027. Articles is in the top menu, the phone menu and the footer of every page.
+
+To add an article: copy `articles/where-the-jobs-are-going-in-2027.html` to a new file name in `articles/`, change the
+title, description, addresses and date in the head and the words in the `ar-col` block, then add a card for it at the top
+of the list in `articles/index.html` and a line in `sitemap.xml` and `llms.txt`. The newest article goes first.
