@@ -387,6 +387,7 @@ html:not(.fx) .ticks{display:none}
 .stages p{color:var(--muted);max-width:34ch}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
 .trio li{font:var(--t-head);padding-top:var(--g2);border-top:1px solid var(--line)}
+.trio p{font:var(--t-body);color:var(--muted);margin-top:var(--g1);max-width:34ch}
 /* The other ways in, at the foot of each way in: one row each, so a headline stays on one line (4.9) */
 .sibs{display:flex;flex-direction:column;gap:var(--g2)}
 .sib{flex-direction:row;align-items:center;gap:var(--g3);padding:0 var(--g3) 0 0;text-decoration:none;color:var(--cream);overflow:hidden}
@@ -519,3 +520,9 @@ html:not(.js) .bar{display:none}
 }
 @media (max-width:480px){.row>.btn,.bar .btn{flex:1 1 100%}.bar>div>div{display:none}.enq .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* A flat chart: a label, a bar and its number on one line (8.10, 5.11) */
+.bars{display:flex;flex-direction:column;gap:var(--g2);max-width:720px}
+.bars li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 2.5rem;gap:var(--g2);align-items:center}
+.bars i{display:block;height:8px;border-radius:8px;background:rgb(245 243 238 / .5);width:calc(var(--n) * 1%)}
+.bars b{font:var(--t-label);font-variant-numeric:lining-nums tabular-nums;text-align:right}
+@media (max-width:860px){.bars li{grid-template-columns:minmax(0,1fr) 2.5rem}.bars li span{grid-column:1/-1}}

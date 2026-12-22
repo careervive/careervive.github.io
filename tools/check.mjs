@@ -79,7 +79,7 @@ function voice(f, where, text) {
   if (/[\u2190-\u21ff\u203a\u00bb\u27a1\u2794]/.test(t)) fail(f, 'an arrow ' + where, t);
   if (/\p{Extended_Pictographic}/u.test(t.replace(/[\u00a9\u00ae\u2122]/g, ''))) fail(f, 'an emoji ' + where, t);
   if (/\bSTAR\b/.test(t)) fail(f, '"STAR" ' + where, t);
-  if (/\bthe AI\b(?! training)/i.test(t)) fail(f, '"the AI" ' + where, t);
+  if (/\bthe AI\b(?! (training|skills|tools))/i.test(t)) fail(f, '"the AI" ' + where, t);
   if (/\breal\b/i.test(t)) warns.push(f + ': "real" ' + where + ': check it is not there for effect: ' + t.slice(0, 90));
 }
 
