@@ -1,0 +1,86 @@
+/* The home page: the opening, the two scroll scenes, the four ways in, and who you work with. */
+
+/* Opening: Aneal steps out of the job-title box */
+.hero{min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;gap:var(--g3);padding-block:0 var(--g4);overflow:hidden}
+.stage{position:relative;flex:1;display:flex;align-items:flex-end;min-height:520px}
+.cutw{position:absolute;right:max(var(--g2),calc(50% - 560px));bottom:0;height:94%;aspect-ratio:1358/1697;z-index:1}
+.cutw img{display:block;width:100%;height:100%}
+.fx .cutw img,.fx .cutw .ring{opacity:0;transition:opacity .45s ease-out}
+.fx .cutw.lit img,.fx .cutw.lit .ring{opacity:1}
+#hc{display:none}
+.fx #hc{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ring{position:absolute;left:46%;top:27%;width:84%;aspect-ratio:1;translate:-50% -50%;z-index:-1;overflow:visible}
+.fx .ring g{transform-origin:100px 100px;animation:turn 90s linear infinite}
+.fx .ring g+g{animation-duration:140s;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.jbox{display:none}
+.fx .jbox{display:block;position:absolute;left:46%;top:44%;width:50%;height:11%;translate:-50% -50%;border:1.5px solid rgb(245 243 238 / .85);border-radius:8px;transition:opacity .5s ease-out,transform .5s ease-out}
+.fx .jbox span{position:absolute;left:0;bottom:calc(100% + 6px);font:var(--t-small);color:var(--muted);white-space:nowrap}
+.fx .jbox.open{opacity:0;transform:scale(1.14)}
+.stage .in{position:relative;z-index:2;width:100%;padding-bottom:var(--g4)}
+.herot{grid-column:1/8}
+.hero h1{max-width:none}
+.hero .lead{max-width:48ch}
+
+/* Scene one: the box opens */
+.shl{grid-column:1/6;display:flex;flex-direction:column;gap:var(--g3)}
+.shl .steps{gap:var(--g4)}
+.shl .step{display:flex;flex-direction:column;gap:var(--g2)}
+.fx .pin .shl .steps{height:17rem}
+.shiftv{grid-column:7/13}
+.fx .shift .hold>.in{align-items:center}
+.jt{display:none}
+.hires{position:absolute;left:8%;right:8%;top:12%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g1)}
+.hires li{font:var(--t-label);border:1px solid var(--edge);border-radius:999px;padding:var(--g1) var(--g2);background:var(--night);white-space:nowrap;text-align:center}
+.bridge{position:absolute;left:8%;right:8%;top:80%;height:2px;background:var(--line)}
+.bridge i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--c,1))}
+.bridge span{position:absolute;top:var(--g1);font:var(--t-small);color:var(--muted);white-space:nowrap}
+.bridge span+span{right:0}
+.fx .jt{display:flex;position:absolute;left:50%;top:44%;width:52%;height:20%;translate:-50% -50%;border:1.5px solid rgb(245 243 238 / .85);border-radius:8px;align-items:center;justify-content:center;font:var(--t-label);color:var(--muted);opacity:calc(1 - var(--b,0));transform:scale(calc(1 + var(--b,0) * .22))}
+.fx .jt::before{content:"";position:absolute;inset:-9px;border:1px solid var(--line);border-radius:14px}
+.fx .hires{display:block;inset:0}
+.fx .hires li{position:absolute;left:50%;top:44%;translate:-50% -50%;opacity:0;will-change:transform,opacity}
+
+/* The future job market, on the horizon */
+.future{min-height:0;padding-block:var(--g5) 30svh}
+.future .arc{top:calc(100% - 20svh)}
+
+/* Scene two: one method, three stages */
+.method .st-t h3{margin-top:0}
+.fanw{position:absolute;inset:0}
+.fan{position:absolute;inset:0;width:100%;height:100%}
+.fan path{fill:none;stroke:rgb(245 243 238 / .42);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--l,1))}
+.fan .pick{stroke:var(--accent);stroke-width:2.5}
+.fx .fan .pick:not(.hl){stroke:rgb(245 243 238 / .42);stroke-width:1.5}
+.fan circle{fill:var(--cream)}
+.fanw span{position:absolute;font:var(--t-label);white-space:nowrap}
+.fanw span.m{color:var(--muted)}
+.fanw small{display:block;font:var(--t-small);color:var(--muted)}
+.fx .fanw [data-at]{opacity:0;transition:opacity .28s ease-out}
+.fx .fanw [data-at].hl{opacity:1}
+
+/* The app's card: what happens, in order */
+.way4.big h3{font:var(--t-title)}
+.order{display:flex;flex-direction:column;counter-reset:o;margin-top:var(--g1)}
+.order li{counter-increment:o;position:relative;padding:0 0 var(--g2) var(--g4);color:var(--cream)}
+.order li::before{content:counter(o);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font:var(--t-label);background:var(--navy)}
+.order li::after{content:"";position:absolute;left:14px;top:28px;bottom:2px;width:1px;background:var(--edge)}
+.order li:last-child{padding-bottom:0}.order li:last-child::after{display:none}
+
+/* Who you work with */
+.me-pic{grid-column:1/6}
+.me-pic img{display:block;width:100%;height:auto;border-radius:24px}
+.me-t{grid-column:7/13;display:flex;flex-direction:column;gap:var(--g3);align-self:center}
+.me-t blockquote p{font:var(--t-title);max-width:20ch}
+
+@media (max-width:860px){
+  .hero{padding-block:0 var(--g3)}
+  .stage{display:block;min-height:0;padding-top:calc(34svh + var(--g2))}
+  .cutw{top:var(--g1);bottom:auto;height:34svh;right:var(--g2)}
+  .stage .in{padding-bottom:0}
+  .fx .pin .shl .steps{height:13.5rem}
+  .hires li{font:var(--t-small);font-weight:700;padding:6px 10px}
+  .fx .shift .hold>.in{align-content:start;gap:var(--g2)}
+  .shl{gap:var(--g2)}
+  .me-pic img{max-width:320px}
+}
