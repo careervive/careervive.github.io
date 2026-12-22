@@ -34,6 +34,14 @@ const LEGAL = {
   'privacy.html': '94572b12e766ac82b8ba7bc3452b0a5ee7864a2e5b523d2d3b6ee24d9aa78444',
   'terms.html': 'b552fd52af871f4243be16cb7a06b43fb77398f6c04a1503ad86cf78163b5735',
 };
+/* Blocks carried over from the live site as they are, each held to its fingerprint. The CRM reads the CV form's fields
+   by name and the form's script decides what a visitor is told, so neither changes without Aneal's yes; the script on
+   the page after it counts the one Meta Lead and plays his film. In the page each block sits between
+   <!-- kept:NAME --> and <!-- /kept:NAME -->. tools/form.mjs proves the same thing by driving the form in a browser. */
+const KEPT = {
+  'cv-score.html': { form: '469590c2a86a539d174795d1b22bdabf6ffd7d0ad3082ee2ad6dc78ec53fb542', 'form-script': '08e150be89aeedce8689a7877084101474e3660ba1debb339b8e48459e09d904' },
+  'cv-score-introduction.html': { 'after-script': '6c353afc5921200408222b436d9f1acbfc4e53d4ac7bcd882d7a466e3c9c9c7b' },
+};
 const ENTRIES = ['home', 'app', 'coaching', 'rise', 'reposition', 'build', 'one-to-one', 'training', 'programmes', 'cv-score', 'thanks', 'results', 'about', 'articles', 'legal', 'other'];
 const HASH_OK = new Set(['/programmes#own']);           // read by the page's script, not an element on the page
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
@@ -150,6 +158,12 @@ for (const f of pages) {
   for (const t of texts) if (!t.verbatim) { const m = /(?:^|[.] )([A-Z][^.?]{2,26}[.]) ([A-Z][^.?]{2,26}[.])(?: |$)/.exec(t.text.replace(/\s+/g, ' ')); if (m && m[1].split(' ').length <= 4 && m[2].split(' ').length <= 4) warns.push(f + ': 7.3 two clipped sentences in a row: ' + m[0].trim()); }
   for (const t of texts) if (!t.verbatim) voice(f, 'in the words on the page', t.text);
 
+  for (const [name, want] of Object.entries(KEPT[f] || {})) {
+    const m = new RegExp('<!-- kept:' + name + ' -->([\\s\\S]*?)<!-- /kept:' + name + ' -->').exec(html);
+    if (!m) { fail(f, 'the block kept from the live site was not found: ' + name); continue; }
+    const inner = m[1].trim().replace(/^<script>/, '').replace(/<\/script>$/, ''), sum = createHash('sha256').update(inner).digest('hex');
+    if (sum !== want) fail(f, 'a block that must stay as it is on the live site has changed (' + name + ')', sum);
+  }
   if (LEGAL[f]) {
     const m = /<div[^>]*\bdata-legal\b[^>]*>[\s\S]*?<!-- \/legal -->/.exec(html);
     if (!m) fail(f, 'the legal text block (data-legal ... <!-- /legal -->) was not found');

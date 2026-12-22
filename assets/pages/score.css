@@ -1,0 +1,93 @@
+/* The free CV score page (/cv-score) and the page after it (/cv-score-introduction).
+   The form's own markup and script are the live ones, untouched. These styles dress the classes they use. */
+.shero{min-height:min(92svh,900px);display:flex;align-items:center;overflow:hidden;padding-block:var(--g5) var(--g4)}
+.shero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(5 8 13 / .55),rgb(5 8 13 / .35) 35%,var(--night) 96%),linear-gradient(90deg,rgb(5 8 13 / .86),rgb(5 8 13 / .6) 55%,rgb(5 8 13 / .45))}
+.shero .in{position:relative;z-index:1;width:100%}
+.sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--g5);row-gap:var(--g3);grid-template-areas:"head card" "pts card" "say card";align-items:start}
+.sgrid .sh{grid-area:head;display:flex;flex-direction:column;gap:var(--g2)}
+.sgrid .sp{grid-area:pts}
+.sgrid .sc{grid-area:card}
+.sgrid .ss{grid-area:say;align-self:start}
+.sgrid h1{max-width:16ch}
+.sgrid .ticklist li{color:var(--cream)}
+
+.cvs-card{position:relative;background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid var(--accent);border-radius:24px;padding:var(--g3)}
+.cvs-card form{display:flex;flex-direction:column;gap:var(--g2)}
+.cvs-anchor{position:absolute;top:-110px}
+.cvs-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.cvs-drop{display:flex;align-items:center;gap:var(--g2);min-height:80px;padding:var(--g2);border:1.5px dashed rgb(245 243 238 / .6);border-radius:16px;cursor:pointer}
+.cvs-drop:hover,.cvs-drop.cvs-over{border-color:var(--cream);background:rgb(245 243 238 / .06)}
+.cvs-drop.cvs-has{border-style:solid}
+.cvs-file:focus-visible+.cvs-drop{outline:2px solid var(--accent);outline-offset:3px}
+.cvs-ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--night);display:grid;place-items:center}
+.cvs-ic .t,.cvs-has .cvs-ic .a{display:none}
+.cvs-has .cvs-ic .t{display:block}
+.cvs-dt{display:flex;flex-direction:column;min-width:0}
+.cvs-dm{font:var(--t-head);overflow-wrap:anywhere}
+.cvs-ds,.cvs-small,.cvs-later-h{font:var(--t-small);color:var(--muted)}
+.cvs-small a{color:var(--cream);text-underline-offset:.2em}
+.cvs-err{color:var(--cream);font:var(--t-label);border:1px solid var(--cream);border-radius:8px;padding:var(--g1) var(--g2)}
+.cvs-rest{display:flex;flex-direction:column;gap:var(--g1)}
+.cvs-l{font:var(--t-label);margin-top:var(--g1)}
+.cvs-card textarea,.cvs-card input[type=text],.cvs-card input[type=email]{font:var(--t-body);color:var(--cream);background:rgb(5 8 13 / .45);border:1px solid var(--edge);border-radius:8px;min-height:48px;padding:12px var(--g2);width:100%;resize:none;display:block}
+.cvs-card ::placeholder{color:var(--muted);opacity:1}
+.cvs-check{display:flex;gap:var(--g2);align-items:flex-start;min-height:44px;padding-block:var(--g1);cursor:pointer}
+.cvs-check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}
+.cvs-check small{display:block;font:var(--t-small);color:var(--muted)}
+.cvs-more{border-block:1px solid var(--line)}
+.cvs-more[open]{padding-bottom:var(--g2)}
+.cvs-more summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;font:var(--t-label);list-style:none}
+.cvs-more summary::-webkit-details-marker{display:none}
+.cvs-more[open] summary svg{transform:rotate(180deg)}
+.cvs-more .cvs-l{display:block;margin:var(--g2) 0 var(--g1)}
+.cvs-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cvs-submit{font:var(--t-label);background:var(--accent);color:var(--night);border:0;border-radius:999px;min-height:48px;padding:12px 24px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;margin-top:var(--g1);transition:transform .15s ease-out}
+.cvs-submit:active{transform:scale(.97)}
+.cvs-submit[disabled]{opacity:.6;cursor:default}
+.cvs-later{margin-top:var(--g2);border-top:1px solid var(--line);padding-top:var(--g1)}
+.cvs-later-open{background:none;border:0;color:var(--cream);font:var(--t-body);min-height:44px;cursor:pointer;text-align:left;padding:0}
+.cvs-later-open b{text-decoration:underline;text-underline-offset:.2em}
+#cv-later-form{display:flex;flex-direction:column;gap:var(--g1);margin-top:var(--g1)}
+.cvs-done{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
+.cvs-done img{width:76px;height:76px;border-radius:50%}
+.cvs-done h3{font:var(--t-head)}
+.cvs-done>div{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
+
+/* The invented example: a dial and two bars */
+.cvs-sample{max-width:720px}
+.dialrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--g4);align-items:center}
+.dial{position:relative;width:168px;height:168px}
+.cvs-dial{width:100%;height:100%;transform:rotate(-90deg)}
+.cvs-dial circle{fill:none;stroke-width:9;stroke:var(--line)}
+.cvs-dial circle+circle{stroke:var(--cream);stroke-linecap:round}
+.dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial b{font:var(--t-display);font-variant-numeric:lining-nums tabular-nums}
+.dial span{font:var(--t-small);color:var(--muted)}
+.mk{display:flex;flex-direction:column;gap:var(--g1)}
+.mk+.mk{margin-top:var(--g3)}
+.mk>div{display:flex;justify-content:space-between;gap:var(--g2);font:var(--t-label);font-variant-numeric:lining-nums tabular-nums}
+.mk i{display:block;height:8px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.mk i::after{content:"";position:absolute;inset:0;width:calc(var(--n) * 1%);background:var(--cream);border-radius:8px}
+.mk small{font:var(--t-small);color:var(--muted)}
+
+/* The page after the form: Aneal's film */
+.cvs-video{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--raised)}
+.cvs-video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.6}
+.cvs-video video,.cvs-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--night);z-index:2}
+.cvs-vtext{position:absolute;left:var(--g3);bottom:var(--g3);right:96px;font:var(--t-title);text-wrap:balance}
+.cvs-play{position:absolute;right:var(--g3);bottom:var(--g3);width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:var(--night);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease-out}
+.cvs-play:active{transform:scale(.97)}
+.grp3{display:flex;flex-direction:column;gap:var(--g4)}
+.grp3 h3{font:var(--t-head);margin-bottom:var(--g2)}
+
+@media (max-width:860px){
+  .shero{min-height:0;padding-block:var(--g4)}
+  .sgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "pts" "say"}
+  .dialrow{grid-template-columns:minmax(0,1fr)}
+  .cvs-vtext{right:var(--g3);bottom:96px}
+  .thanks{padding-block:var(--g3) var(--g2)}
+  .thanks .stack{gap:var(--g1)}
+  .cvs-video{aspect-ratio:4/3}
+}
+/* A WhatsApp message keeps the first name the live page gives it, over the line that says where it came from */
+.grp3 footer b{display:block;color:var(--cream);font:var(--t-label)}

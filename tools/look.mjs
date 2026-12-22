@@ -24,11 +24,11 @@
  *
  * It needs Playwright and its Chromium. It serves the site itself, on this machine only, and sends nothing anywhere.
  */
-import http from 'node:http';
-import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { root, sitePages } from './shell.mjs';
+import { sitePages } from './shell.mjs';
+import { serve, CRM } from './serve.mjs';
 
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch (e) { console.log('FAILED: Playwright is not installed here, so nothing was looked at.'); process.exit(1); }
@@ -38,18 +38,7 @@ const urlOf = f => f === 'index.html' ? '/' : f.endsWith('/index.html') ? '/' + 
 const PAGES = arg('pages') ? arg('pages').split(',') : sitePages().map(urlOf);
 const SHOTS = arg('shots'); if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const SIZES = [[360, 640], [768, 1024], [1440, 900]];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
-
-const server = http.createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  for (const t of p.endsWith('/') ? [p + 'index.html'] : [p, p + '.html', p + '/index.html']) {
-    const f = join(root, t);
-    if (f.startsWith(root) && existsSync(f) && statSync(f).isFile()) { res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); return res.end(readFileSync(f)); }
-  }
-  res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }); res.end(existsSync(join(root, '404.html')) ? readFileSync(join(root, '404.html')) : 'Not found');
-});
-await new Promise(r => server.listen(0, '127.0.0.1', r));
-const base = 'http://127.0.0.1:' + server.address().port;
+const { base, close } = await serve();
 
 /* ---------- What runs inside the page ---------- */
 const install = () => {
@@ -127,7 +116,7 @@ const install = () => {
     },
     focused() {
       const at = document.activeElement; if (!at || at === document.body || at === document.documentElement) return null;
-      const e = at.matches('input[type=radio],input[type=checkbox]') && at.closest('label') || at;   // a choice is shown by its label
+      const e = at.matches('input[type=radio],input[type=checkbox],input[type=file]') && (at.closest('label') || (at.id && document.querySelector('label[for="' + at.id + '"]'))) || at;   // a choice, or a file, is shown by its label
       const cs = getComputedStyle(e), r = e.getBoundingClientRect();
       const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || !!e.closest('.money');
       return { k: at.getAttribute('data-k'), label: label(e), ring, shown: shown(e), inView: inView(r, .5), group: at.type === 'radio' ? at.name : '', y: scrollY };
@@ -164,7 +153,10 @@ const lab = await (await browser.newContext()).newPage();
 
 async function open(url, w, h, opts) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts });
-  await ctx.route(u => !u.href.startsWith(base) && !u.href.startsWith('data:') && !u.href.startsWith('blob:'), r => { fail(url, w, '16.1 the page asks another site for something', new URL(r.request().url()).host); return r.abort(); });
+  await ctx.route(u => !u.href.startsWith(base) && !u.href.startsWith('data:') && !u.href.startsWith('blob:'), r => {
+    if (r.request().url().startsWith(CRM + '/')) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"reads":12}' });   // a stand-in: the CRM itself is never reached
+    fail(url, w, '16.1 the page asks another site for something', new URL(r.request().url()).host); return r.abort();
+  });
   if (opts.javaScriptEnabled !== false) await ctx.addInitScript(() => {
     try { localStorage.setItem('cv-cookie-choice', JSON.stringify({ choice: 'reject', at: Date.now() })); } catch (e) {}
     window.__cls = 0; try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
@@ -185,7 +177,7 @@ async function moving(url, [w, h]) {
   const { ctx, page } = await open(url, w, h, { hasTouch: w < 800 });
   await settle(page);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, (url === '/' ? 'home' : url.replace(/^\/|\/$/g, '').replace(/\//g, '-')) + '-' + w + '.png') });
-  const top = await page.evaluate(() => ({ cls: window.__cls, fonts: ['PT Serif', 'Lato'].filter(f => !document.fonts.check('16px "' + f + '"')), main: [...document.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost)')].some(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert],[hidden]'); }) }));
+  const top = await page.evaluate(() => ({ cls: window.__cls, fonts: ['PT Serif', 'Lato'].filter(f => !document.fonts.check('16px "' + f + '"')), main: [...document.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost),.cvs-drop,.cvs-play')].some(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert],[hidden]'); }) }));
   if (top.cls > .05) fail(url, w, '11.4 the page jumps as it loads', 'a shift of ' + top.cls.toFixed(3));
   if (top.fonts.length) fail(url, w, '16.1 a font did not load', top.fonts.join(', '));
   if (w < 500 && !top.main) fail(url, w, '1.2 on a phone the main button is not on the first screen');
@@ -286,6 +278,6 @@ for (const url of PAGES) {
   ]);
   console.log('looked at ' + url);
 }
-await browser.close(); server.close();
+await browser.close(); close();
 if (fails.size) { console.log('FAILED (' + fails.size + '):'); for (const [k, ws] of [...fails].sort()) console.log('  ' + k + '  [at ' + [...ws].sort((a, b) => a - b).join(', ') + ']'); process.exit(1); }
 console.log('RESULT: ALL PASS (' + PAGES.length + ' pages at ' + SIZES.map(s => s[0]).join(', ') + ' wide)');
