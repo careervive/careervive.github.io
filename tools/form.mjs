@@ -11,6 +11,8 @@
  *   - what the page does with each reply the CRM can give;
  *   - on the page after it, that Meta's Lead is counted once, and only for someone the form has just sent there,
  *     and that the film plays in the page.
+ *   - the cookie choice (consent.js, which the Privacy Notice describes): nothing is asked of Meta before Accept,
+ *     Accept and Reject are the same size, the choice is kept, and the footer's Cookies link opens it again.
  *
  * It needs Playwright and its Chromium.
  */
@@ -217,6 +219,41 @@ for (const [body, want] of [[{ detail: 'That file is over 10 MB. Please send a s
   await ctx.close();
 }
 
+/* 13. The cookie choice, on a phone and a laptop. Meta is stood in for: nothing reaches it from here. */
+for (const [w, h] of [[360, 640], [1280, 900]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  const meta = [];
+  await ctx.route(u => !u.href.startsWith(base) && !u.href.startsWith('data:'), r => {
+    const u = r.request().url();
+    if (/^https:\/\/connect\.facebook\.net\//.test(u)) { meta.push(u); return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); }
+    if (u.startsWith(CRM + '/')) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' });
+    fails.push('the page asked another site for something: ' + new URL(u).host); return r.abort();
+  });
+  const page = await ctx.newPage(); await page.goto(base + '/', { waitUntil: 'load' }); await page.waitForTimeout(400);
+  const at = ' (at ' + w + ' wide)';
+  const first = await page.evaluate(() => { const b = document.querySelector('.cv-cookie'); if (!b) return null; const r = b.getBoundingClientRect(), k = [...b.querySelectorAll('button')].map(x => { const q = x.getBoundingClientRect(); return [x.textContent, Math.round(q.width), Math.round(q.height), getComputedStyle(x).backgroundColor]; }); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { text: b.querySelector('p').textContent, link: b.querySelector('a').getAttribute('href'), k, inside: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.top >= 0, onTop: !!top && b.contains(top), fbq: typeof window.fbq }; });
+  ok(!!first, 'on a first visit the cookie choice is shown' + at);
+  if (first) {
+    same([first.text, first.link], ['We use cookies to see how our adverts are doing. You can read more in our Privacy Notice', '/privacy'], 'its words and its link to the Privacy Notice' + at);
+    same(first.k.map(x => x[0]), ['Accept', 'Reject'], 'it offers Accept and Reject' + at);
+    ok(first.k.length === 2 && first.k[0][1] === first.k[1][1] && first.k[0][2] === first.k[1][2] && first.k[0][3] === first.k[1][3] && first.k[0][2] >= 44, 'the two buttons are the same size and colour, and big enough to tap' + at, JSON.stringify(first.k));
+    ok(first.inside && first.onTop, 'it sits inside the screen, on top of everything else' + at);
+    same([first.fbq, meta.length], ['undefined', 0], 'before a choice nothing of Meta\'s is loaded' + at);
+  }
+  await page.click('.cv-cookie button:nth-of-type(2)'); await page.waitForTimeout(300);
+  same(await page.evaluate(() => [!!document.querySelector('.cv-cookie'), (JSON.parse(localStorage.getItem('cv-cookie-choice') || '{}')).choice, typeof window.fbq]), [false, 'reject', 'undefined'], 'Reject closes it, is remembered, and loads nothing' + at);
+  await page.goto(base + '/about', { waitUntil: 'load' }); await page.waitForTimeout(400);
+  same([await page.evaluate(() => !!document.querySelector('.cv-cookie')), meta.length], [false, 0], 'on the next page it is not asked again, and still nothing of Meta\'s is loaded' + at);
+  const link = await page.evaluate(() => { const a = document.querySelector('.cv-flegal [data-cookie-choice]'); if (!a) return null; a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); return [a.textContent, Math.round(r.height) >= 44]; });
+  same(link, ['Cookies', true], 'the foot of the page has a Cookies link, big enough to tap' + at);
+  await page.click('.cv-flegal [data-cookie-choice]'); await page.waitForTimeout(200);
+  ok(await page.evaluate(() => !!document.querySelector('.cv-cookie')), 'the Cookies link opens the choice again' + at);
+  await page.click('.cv-cookie button:nth-of-type(1)'); await page.waitForTimeout(500);
+  same(await page.evaluate(() => [!!document.querySelector('.cv-cookie'), (JSON.parse(localStorage.getItem('cv-cookie-choice') || '{}')).choice, typeof window.fbq]), [false, 'accept', 'function'], 'Accept closes it, is remembered, and only then is the pixel loaded' + at);
+  same(meta.length, 1, 'Accept asks Meta for its script once' + at);
+  await ctx.close();
+}
+
 await browser.close(); close();
 if (fails.length) { console.log('FAILED (' + fails.length + ' of ' + checks + '):'); for (const f of fails) console.log('  ' + f); process.exit(1); }
-console.log('RESULT: ALL PASS (' + checks + ' checks on the CV score form and the page after it)');
+console.log('RESULT: ALL PASS (' + checks + ' checks on the CV score form, the page after it and the cookie choice)');

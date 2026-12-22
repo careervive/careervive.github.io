@@ -19,6 +19,7 @@
  *         a picture of the page with its words taken out, so a photograph or a fade behind the words counts;
  *   15.2  the Tab key cannot reach a control, reaches one you cannot see, or shows no outline on it;
  *   15.5  with "reduce motion" on, anything still moves, or any words can only be seen by moving;
+ *         words are underlined that are not a link or a button;
  *   16.1  the menu does not open, a picture or a font does not load, the page logs an error, or it asks another
  *         site for anything;
  *         and, with scripts switched off, any words are hidden or there is no main button.
@@ -83,6 +84,16 @@ const install = () => {
         const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
         let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden') { o = 0; break; } o *= +cs.opacity; }
         if (o < .5) out.push(label(e));
+      }
+      return out;
+    },
+    // Words underlined that are not a link or a button: an underline is how this site says "you can press this".
+    falseLinks() {
+      const out = [];
+      for (const e of document.querySelectorAll('body *')) {
+        if (!getComputedStyle(e).textDecorationLine.includes('underline') || e.closest('a,button,summary,label,[aria-hidden="true"],[hidden]')) continue;
+        const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || !e.textContent.trim()) continue;
+        out.push(label(e));
       }
       return out;
     },
@@ -239,6 +250,7 @@ async function still(url, [w, h]) {
   for (const y of ys) { await page.evaluate(v => scrollTo(0, v), y); await page.waitForTimeout(40); }   // so every picture has loaded
   await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
   for (const t of await page.evaluate(() => __look.unseen())) fail(url, w, '15.5 with "reduce motion" on, words that cannot be seen', t);
+  for (const t of await page.evaluate(() => __look.falseLinks())) fail(url, w, 'words are underlined that cannot be pressed', t);
   // The top bar and the fixed bar lie over the page, so the page is measured with them out of the way, and they are
   // measured after it, at the last stop.
   const over = await page.addStyleTag({ content: '#hd,#bar{visibility:hidden!important}' }), ys2 = await stops(page, h);

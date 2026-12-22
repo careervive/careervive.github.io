@@ -79,16 +79,17 @@ address it names in four places.
 
 ## The checks
 
-Run all four before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
+Run all five before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
 
 ```
 node tools/check.mjs     # the files: shared blocks, links, the kept form, the legal words, the voice rules, the style rules
 node tools/prices.mjs    # the prices: the price file against the app's own list, and the rule for the date
-node tools/form.mjs      # the CV score form, driven in a browser against a stand-in for the CRM
+node tools/form.mjs      # the CV score form and the cookie choice, driven in a browser against a stand-in for the CRM
+node tools/builder.mjs   # the Programmes page: every programme and every amount adds up, and the message to Aneal is right
 node tools/look.mjs      # every page on a phone, a tablet and a laptop: contrast, tap sizes, the keyboard, less movement
 ```
 
-`npm test` runs the four in that order. `form.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
+`npm test` runs the five in that order. `form.mjs`, `builder.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
 site on your own computer and answer for the CRM themselves, so nothing is sent anywhere. `look.mjs` takes about a
 minute a page; `node tools/look.mjs --pages /,/programmes` looks at only those.
 
@@ -113,7 +114,7 @@ It is the same contract as the Kajabi page it first replaced, so the CRM needs n
 - Before moving on, the page stores `cvs-score-page` and `cvs-sent` in the tab's session storage. The next page uses `cvs-sent` to count one Meta Lead, and only if the Meta pixel (`fbq`) is on the page.
 - The CRM answers only the web addresses on its allowed list (`CVA_CORS_ORIGINS`). A copy of the site on any other address cannot send a CV or show a reader count.
 
-`node tools/form.mjs` proves all of this in a browser, with 57 checks. No CV is ever sent to the real CRM by a check.
+`node tools/form.mjs` proves all of this in a browser, and the cookie choice with it (81 checks). No CV is ever sent to the real CRM by a check.
 
 ## Counting where people come in (switched off)
 
