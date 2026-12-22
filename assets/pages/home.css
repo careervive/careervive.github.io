@@ -1,25 +1,10 @@
 /* The home page: the opening, the two scroll scenes, the four ways in, and who you work with. */
 
-/* Opening: Aneal steps out of the job-title box */
-.hero{min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;gap:var(--g3);padding-block:0 var(--g4);overflow:hidden}
-.stage{position:relative;flex:1;display:flex;align-items:flex-end;min-height:520px}
-.cutw{position:absolute;right:max(var(--g2),calc(50% - 560px));bottom:0;height:94%;aspect-ratio:1358/1697;z-index:1}
-.cutw img{display:block;width:100%;height:100%}
-.fx .cutw img,.fx .cutw .ring{opacity:0;transition:opacity .45s ease-out}
-.fx .cutw.lit img,.fx .cutw.lit .ring{opacity:1}
-#hc{display:none}
-.fx #hc{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.ring{position:absolute;left:46%;top:27%;width:84%;aspect-ratio:1;translate:-50% -50%;z-index:-1;overflow:visible}
-.fx .ring g{transform-origin:100px 100px;animation:turn 90s linear infinite}
-.fx .ring g+g{animation-duration:140s;animation-direction:reverse}
-@keyframes turn{to{transform:rotate(360deg)}}
+/* Opening: Aneal steps out of the job-title box (the portrait opening itself is in site.css) */
 .jbox{display:none}
 .fx .jbox{display:block;position:absolute;left:46%;top:44%;width:50%;height:11%;translate:-50% -50%;border:1.5px solid rgb(245 243 238 / .85);border-radius:8px;transition:opacity .5s ease-out,transform .5s ease-out}
 .fx .jbox span{position:absolute;left:0;bottom:calc(100% + 6px);font:var(--t-small);color:var(--muted);white-space:nowrap}
 .fx .jbox.open{opacity:0;transform:scale(1.14)}
-.stage .in{position:relative;z-index:2;width:100%;padding-bottom:var(--g4)}
-.herot{grid-column:1/8}
-.hero h1{max-width:none}
 .hero .lead{max-width:48ch}
 
 /* Scene one: the box opens */
@@ -74,10 +59,6 @@
 .me-t blockquote p{font:var(--t-title);max-width:20ch}
 
 @media (max-width:860px){
-  .hero{padding-block:0 var(--g3)}
-  .stage{display:block;min-height:0;padding-top:calc(34svh + var(--g2))}
-  .cutw{top:var(--g1);bottom:auto;height:34svh;right:var(--g2)}
-  .stage .in{padding-bottom:0}
   .fx .pin .shl .steps{height:13.5rem}
   .hires li{font:var(--t-small);font-weight:700;padding:6px 10px}
   .fx .shift .hold>.in{align-content:start;gap:var(--g2)}

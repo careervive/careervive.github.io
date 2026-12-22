@@ -213,8 +213,17 @@
     });
   }
 
+  // The accent as "r,g,b", read from the page's styles so a canvas draws in the same colour as everything else.
+  const accent = () => { const m = /^#([0-9a-f]{6})$/i.exec(getComputedStyle(html).getPropertyValue('--accent').trim()); if (!m) return '158,199,224'; const n = parseInt(m[1], 16); return (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255); };
+
   /* ---------- Aneal, as points of light ---------- */
   const PT = () => W.CV_PT || null;
+  // One point in seven is an orb in the accent, a little larger and brighter than the cream points around it.
+  const CREAM = '#F5F3EE', GOLD = 'rgb(' + accent() + ')', isGold = n => n % 7 === 2;
+  const dot = (c, x, y, b, d, gold, k) => {
+    if (!gold) { const z = (1.2 + b * 1.4) * d; c.globalAlpha = (.2 + b * .8) * k; c.fillRect(x, y, z, z); return; }
+    c.globalAlpha = (.55 + b * .45) * k; c.beginPath(); c.arc(x, y, (1.1 + b * 1.2) * d, 0, 6.2832); c.fill();
+  };
   const SEED = n => Float32Array.from({ length: n * 2 }, (_, k) => { const x = Math.sin(k * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); });
 
   // The opening: points of light leave `from` (the name behind him, or the box) and settle into the photo, once.
@@ -230,14 +239,18 @@
       if (done) return; if (!t0) t0 = t;
       const a = clamp((t - t0 - HOLD) / D), r = hc.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
       if (hc.width !== w || hc.height !== h) { hc.width = w; hc.height = h; }
-      c.clearRect(0, 0, w, h); c.fillStyle = '#F5F3EE';
+      c.clearRect(0, 0, w, h);
       const q = img.getBoundingClientRect(), s = o.from.getBoundingClientRect(), ox = (q.left - r.left) * d, oy = (q.top - r.top) * d, iw = q.width * d, ih = q.height * d;
       const sx = (s.left - r.left) * d, sy = (s.top - r.top) * d, sw = s.width * d, sh = s.height * d, fade = 1 - clamp((a - .8) / .2), step = w < 900 ? 2 : 1, born = clamp((t - t0) / 260);
-      for (let n = 0; n < PN; n += step) {
-        const tx = ox + pt[n * 3] / 255 * iw, ty = oy + pt[n * 3 + 1] / 255 * ih, b = pt[n * 3 + 2] / 9, s1 = seed[n * 2], s2 = seed[n * 2 + 1];
-        const l = clamp((a - s2 * .4) / .5), e = 1 - Math.pow(1 - l, 3), fr = (s1 * 7.13 + s2 * 3.7) % 1;
-        const x0 = o.inside ? sx + s1 * sw : s1 * w, y0 = o.inside ? sy + fr * sh : sy + sh * (.2 + .6 * fr), z = (1.2 + b * 1.4) * d;
-        c.globalAlpha = (.2 + b * .8) * fade * born; c.fillRect(x0 + (tx - x0) * e, y0 + (ty - y0) * e, z, z);
+      for (let gold = 0; gold < 2; gold++) {   // cream points first, then the orbs in the accent over them
+        c.fillStyle = gold ? GOLD : CREAM;
+        for (let n = 0; n < PN; n += step) {
+          if (isGold(n) !== !!gold) continue;
+          const tx = ox + pt[n * 3] / 255 * iw, ty = oy + pt[n * 3 + 1] / 255 * ih, b = pt[n * 3 + 2] / 9, s1 = seed[n * 2], s2 = seed[n * 2 + 1];
+          const l = clamp((a - s2 * .4) / .5), e = 1 - Math.pow(1 - l, 3), fr = (s1 * 7.13 + s2 * 3.7) % 1;
+          const x0 = o.inside ? sx + s1 * sw : s1 * w, y0 = o.inside ? sy + fr * sh : sy + sh * (.2 + .6 * fr);
+          dot(c, x0 + (tx - x0) * e, y0 + (ty - y0) * e, b, d, gold, fade * born);
+        }
       }
       if (a > 0 && o.start) { o.start(); o.start = null; }
       if (a > .7) box.classList.add('lit');
@@ -256,11 +269,14 @@
       const lineY = (u, k, ph, h) => { const amp = h * (.1 + k * .022); return h * (.2 + k * .1) + Math.sin(u * 5 + ph) * amp + Math.sin(u * 11 - ph * 1.6) * amp * .25; };
       onFrame(() => { if (!near(el)) return; const r = el.getBoundingClientRect(); asm = pt ? clamp((innerHeight * .95 - r.top) / (innerHeight * 1.15)) : 1; me.style.opacity = clamp((asm - .72) / .28); ribP = pinned(el); });
       function points(t, r, w, h, d) {
-        if (dirty) { c2.clearRect(0, 0, w, h); dirty = false; } if (!pt || asm <= 0 || asm >= 1) return; dirty = true; c2.fillStyle = '#F5F3EE'; const step = w < 900 ? 2 : 1;
+        if (dirty) { c2.clearRect(0, 0, w, h); dirty = false; } if (!pt || asm <= 0 || asm >= 1) return; dirty = true; const step = w < 900 ? 2 : 1;
         const q = me.getBoundingClientRect(), ox = (q.left - r.left) * d, oy = (q.top - r.top) * d, iw = q.width * d, ih = q.height * d, fade = 1 - clamp((asm - .8) / .2);
-        for (let n = 0; n < PN; n += step) { const tx = ox + pt[n * 3] / 255 * iw, ty = oy + pt[n * 3 + 1] / 255 * ih, b = pt[n * 3 + 2] / 9, s1 = seed[n * 2], s2 = seed[n * 2 + 1];
-          const l = clamp((asm - s2 * .35) / .5), e = 1 - Math.pow(1 - l, 3), k = n % 7, u = s1 * 1.3 - .15, x0 = u * w, y0 = lineY(u, k, t * .00035 + ribP * 5 + k * .55, h) + (s2 - .5) * 10 * d;
-          c2.globalAlpha = (.2 + b * .8) * fade * clamp(asm * 6); c2.fillRect(x0 + (tx - x0) * e, y0 + (ty - y0) * e, (1.2 + b * 1.4) * d, (1.2 + b * 1.4) * d); }
+        // The points that ride in on the yellow flight path (k === 2, the same one in seven) are the orbs in the accent.
+        for (let gold = 0; gold < 2; gold++) { c2.fillStyle = gold ? GOLD : CREAM;
+          for (let n = 0; n < PN; n += step) { if (isGold(n) !== !!gold) continue;
+            const tx = ox + pt[n * 3] / 255 * iw, ty = oy + pt[n * 3 + 1] / 255 * ih, b = pt[n * 3 + 2] / 9, s1 = seed[n * 2], s2 = seed[n * 2 + 1];
+            const l = clamp((asm - s2 * .35) / .5), e = 1 - Math.pow(1 - l, 3), k = n % 7, u = s1 * 1.3 - .15, x0 = u * w, y0 = lineY(u, k, t * .00035 + ribP * 5 + k * .55, h) + (s2 - .5) * 10 * d;
+            dot(c2, x0 + (tx - x0) * e, y0 + (ty - y0) * e, b, d, gold, fade * clamp(asm * 6)); } }
       }
       function ribbon(t) {
         if (!live) return;
@@ -269,7 +285,7 @@
         cx.clearRect(0, 0, w, h); cx.lineCap = 'round';
         for (let k = 0; k < 7; k++) { const ph = t * .00035 + ribP * 5 + k * .55, main = k === 2; cx.beginPath();
           for (let x = -20; x <= w + 20; x += 14) { const y = lineY(x / w, k, ph, h); x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
-          const g = cx.createLinearGradient(0, 0, w, 0), col = main ? '158,199,224' : '245,243,238'; g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(.5, 'rgba(' + col + ',' + (main ? .95 : .34 - k * .03) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+          const g = cx.createLinearGradient(0, 0, w, 0), col = main ? accent() : '245,243,238'; g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(.5, 'rgba(' + col + ',' + (main ? .95 : .34 - k * .03) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
           cx.strokeStyle = g;   // a wide faint pass under a thin bright one reads as light, without a blur
           if (main) { cx.globalAlpha = .1; cx.lineWidth = 30 * d; cx.stroke(); cx.globalAlpha = .18; cx.lineWidth = 14 * d; cx.stroke(); } else { cx.globalAlpha = .25; cx.lineWidth = 6 * d; cx.stroke(); }
           cx.globalAlpha = 1; cx.lineWidth = (main ? 5 : 1.6) * d; cx.stroke(); }
