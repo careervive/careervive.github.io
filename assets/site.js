@@ -208,8 +208,7 @@
       o.observe(c);
     });
     $$('.horizon[data-stars]').forEach(hz => {
-      for (let i = 0; i < 46; i++) { const s = doc.createElement('i'); s.className = 'star'; s.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 70) + '%;animation-delay:' + (-Math.random() * 3) + 's'; hz.prepend(s); }
-      [[70, 10, 0], [30, 22, -3.5]].forEach(([x, y, d]) => { const s = doc.createElement('i'); s.className = 'shoot'; s.style.cssText = 'left:' + x + '%;top:' + y + '%;animation-delay:' + d + 's'; hz.prepend(s); });
+      for (let i = 0; i < 46; i++) { const s = doc.createElement('i'); s.className = 'star'; s.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 70) + '%;opacity:' + (.25 + Math.random() * .5).toFixed(2); hz.prepend(s); }
     });
   }
 

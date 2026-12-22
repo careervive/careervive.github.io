@@ -10,7 +10,16 @@
  *   - the Privacy Notice's or the Terms' text is not, word for word, the text Aneal approved;
  *   - words a visitor reads break the voice rules: a banned word, a dash used as a dash, an exclamation mark,
  *     a straight quote, a dot between words, an arrow, an emoji, a heading that is a question, a button that
- *     says "Submit" or "Learn more".
+ *     says "Submit" or "Learn more";
+ *   - a page breaks one of the rules of Aneal's "Website and app checker" that can be read from the files (the rule's
+ *     number is in each message): a picture with no width and height (11.4), a field with no label of its own (10.4),
+ *     one word of a heading set apart in italics or bold (2.10), no favicon (16.2);
+ *   - the shared styles break one: a sixth text size (5.2), anything animated but position and fade (13.5), anything
+ *     that moves for ever other than the strip of reviews Aneal asked for (section 13), a size taken from 100vh (14.3),
+ *     something that grows from nothing (13.1), a gradient on a button (2.3), a coloured bar down the side of a quote
+ *     (2.12), a monospace font (2.14), an outline switched off (15.2).
+ * What can only be judged on a screen (contrast, sideways scroll, tap sizes, the keyboard, less movement) is checked
+ * by  node tools/look.mjs.
  *
  * Words that are quoted exactly as someone else wrote them (reviews, the legal text, an article, words already
  * approved on the CV score page) are not held to the voice rules: they sit in <blockquote> or under an element
@@ -127,7 +136,18 @@ for (const f of pages) {
     for (const a of ['alt', 'aria-label', 'placeholder', 'title']) { const v = attr(e.attrs, a); if (v) voice(f, 'in ' + a, decode(v).replace(/'/g, '\u2019')); }
     if (e.tag === 'meta' && ['description', 'og:description', 'og:title'].includes(attr(e.attrs, 'name') || attr(e.attrs, 'property') || '')) voice(f, 'in the page description', decode(attr(e.attrs, 'content') || ''));
     if (e.tag === 'img' && attr(e.attrs, 'alt') === null) fail(f, 'a picture with no alt text', attr(e.attrs, 'src'));
+    if (e.tag === 'img' && (!attr(e.attrs, 'width') || !attr(e.attrs, 'height'))) fail(f, '11.4 a picture with no width and height, so the page jumps as it loads', attr(e.attrs, 'src'));
+    if (['input', 'select', 'textarea'].includes(e.tag) && !/^(hidden|radio|checkbox|submit|button)$/.test(attr(e.attrs, 'type') || '') && attr(e.attrs, 'aria-hidden') !== 'true') {
+      const id = attr(e.attrs, 'id'); if (!id || !els.some(l => l.tag === 'label' && attr(l.attrs, 'for') === id)) fail(f, '10.4 a field with no label of its own', id || attr(e.attrs, 'name'));
+    }
   }
+  if (!find('link', a => /\bicon\b/.test(attr(a, 'rel') || '')).length) fail(f, '16.2 no favicon');
+  for (const h of html.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const inner = h[2].replace(/<span><i>([\s\S]*?)<\/i><\/span>/g, '$1');      // the line wrappers of an opening headline
+    if (/<(em|i|b|strong|mark)\b|style="[^"]*color/.test(inner)) fail(f, '2.10 a heading with one part in another style', h[2].replace(/<[^>]+>/g, ''));
+  }
+  for (const t of texts) if (/^\s*0?\d\s*[.)]?\s*$/.test(t.text) && /^(span|b|i|small|p|div|em|strong)$/.test(t.inTag)) warns.push(f + ': 2.9 a number on its own: keep it only where the order matters: "' + t.text.trim() + '"');
+  for (const t of texts) if (!t.verbatim) { const m = /(?:^|[.] )([A-Z][^.?]{2,26}[.]) ([A-Z][^.?]{2,26}[.])(?: |$)/.exec(t.text.replace(/\s+/g, ' ')); if (m && m[1].split(' ').length <= 4 && m[2].split(' ').length <= 4) warns.push(f + ': 7.3 two clipped sentences in a row: ' + m[0].trim()); }
   for (const t of texts) if (!t.verbatim) voice(f, 'in the words on the page', t.text);
 
   if (LEGAL[f]) {
@@ -139,8 +159,33 @@ for (const f of pages) {
 
 // Styles and scripts the pages share must not reach for another site either.
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
+const HUGE = /^(\.logo|\.word|\.mq\.big \.t|\.story \.t|\.card3 b|details\.(f|more) summary::after)$/;   // the logo's lettering, the giant lines of the look, and the plus sign
+const MOVES = /^(transform|opacity|filter|translate|scale|rotate)$/;
 for (const f of walk('assets')) {
-  if (f.endsWith('.css')) { const css = readFileSync(join(root, f), 'utf8'); if (/@import|url\(\s*['"]?(https?:)?\/\//.test(css)) fail(f, 'a style that loads from another site'); for (const u of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) { const target = join(root, f, '..', u[1].replace(/[?#].*$/, '')); if (!u[1].startsWith('data:') && !existsSync(target)) fail(f, 'a file that does not exist', u[1]); } }
+  if (!f.endsWith('.css')) continue;
+  const css = readFileSync(join(root, f), 'utf8'), flat = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/@import|url\(\s*['"]?(https?:)?\/\//.test(css)) fail(f, 'a style that loads from another site');
+  for (const u of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) { const target = join(root, f, '..', u[1].replace(/[?#].*$/, '')); if (!u[1].startsWith('data:') && !existsSync(target)) fail(f, 'a file that does not exist', u[1]); }
+  if (/\b100vh\b/.test(flat)) fail(f, '14.3 a size taken from 100vh: use 100svh');
+  if (/scale\(0\)/.test(flat)) fail(f, '13.1 something that grows from nothing: scale(0)');
+  for (const r of flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = r[1].trim().replace(/\s+/g, ' '), body = r[2];
+    if (sel.startsWith('@')) continue;
+    for (const d of body.matchAll(/(?:^|;)\s*(font|font-size)\s*:\s*([^;]+)/g)) if (!/var\(--t-(display|title|head|body|label|small)\)/.test(d[2]) && d[2].trim() !== 'inherit' && !sel.split(',').every(x => HUGE.test(x.trim()))) fail(f, '5.2 a text size outside the five styles', sel + ' { ' + d[1] + ':' + d[2].trim() + ' }');
+    for (const d of body.matchAll(/(?:^|;)\s*transition\s*:\s*([^;]+)/g)) for (const part of d[1].split(/,(?![^(]*\))/)) { const prop = part.trim().split(/\s+/)[0]; if (prop !== 'none' && !MOVES.test(prop)) fail(f, '13.5 something animated other than position and fade', sel + ' { transition:' + part.trim() + ' }'); }
+    if (/animation[^;]*\binfinite\b/.test(body) && !/\.strip\b/.test(sel)) fail(f, 'section 13: something that moves for ever', sel);
+    if (/\.btn\b/.test(sel) && /gradient\(/.test(body)) fail(f, '2.3 a gradient on a button', sel);
+    // A heading that a script moves the focus to is not a control, and the money box shows its outline on the box around it.
+    if (/outline\s*:\s*(none|0)\b/.test(body) && !/^(h[1-6]:focus)(,h[1-6]:focus)*$/.test(sel) && sel !== '.money input') fail(f, '15.2 an outline switched off', sel);
+    if (/border-(left|inline-start)(-width)?\s*:\s*([2-9]|\d\d)/.test(body)) fail(f, '2.12 a coloured bar down the side of a box', sel);
+    if (/monospace/.test(body) && !/\b(code|pre|kbd|samp)\b/.test(sel)) fail(f, '2.14 a monospace font on something that is not code', sel);
+  }
+}
+{ const css = readFileSync(join(root, 'assets/site.css'), 'utf8'), sizes = new Set([...css.matchAll(/--t-(?:display|title|head|body|label|small):\d+ ([^/]+)\//g)].map(m => m[1]));
+  if (sizes.size > 5) fail('assets/site.css', '5.2 more than five text sizes', [...sizes].join(' | '));
+  if (!/\.bar\{[^}]*env\(safe-area-inset-bottom/.test(css)) fail('assets/site.css', '14.4 the fixed bar does not keep clear of the home bar');
+  if (!/text-underline-offset/.test(css)) fail('assets/site.css', '5.10 link underlines are not moved clear of the letters');
+  if (!/h1\{[^}]*text-wrap:balance/.test(css) || !/(^|[},])p\{[^}]*text-wrap:pretty/m.test(css)) fail('assets/site.css', '5.3 headings and paragraphs are not kept from leaving one word alone');
 }
 // Every full page is in the site map, and nothing in the site map is missing.
 if (existsSync(join(root, 'sitemap.xml'))) {

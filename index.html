@@ -22,6 +22,8 @@
 <meta name="cv-enquiries" content="off">
 <link rel="preload" href="/assets/fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' fx')</script>
 <script src="/consent.js" defer></script>
@@ -43,10 +45,10 @@
 <nav class="nav" aria-label="Main">
 <details class="nav-what"><summary>What we do</summary>
 <div class="nav-panel">
-<a href="/job-search-os" data-svc="app"><b>The app</b><span>Your whole job search, in one place</span></a>
-<a href="/coaching" data-svc="coaching"><b>Coaching</b><span>Aneal alongside you, for one month or three</span></a>
-<a href="/one-to-one" data-svc="one"><b>One to one</b><span>Single sessions on selling yourself at your next level</span></a>
-<a href="/training" data-svc="training"><b>Training</b><span>The skills your next role will ask for</span></a>
+<a href="/job-search-os"><b>The app</b><span>Your whole job search, in one place</span></a>
+<a href="/coaching"><b>Coaching</b><span>Aneal alongside you, for one month or three</span></a>
+<a href="/one-to-one"><b>One to one</b><span>Single sessions on selling yourself at your next level</span></a>
+<a href="/training"><b>Training</b><span>The skills your next role will ask for</span></a>
 <a href="/cv-score"><b>Free CV score</b><span>For today’s job market and the future one</span></a>
 </div>
 </details>
@@ -61,10 +63,10 @@
 <details class="menu"><summary><span class="mo">Menu</span><span class="mc">Close</span></summary>
 <nav class="sheet" aria-label="Menu">
 <p class="eyebrow">The four ways in</p>
-<a class="way" href="/job-search-os" data-svc="app"><b>The app</b><span>Your whole job search, in one place</span></a>
-<a class="way" href="/coaching" data-svc="coaching"><b>Coaching</b><span>Aneal alongside you, for one month or three</span></a>
-<a class="way" href="/one-to-one" data-svc="one"><b>One to one</b><span>Single sessions on selling yourself at your next level</span></a>
-<a class="way" href="/training" data-svc="training"><b>Training</b><span>The skills your next role will ask for</span></a>
+<a class="way" href="/job-search-os"><b>The app</b><span>Your whole job search, in one place</span></a>
+<a class="way" href="/coaching"><b>Coaching</b><span>Aneal alongside you, for one month or three</span></a>
+<a class="way" href="/one-to-one"><b>One to one</b><span>Single sessions on selling yourself at your next level</span></a>
+<a class="way" href="/training"><b>Training</b><span>The skills your next role will ask for</span></a>
 <a class="btn" href="/cv-score#score">Get your free CV score</a>
 <a class="pl" href="/programmes">Programmes</a>
 <a class="pl" href="/results">Results</a>
@@ -80,7 +82,9 @@
 <main id="main">
 
 <section class="hero op" id="top">
-  <div class="stage">
+  <div class="stage city left">
+    <img class="hero-bg" src="/img/cv-bridge.jpg" alt="" width="1600" height="900" fetchpriority="high">
+    <svg class="arcs" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 560 C 380 400 900 190 1480 40"/><path d="M-40 430 C 420 270 980 120 1480 -20"/><path d="M-40 690 C 300 560 900 380 1480 250"/></svg>
     <div class="cutw" id="cutw">
       <svg class="ring" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g><circle cx="100" cy="100" r="98" stroke="rgb(245 243 238 / .16)" stroke-width=".4"/><circle cx="100" cy="100" r="98" stroke="rgb(245 243 238 / .55)" stroke-width=".7" stroke-dasharray="46 570"/><circle class="orb" cx="187.4" cy="144.3" r="1.7"/><circle class="orb" cx="187.4" cy="144.3" r="4.6"/></g><g><circle cx="100" cy="100" r="86" stroke="rgb(245 243 238 / .22)" stroke-width="2.4" stroke-dasharray=".5 5.5"/><circle cx="100" cy="100" r="74" stroke="rgb(245 243 238 / .1)" stroke-width=".4"/></g></svg>
       <img id="me0" src="/img/aneal-fx.webp" alt="Aneal Birdi, founder of CareerVive" width="1358" height="1697" fetchpriority="high">
@@ -198,24 +202,28 @@
       <p class="lead">Use the app yourself, work with Aneal for a month or three, book a single session, or learn the skills your next role will ask for.</p>
     </div>
     <div class="ways4">
-      <a class="card way4 big best" href="/job-search-os" data-svc="app">
+      <a class="card way4 big best" href="/job-search-os">
+        <img class="way-pic" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy">
         <div class="stack"><p class="tag">The app</p><h3>Your whole job search, in one place</h3>
           <p>It’s my coaching method, built into an app you use yourself. You talk through your experience with the Coach, typing or speaking. It asks the questions I’d ask.</p>
           <ol class="order"><li>Your CV goes in</li><li>The Coach draws out your STORY™s</li><li>You choose your direction</li><li>Your CV is written for that job</li></ol>
           <ul class="inapp"><li>Job search</li><li>Your tracker</li><li>Cover letters</li><li>Application answers</li></ul></div>
         <div class="stack"><ol class="path3"><li class="on"><b>Clarity</b></li><li class="on"><b>Positioning</b></li><li class="on"><b>Strategy</b></li></ol><span class="go">See the app</span></div>
       </a>
-      <a class="card way4" href="/coaching" data-svc="coaching">
+      <a class="card way4" href="/coaching">
+        <img class="way-pic" src="/img/cv-coach.jpg" alt="" width="1600" height="1075" loading="lazy">
         <div class="stack"><p class="tag">Coaching</p><h3>Your future career path, worked out together</h3>
           <p>Aneal alongside you for one month or three, on one of three paths: Rise, Reposition or Build.</p></div>
         <span class="go">See coaching</span>
       </a>
-      <a class="card way4" href="/one-to-one" data-svc="one">
+      <a class="card way4" href="/one-to-one">
+        <img class="way-pic" src="/img/cv-dusk.jpg" alt="" width="1600" height="900" loading="lazy">
         <div class="stack"><p class="tag">One to one</p><h3>Sell yourself at the level you’re going for</h3>
           <p>Single sessions with Aneal: interview training, The Deep Dive, or your CV and LinkedIn written with him.</p></div>
         <span class="go">See one to one</span>
       </a>
-      <a class="card way4 wide" href="/training" data-svc="training">
+      <a class="card way4 wide" href="/training">
+        <img class="way-pic" src="/img/cv-glass.jpg" alt="" width="1600" height="900" loading="lazy">
         <div><p class="tag">Training</p><h3>The skills your next role will ask for</h3></div>
         <div><p>The future of work is either to go deeper or to go broader. Either way, your skills need to sit on top of AI.</p><span class="go">See the training</span></div>
       </a>
@@ -287,7 +295,8 @@
 </section>
 
 <div class="mq big" data-mq="-1"><div class="t"><span>We make your career fly</span><span aria-hidden="true">We make your career fly</span><span aria-hidden="true">We make your career fly</span></div></div>
-<section class="end">
+<section class="end pic">
+  <img class="end-bg" src="/img/cv-roof.jpg" alt="" width="1600" height="900" loading="lazy">
   <div class="in">
     <h2>Start with your CV</h2>
     <p class="lead">Get your free CV score, for today’s job market and the future one. If it’s a fit, Aneal invites you to a Vision Call.</p>

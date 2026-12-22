@@ -38,7 +38,7 @@
 .fan .pick{stroke:var(--accent);stroke-width:2.5}
 .fx .fan .pick:not(.hl){stroke:rgb(245 243 238 / .42);stroke-width:1.5}
 .fan circle{fill:var(--cream)}
-.fanw span{position:absolute;font:var(--t-label);white-space:nowrap}
+.fanw span{position:absolute;font:var(--t-label);white-space:nowrap;background:var(--raised);padding:2px var(--g1);border-radius:8px}
 .fanw span.m{color:var(--muted)}
 .fanw small{display:block;font:var(--t-small);color:var(--muted)}
 .fx .fanw [data-at]{opacity:0;transition:opacity .28s ease-out}

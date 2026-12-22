@@ -33,15 +33,10 @@ copyDir('assets'); copyDir('img');
 const built = t => { const f = t.replace(/[?#].*$/, ''); return pages.includes(f) || existsSync(join(out, f)); };
 writeFileSync(join(out, 'soon.html'), '<!doctype html><html lang="en-GB" data-preview="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not in the preview yet</title><link rel="stylesheet" href="assets/site.css"></head><body><main class="in" style="padding-block:96px"><div class="stack s3"><h1>This page isn\u2019t in the preview yet</h1><p class="lead">It is still being rebuilt. The pages that are ready are in the list at the top of the preview.</p><div><a class="btn ghost" href="index.html">Back to the home page</a></div></div></main></body></html>');
 
-// A preview can try a look that is still being decided (today: a tone for each of the four ways in). The viewer adds
-// ?look=tones or ?look=none to the address; the choice is kept for the visit so it follows the links between pages.
-const LOOK = '<script>(function(){try{var q=new URLSearchParams(location.search).get("look");if(q!==null)sessionStorage.setItem("cv-look",q);var l=sessionStorage.getItem("cv-look");if(l&&l!=="none")document.documentElement.setAttribute("data-look",l)}catch(e){}})()</script>';
-
 for (const f of pages) {
   const up = '../'.repeat(f.split('/').length - 1);
   let html = readFileSync(join(root, f), 'utf8');
   html = html.replace(/<html\b/, '<html data-preview="1"');
-  html = html.replace(/<head>/, '<head>\n' + LOOK);
   html = html.replace(/<script src="\/consent\.js" defer><\/script>\n?/, '');
   html = html.replace(/\b(href|src|poster|action)="(\/[^"]*)"/g, (all, a, u) => { const t = target(u); if (!t) return all; return a + '="' + up + (built(t) ? t : 'soon.html') + '"'; });
   html = html.replace(/url\((['"]?)\/(?!\/)/g, 'url($1' + up);
