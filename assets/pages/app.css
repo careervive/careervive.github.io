@@ -11,7 +11,8 @@
 .fx .opts li.pick span{opacity:0;transition:opacity .28s ease-out}
 .fx .opts li.pick.hl span{opacity:1}
 .opts li.pick.hl,html:not(.fx) .opts li.pick{border-color:var(--accent)}
-.cvx.plain .ln b{color:var(--muted)}
+/* The CV as it arrives is shown as it is: nothing in it waits for the scroll */
+.cvx.plain .ln b,.fx .cvx.plain .ln b{color:var(--muted);opacity:1;transform:none}
 .pk .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
 .soon{color:var(--muted)}
 @media (max-width:860px){.talk,.opts{inset:7% 6%}.talk p{padding:var(--g1) var(--g2)}}

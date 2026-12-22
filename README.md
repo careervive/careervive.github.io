@@ -86,7 +86,8 @@ node tools/check.mjs     # the files: shared blocks, links, the kept form, the l
 node tools/prices.mjs    # the prices: the price file against the app's own list, and the rule for the date
 node tools/form.mjs      # the CV score form and the cookie choice, driven in a browser against a stand-in for the CRM
 node tools/builder.mjs   # the Programmes page: every programme and every amount adds up, and the message to Aneal is right
-node tools/look.mjs      # every page on a phone, a tablet and a laptop: contrast, tap sizes, the keyboard, less movement
+node tools/look.mjs      # every page on a phone, a tablet and a laptop: contrast, tap sizes, the keyboard, less movement,
+                         # and a slow walk down each page with movement on, for words that never show
 ```
 
 `npm test` runs the five in that order. `form.mjs`, `builder.mjs` and `look.mjs` need Playwright and its Chromium. They serve the

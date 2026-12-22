@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * The on-screen half of the gate:  node tools/look.mjs [--pages /,/programmes] [--shots DIR]
+ * The on-screen half of the gate:  node tools/look.mjs [--pages /,/programmes] [--shots DIR] [--only walked]
  *
  * tools/check.mjs reads the files. This opens every page in a real browser at phone, tablet and laptop width and
  * holds it to the rules of Aneal's "Website and app checker" that can only be judged on a screen. The rule's number
@@ -20,6 +20,8 @@
  *   15.2  the Tab key cannot reach a control, reaches one you cannot see, or shows no outline on it;
  *   15.5  with "reduce motion" on, anything still moves, or any words can only be seen by moving;
  *         words are underlined that are not a link or a button;
+ *         with movement on, words come on to the screen and are never shown, however far the page is scrolled
+ *         (the page is walked from top to bottom in small steps at phone and laptop width);
  *   16.1  the menu does not open, a picture or a font does not load, the page logs an error, or it asks another
  *         site for anything;
  *         and, with scripts switched off, any words are hidden or there is no main button.
@@ -87,6 +89,17 @@ const install = () => {
       }
       return out;
     },
+    // While the page is walked with movement on: the words that have been on the screen, and those of them that showed.
+    walk() {
+      const st = window.__walk || (window.__walk = { met: new Set(), seen: new Set() });
+      for (const e of document.querySelectorAll('main *')) {
+        if (st.seen.has(e) || ![...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) continue;
+        if (e.closest('[aria-hidden="true"],[hidden],.sr,noscript,script,style,template')) continue;
+        const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || !inView(r, .3)) continue;
+        st.met.add(e); if (shown(e) >= .5) st.seen.add(e);
+      }
+    },
+    never() { const st = window.__walk; return st ? [...st.met].filter(e => !st.seen.has(e)).map(label) : []; },
     // Words underlined that are not a link or a button: an underline is how this site says "you can press this".
     falseLinks() {
       const out = [];
@@ -219,6 +232,18 @@ async function moving(url, [w, h]) {
   await ctx.close();
 }
 
+// The page walked slowly with movement on: words that come on to the screen must, at some point, be shown. A scene may
+// keep its words back until the visitor reaches them, so no single moment can judge this; the whole walk can.
+async function walked(url, [w, h]) {
+  const { ctx, page } = await open(url, w, h, { hasTouch: w < 800 });
+  await settle(page);
+  const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  for (let y = 0; y < max; y += Math.round(h / 10)) { await page.evaluate(v => { scrollTo({ top: v, behavior: 'instant' }); }, y); await page.waitForTimeout(70); await page.evaluate(() => __look.walk()); }
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })); await page.waitForTimeout(600); await page.evaluate(() => __look.walk());
+  for (const t of await page.evaluate(() => __look.never())) fail(url, w, 'with movement on, words that never show however far the page is scrolled', t);
+  await ctx.close();
+}
+
 // The Tab key: every control is reached, can be seen when it is, and shows its outline.
 async function keys(url, [w, h]) {
   const { ctx, page } = await open(url, w, h, {});
@@ -282,15 +307,17 @@ async function plain(url, [w, h]) {
 }
 
 const guard = (url, w, what, run) => run.catch(e => fail(url, w, 'the check itself stopped (' + what + ')', e.message.split('\n')[0]));
+const ONLY = arg('only');                                // one pass by name, while working on it: never the whole gate
+const PASSES = [
+  ...SIZES.map(s => ['moving', s, moving]), ...SIZES.map(s => ['still', s, still]),
+  ['keys', SIZES[2], keys], ['keys', SIZES[0], keys], ['plain', SIZES[2], plain], ['plain', SIZES[0], plain],
+  ['walked', SIZES[2], walked], ['walked', SIZES[0], walked],
+].filter(p => !ONLY || p[0] === ONLY);
 for (const url of PAGES) {
-  await Promise.all([
-    ...SIZES.map(s => guard(url, s[0], 'moving', moving(url, s))),
-    ...SIZES.map(s => guard(url, s[0], 'still', still(url, s))),
-    guard(url, 1440, 'keys', keys(url, SIZES[2])), guard(url, 360, 'keys', keys(url, SIZES[0])),
-    guard(url, 1440, 'plain', plain(url, SIZES[2])), guard(url, 360, 'plain', plain(url, SIZES[0])),
-  ]);
+  await Promise.all(PASSES.map(([name, size, run]) => guard(url, size[0], name, run(url, size))));
   console.log('looked at ' + url);
 }
 await browser.close(); close();
 if (fails.size) { console.log('FAILED (' + fails.size + '):'); for (const [k, ws] of [...fails].sort()) console.log('  ' + k + '  [at ' + [...ws].sort((a, b) => a - b).join(', ') + ']'); process.exit(1); }
+if (ONLY) { console.log('Nothing failed in the one pass that ran (' + ONLY + '). This is not the whole check: run it without --only.'); process.exit(0); }
 console.log('RESULT: ALL PASS (' + PAGES.length + ' pages at ' + SIZES.map(s => s[0]).join(', ') + ' wide)');
