@@ -111,3 +111,20 @@ Aneal asked for a readers counter that actually works. The site is static, so th
 once the article has been open and in view for 15 seconds it tells the CRM it was read. One reader counts once a day.
 No cookie is set and nothing is stored on the reader's device. If the CRM cannot be reached, no count is shown. The
 count is the `ar-reads` element beside the date; a new article gets it by keeping that element with its own `data-slug`.
+
+## The website checker (21 December 2026)
+
+Aneal ran his website and app checker across the site. The safe fixes, on the branch `claude/site-checker`:
+
+- Every page says its language is British English (`lang="en-GB"`), so screen readers and spell checkers read it as such.
+- A section no longer fades up as it scrolls into view: the `.cvjs .rv` rule that hid each block until it was scrolled
+  to is taken out on every page, so every section is there from the start (before, a page saved, printed, shared or
+  read with a slow connection showed blank cream panels). The diagrams that draw themselves when seen, the headline's
+  words and the strip of reviews are unchanged, and nothing moves for someone who asks for less movement.
+- An apostrophe between two letters in the words a person reads is a curly one (147 of them, on every page but the
+  Privacy Notice and the Terms, which are Aneal's own text word for word). Nothing inside a tag, a script or a style
+  is touched.
+- The Privacy Notice and the Terms carry the same social preview tags as every other page.
+
+Proven by serving the branch and the live site side by side: on all 14 pages the words a person reads and every link
+are identical (apostrophes evened out), nothing errors, and no section is hidden before a scroll.
