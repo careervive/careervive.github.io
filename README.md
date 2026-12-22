@@ -125,6 +125,8 @@ Aneal ran his website and app checker across the site. The safe fixes, on the br
   Privacy Notice and the Terms, which are Aneal's own text word for word). Nothing inside a tag, a script or a style
   is touched.
 - The Privacy Notice and the Terms carry the same social preview tags as every other page.
+- A press feels like a press: a button (`.cv-btn`, and the CV form's `.cvs-submit`) shrinks to 0.97 while it is held, only
+  where motion is welcome, on the `scale` property so the hover's lift is left alone (rule 9.4).
 
 Proven by serving the branch and the live site side by side: on all 14 pages the words a person reads and every link
 are identical (apostrophes evened out), nothing errors, and no section is hidden before a scroll.

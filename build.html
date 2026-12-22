@@ -559,6 +559,8 @@ a.cv-wk b svg{flex:0 0 auto;color:var(--a)}
 .cv-bg-teach{background-image:url(/img/cv-teach.jpg)}.cv-fl-teach::after{background-image:url(/img/cv-teach.jpg)}
 .cv-bg-aneal{background-image:url(/img/cv-aneal.jpg)}.cv-fl-aneal::after{background-image:url(/img/cv-aneal.jpg)}
 .cv-bg-aneals{background-image:url(/img/cv-aneal-s.jpg)}.cv-fl-aneals::after{background-image:url(/img/cv-aneal-s.jpg)}
+/* 21 Dec 2026, the website checker, rule 9.4: a press feels like a press. A button shrinks a little while it is held, only where motion is welcome. The scale property leaves the hover's lift (transform) alone. */
+@media (prefers-reduced-motion: no-preference){.cv-btn:active,.cvs-submit:active{scale:0.97}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Build coaching", "description": "Coaching for professionals who want to turn what they know into something that earns.", "url": "https://www.careervive.io/build", "provider": {"@id": "https://www.careervive.io/#org"}, "areaServed": "GB"}]}</script>
 </head>
