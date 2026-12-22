@@ -133,13 +133,37 @@
 
   /* ---------- Scenes ---------- */
   // A section held on screen while its steps change. Marks inside a step ([data-at="0.4"]) light as the step goes on.
+  const small = matchMedia('(max-width:860px)');
   function pins() {
     if (!FX) return;
+    // On a phone a scene is held only if all of it fits on the screen above the bar at the foot. One that does not fit
+    // is "flat": its steps are set out one under the other, and each lights as it comes up the screen. This is decided
+    // when the page loads and when its width changes, never when a phone's toolbar slides away and the height changes.
+    const flatOnes = $$('.pin[data-pin]:not(.who)');
+    let wide = -1;
+    const fit = () => {
+      if (innerWidth === wide) return; wide = innerWidth;
+      flatOnes.forEach(pin => { const hold = $('.hold', pin); if (!hold) return; pin.classList.toggle('flat', false); pin.classList.toggle('flat', small.matches && hold.scrollHeight > innerHeight - 64); });
+    };
+    fit(); addEventListener('resize', fit);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => { wide = -1; fit(); });
     $$('.pin[data-pin]').forEach(pin => {
       const steps = $$('.step', pin), ticks = $$('.ticks i', pin), stations = $$('.stations li', pin), n = steps.length; if (!n) return;
       const marks = steps.map(s => $$('[data-at]', s).map(m => [m, +m.getAttribute('data-at')]));
       let last = -1;
       onFrame(() => {
+        if (pin.classList.contains('flat')) {
+          if (last !== -2) {
+            steps.forEach(s => s.classList.add('on')); ticks.forEach(t => t.classList.add('on')); stations.forEach(t => t.classList.add('on'));
+            pin.style.setProperty('--p', '1'); pin.style.setProperty('--t', '1');
+            const done = hooks.get(pin); if (done) done(1, n - 1, 1);
+            last = -2;
+          }
+          if (!near(pin)) return;
+          steps.forEach((s, k) => { const l = clamp((innerHeight * .9 - s.getBoundingClientRect().top) / (innerHeight * .45)); s.style.setProperty('--l', l.toFixed(3)); marks[k].forEach(m => m[0].classList.toggle('hl', l >= m[1])); });
+          return;
+        }
+        if (last === -2) last = -1;
         if (!near(pin)) return;
         const p = pinned(pin), i = Math.min(n - 1, Math.floor(p * n)), local = clamp(p * n - i);
         pin.style.setProperty('--p', p.toFixed(4));
@@ -150,7 +174,9 @@
           stations.forEach((t, k) => t.classList.toggle('on', k <= i));
           last = i;
         }
-        steps.forEach((s, k) => { const l = k < i ? 1 : (k > i ? 0 : local); s.style.setProperty('--l', l.toFixed(3)); marks[k].forEach(m => m[0].classList.toggle('hl', k === i && l >= m[1])); });
+        // On a phone a step is half as long, so its marks light in the first part of it and nothing is left unlit by a quick scroll
+        const early = small.matches ? .55 : 1;
+        steps.forEach((s, k) => { const l = k < i ? 1 : (k > i ? 0 : local); s.style.setProperty('--l', l.toFixed(3)); marks[k].forEach(m => m[0].classList.toggle('hl', k === i && l >= m[1] * early)); });
         const hook = hooks.get(pin); if (hook) hook(p, i, local);
       });
     });
@@ -284,10 +310,9 @@
         cx.clearRect(0, 0, w, h); cx.lineCap = 'round';
         for (let k = 0; k < 7; k++) { const ph = t * .00035 + ribP * 5 + k * .55, main = k === 2; cx.beginPath();
           for (let x = -20; x <= w + 20; x += 14) { const y = lineY(x / w, k, ph, h); x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
-          const g = cx.createLinearGradient(0, 0, w, 0), col = main ? accent() : '245,243,238'; g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(.5, 'rgba(' + col + ',' + (main ? .95 : .34 - k * .03) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
-          cx.strokeStyle = g;   // a wide faint pass under a thin bright one reads as light, without a blur
-          if (main) { cx.globalAlpha = .1; cx.lineWidth = 30 * d; cx.stroke(); cx.globalAlpha = .18; cx.lineWidth = 14 * d; cx.stroke(); } else { cx.globalAlpha = .25; cx.lineWidth = 6 * d; cx.stroke(); }
-          cx.globalAlpha = 1; cx.lineWidth = (main ? 5 : 1.6) * d; cx.stroke(); }
+          // Plain cream lines, the middle one a little stronger. No glow under them: the look is flat.
+          cx.strokeStyle = 'rgba(245,243,238,' + (main ? .7 : .3 - k * .025) + ')';
+          cx.globalAlpha = 1; cx.lineWidth = (main ? 2.4 : 1.4) * d; cx.stroke(); }
         points(t, r, w, h, d);
         requestAnimationFrame(ribbon);
       }

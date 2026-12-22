@@ -1,14 +1,9 @@
-/* Programmes: the name behind Aneal, the two ways to choose, the calculator and its ending. */
-
-/* Opening: the name runs behind his head */
-.word{position:absolute;left:0;right:0;top:4%;text-align:center;white-space:nowrap;font:600 14.5vw/1 var(--display);color:rgb(245 243 238 / .9);text-shadow:0 0 .3em rgb(158 199 224 / .3);pointer-events:none;user-select:none;margin:0}
-.named .cutw{height:84%}
-@media (min-width:861px){.named .stage{min-height:calc(15vw + 22rem)}.named .herot{grid-column:1/9}}
+/* Programmes: the two ways to choose, the calculator and its ending. (Its opening is the portrait opening in site.css.) */
 
 /* The two ways, the calculator, and its ending */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
+.panel{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
 .wide{grid-column:1/-1}
-.money{display:flex;align-items:center;gap:var(--g1);background:rgb(5 8 13 / .45);border:1px solid var(--edge);border-radius:8px;padding:0 var(--g2);width:fit-content}
+.money{display:flex;align-items:center;gap:var(--g1);background:var(--night);border:1px solid var(--edge);border-radius:8px;padding:0 var(--g2);width:fit-content}
 .money span,.money input{font:var(--t-title);color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
 .money input{background:transparent;border:0;outline:0;width:6.5ch;min-height:56px}
 .money:focus-within{outline:2px solid var(--accent);outline-offset:3px}
@@ -20,12 +15,12 @@ details.more summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var
 details.more[open]>summary::after{transform:rotate(45deg)}
 .morein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3);padding-block:var(--g2) var(--g1)}
 .pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3);align-items:stretch}
-.ways{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:999px;background:rgb(5 8 13 / .4);align-self:flex-start;max-width:100%}
+.ways{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:999px;background:transparent;align-self:flex-start;max-width:100%}
 .way{font:var(--t-label);color:var(--cream);background:transparent;border:0;border-radius:999px;min-height:44px;padding:var(--g1) var(--g3);cursor:pointer;white-space:nowrap}
 .way[aria-selected="true"]{background:var(--cream);color:var(--night)}
 .grp{grid-column:1/-1;color:var(--muted);margin-bottom:calc(var(--g1) - var(--g3))}
-.pkg{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g2);min-width:0}
-.pkg.best{background:linear-gradient(160deg,var(--navy2),var(--navy));border-color:var(--accent)}
+.pkg{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g2);min-width:0}
+.pkg.best{--bg:var(--best);border-color:var(--cream)}
 .pkg h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .items{display:flex;flex-direction:column;gap:var(--g1);flex:1}
 .items li{display:flex;justify-content:space-between;gap:var(--g2);font:var(--t-small);border-top:1px solid var(--line);padding-top:var(--g1)}
@@ -44,7 +39,7 @@ details.more[open]>summary::after{transform:rotate(45deg)}
 
 /* How the work runs: your value is the line across every column */
 .colsv{position:absolute;inset:0;padding:11%;display:flex;align-items:stretch;gap:5%}
-.colsv span{flex:1;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:flex-start;padding-block:var(--g1);writing-mode:vertical-rl;rotate:180deg;font:var(--t-small);color:var(--muted);background:rgb(5 8 13 / .3)}
+.colsv span{flex:1;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:flex-start;padding-block:var(--g1);writing-mode:vertical-rl;rotate:180deg;font:var(--t-small);color:var(--muted)}
 .colsv em{position:absolute;left:8%;right:8%;top:46%;height:3px;border-radius:3px;background:var(--accent);transform-origin:left;transform:scaleX(min(1,calc(var(--l,1) * 1.3)))}
 .colsv u{position:absolute;left:8%;top:calc(46% - 2rem);font:var(--t-label);text-decoration:none}
 .fx .pin.how .steps{height:min(60svh,540px)}
@@ -52,13 +47,12 @@ details.more[open]>summary::after{transform:rotate(45deg)}
 .bar .short{display:none}
 
 @media (max-width:860px){
-  .word{top:var(--g3)}
-  .named .stage{padding-top:calc(36svh + 8vw + var(--g3))}
-  .named .cutw{top:calc(var(--g3) + 8vw);height:36svh}
   .panel,.morein,.pkgs{grid-template-columns:minmax(0,1fr)}
   .panel{padding:var(--g2)}
   .colsv{padding:7%}
   .how .st-t .small{display:none}
+  .fx .pin.how .steps{height:auto}
+  .fx .pin.how.flat .st-t .small{display:block}
   html:not(.fx) .how .st-t .small{display:block}
 }
 @media (max-width:480px){.ways{display:flex;align-self:stretch}.way{flex:1;padding:var(--g1) var(--g2)}.bar.all>div>div{display:block;flex:none}.bar.all .btn{flex:1}.bar .full{display:none}.bar .short{display:inline}}

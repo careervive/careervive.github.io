@@ -47,7 +47,7 @@ async function open(now, w = 1280, h = 900) {
 }
 /* Every programme card in a list: its words, its total, its lines and its button. */
 const cards = (page, id) => page.evaluate(i => [...document.querySelectorAll('#' + i + ' .pkg')].map(c => ({
-  tag: c.querySelector('.tag').textContent, title: c.querySelector('h3').textContent, total: c.querySelector('.price').textContent,
+  tag: (c.querySelector('.tag') || { textContent: '' }).textContent, title: c.querySelector('h3').textContent, total: c.querySelector('.price').textContent,
   lines: [...c.querySelectorAll('.items li')].map(li => [li.querySelector('span').firstChild.textContent, li.querySelector('b').textContent]),
   small: [...c.querySelectorAll('p.small')].map(p => p.textContent),
   btn: (() => { const b = c.querySelector('.btn'); return [b.tagName, b.textContent, b.getAttribute('href') || '', b.classList.contains('ghost')]; })(),

@@ -15,12 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const LEVELS = { m: 'up-to-100k', d: '100k-plus' };
   const ITEMS = {
     cv:      { slug: 'your-cv', app: true, n: 'Your CV, written on the CareerVive app' },
-    cvdir:   { slug: 'cv-career-pack', app: true, n: 'Your CV and Career Pack, on the CareerVive app', s: 'Your CV and your career options for the future market.' },
-    session: { slug: 'single-session', n: 'One hour with Aneal, on what matters most to you' },
-    cvli:    { slug: 'cv-linkedin', n: 'Your CV and LinkedIn, written with Aneal' },
-    deep:    { slug: 'deep-dive', n: 'The Deep Dive with Aneal', s: 'Your direction and your stories, drawn out in conversation.' },
-    m1:      { slug: 'coaching-1-month', n: 'Month one of coaching', s: 'Four weekly one-hour sessions with Aneal: your direction, stories, CV, LinkedIn and search strategy.' },
-    c3:      { slug: 'coaching-3-months', n: 'Three months of coaching', s: 'Month one: four weekly one-hour sessions with Aneal on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
+    cvdir:   { slug: 'cv-career-pack', app: true, n: 'Your CV and Career Pack, on the CareerVive app', s: 'Your CV, and your career options for the future job market.' },
+    session: { slug: 'single-session', n: 'One hour with me, on what matters most to you', m: 'One hour with Aneal, on what matters most to you' },
+    cvli:    { slug: 'cv-linkedin', n: 'Your CV and LinkedIn, written with me', m: 'Your CV and LinkedIn, written with Aneal' },
+    deep:    { slug: 'deep-dive', n: 'The Deep Dive with me', m: 'The Deep Dive with Aneal', s: 'Your direction and your stories, drawn out in conversation.' },
+    m1:      { slug: 'coaching-1-month', n: 'Month one of coaching', s: 'Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.' },
+    c3:      { slug: 'coaching-3-months', n: 'Three months of coaching', s: 'Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
     ai:      { slug: 'ai-training', n: 'AI training, four weeks', s: 'With online learning, tied to your own career and the level you are going for.' }
   };
   const RUNGS = [
@@ -33,15 +33,15 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'm1', items: ['m1'], covers: ['cv', 'linkedin', 'direction', 'stories'] },
     { id: 'c3', items: ['c3'], covers: ['cv', 'linkedin', 'direction', 'stories', 'search', 'apps', 'interviews'] }
   ];
-  const NEED = { direction: 'working out your direction', linkedin: 'your LinkedIn profile', stories: 'your stories, drawn out with Aneal', search: 'finding the right roles', apps: 'cover letters and application questions', interviews: 'interview preparation' };
+  const NEED = { direction: 'working out your direction', linkedin: 'your LinkedIn profile', stories: 'your stories, drawn out with me', search: 'finding the right roles', apps: 'cover letters and application questions', interviews: 'interview preparation' };
   // The ready-made programmes: the same prices as the calculator, put together in advance
   const SETS = [
-    { slug: 'set-first-step', tag: 'A first step', title: 'A CV written for where you’re going', items: ['cvdir'], note: 'You do this yourself on the CareerVive app, in your own time.' },
-    { slug: 'set-written-with-aneal', tag: 'Written with Aneal', title: 'A CV and LinkedIn profile that show what you can do', items: ['cvli'], note: 'Aneal writes both with you.' },
-    { slug: 'set-deep-dive', tag: 'The Deep Dive', title: 'Know your direction and the stories that prove it', items: ['deep'], note: 'One to one with Aneal.' },
-    { slug: 'set-one-month', tag: 'One month of coaching', title: 'Your future career path, worked out together', items: ['m1'], note: 'Four weeks, one to one with Aneal.' },
-    { slug: 'set-three-months', tag: 'Three months of coaching', title: 'Coaching from your direction through to your interviews', items: ['c3'], note: 'Three months, one to one with Aneal.' },
-    { slug: 'set-future', tag: 'What I’d recommend', title: 'Ready for the future of work', items: ['c3', 'ai'], best: true, note: 'Three months, one to one with Aneal, with the AI training.' }
+    { slug: 'set-first-step', title: 'Your CV and Career Pack', items: ['cvdir'], note: 'You do this yourself on the CareerVive app, in your own time.' },
+    { slug: 'set-written-with-aneal', title: 'Your CV and LinkedIn, written with me', mt: 'Your CV and LinkedIn, written with Aneal', items: ['cvli'], note: 'I write both with you.' },
+    { slug: 'set-deep-dive', title: 'The Deep Dive', items: ['deep'], note: 'One to one with me.' },
+    { slug: 'set-one-month', title: 'One month of coaching', items: ['m1'], note: 'Four weeks, one to one with me.' },
+    { slug: 'set-three-months', title: 'Three months of coaching', items: ['c3'], note: 'Three months, one to one with me.' },
+    { slug: 'set-future', tag: 'What I’d recommend', title: 'Ready for the future of work', items: ['c3', 'ai'], best: true, note: 'Three months, one to one with me, with the AI training.' }
   ];
   const S = { level: 'm', budget: 500, clarity: 'options', pos: [], find: [] };
   const price = k => O.price(ITEMS[k].slug, LEVELS[S.level]);
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const app = appItem(p), rise = app ? O.rise(app) : '', kind = p.best ? '' : ' ghost';
     return `
     <article class="pkg${p.best ? ' best' : ''}">
-      <div class="tag">${p.tag}</div><h3>${p.title}</h3>
+      ${p.tag ? `<div class="tag">${p.tag}</div>` : ''}<h3>${p.title}</h3>
       <div class="price" data-i="${i}">${gbp(p.t)}</div>
       ${rise ? `<p class="small">${rise}</p>` : ''}
       ${!p.note && i === 0 && p.t > S.budget ? `<p class="small">This is a little over your amount. It’s the smallest step that makes a difference.</p>` : ''}
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let chosen = null;
   [$('#pkgs'), $('#sets')].forEach(c => c.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return; const fixed = c.id === 'sets', p = (fixed ? FX : PK)[+b.dataset.go];
-    const msg = `Hi Aneal, I’d like to go ahead with this programme.\n\n${p.title}: ${gbp(p.t)}\n${p.items.map(k => '- ' + ITEMS[k].n + ' (' + gbp(price(k)) + ')').join('\n')}\n\nThe role I’m going for pays: ${S.level === 'm' ? 'up to £100k' : '£100k or more'}${fixed ? '' : '\nAmount I entered: ' + gbp(S.budget)}`;
+    const msg = `Hi Aneal, I’d like to go ahead with this programme.\n\n${p.mt || p.title}: ${gbp(p.t)}\n${p.items.map(k => '- ' + (ITEMS[k].m || ITEMS[k].n) + ' (' + gbp(price(k)) + ')').join('\n')}\n\nThe role I’m going for pays: ${S.level === 'm' ? 'up to £100k' : '£100k or more'}${fixed ? '' : '\nAmount I entered: ' + gbp(S.budget)}`;
     chosen = { choice: p.slug, level: LEVELS[S.level], amount: p.t, budget: fixed ? '' : S.budget, options: p.items.map(k => ITEMS[k].slug).join(',') };
     $('#goT').textContent = p.title; $('#goP').textContent = gbp(p.t); $('#goList').innerHTML = itemRows(p); $('#goLeft').textContent = p.note || leftNote(p); $('#goMsg').textContent = msg;
     wa.href = 'https://wa.me/447568916666?text=' + encodeURIComponent(msg);
@@ -170,10 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#go').hidden = true; box().hidden = false; const b = $('.pkg.best', box()); go2(b); const f = $('[data-go]', b); if (f) f.focus({ preventScroll: true }); }));
 
   /* ---------- The opening ---------- */
-  // The name behind Aneal is sized to run the full width of the screen
-  const word = $('#word');
-  if (word) { const fit = () => { word.style.fontSize = '100px'; const n = word.firstElementChild.getBoundingClientRect().width; if (n) word.style.fontSize = (100 * document.documentElement.clientWidth * .95 / n) + 'px'; };
-    fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
-  // Points of light leave the name and settle into Aneal, once. Then the photo takes over.
-  CV.opening({ box: $('#cutw'), img: $('#me0'), canvas: $('#hc'), from: word, inside: false });
+  // Points of light leave the five columns behind Aneal and settle into him, once. Then the photo takes over.
+  CV.opening({ box: $('#cutw'), img: $('#me0'), canvas: $('#hc'), from: $('.colsh'), inside: false });
 });

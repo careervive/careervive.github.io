@@ -16,7 +16,7 @@
 .fx .shift .hold>.in{align-items:center}
 .jt{display:none}
 .hires{position:absolute;left:8%;right:8%;top:12%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g1)}
-.hires li{font:var(--t-label);border:1px solid var(--edge);border-radius:999px;padding:var(--g1) var(--g2);background:var(--night);white-space:nowrap;text-align:center}
+.hires li{font:var(--t-label);border:1px solid var(--edge);border-radius:999px;padding:var(--g1) var(--g2);background:var(--bg);white-space:nowrap;text-align:center}
 .bridge{position:absolute;left:8%;right:8%;top:80%;height:2px;background:var(--line)}
 .bridge i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--c,1))}
 .bridge span{position:absolute;top:var(--g1);font:var(--t-small);color:var(--muted);white-space:nowrap}
@@ -38,7 +38,7 @@
 .fan .pick{stroke:var(--accent);stroke-width:2.5}
 .fx .fan .pick:not(.hl){stroke:rgb(245 243 238 / .42);stroke-width:1.5}
 .fan circle{fill:var(--cream)}
-.fanw span{position:absolute;font:var(--t-label);white-space:nowrap;background:var(--raised);padding:2px var(--g1);border-radius:8px}
+.fanw span{position:absolute;font:var(--t-label);white-space:nowrap;background:var(--bg);padding:2px var(--g1);border-radius:8px}
 .fanw span.m{color:var(--muted)}
 .fanw small{display:block;font:var(--t-small);color:var(--muted)}
 .fx .fanw [data-at]{opacity:0;transition:opacity .28s ease-out}
@@ -48,7 +48,7 @@
 .way4.big h3{font:var(--t-title)}
 .order{display:flex;flex-direction:column;counter-reset:o;margin-top:var(--g1)}
 .order li{counter-increment:o;position:relative;padding:0 0 var(--g2) var(--g4);color:var(--cream)}
-.order li::before{content:counter(o);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font:var(--t-label);background:var(--navy)}
+.order li::before{content:counter(o);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font:var(--t-label);background:var(--bg)}
 .order li::after{content:"";position:absolute;left:14px;top:28px;bottom:2px;width:1px;background:var(--edge)}
 .order li:last-child{padding-bottom:0}.order li:last-child::after{display:none}
 
@@ -59,7 +59,7 @@
 .me-t blockquote p{font:var(--t-title);max-width:20ch}
 
 @media (max-width:860px){
-  .fx .pin .shl .steps{height:13.5rem}
+  .fx .pin .shl .steps{height:auto}
   .hires li{font:var(--t-small);font-weight:700;padding:6px 10px}
   .fx .shift .hold>.in{align-content:start;gap:var(--g2)}
   .shl{gap:var(--g2)}
