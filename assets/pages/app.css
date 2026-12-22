@@ -1,0 +1,18 @@
+/* The app page (/job-search-os): the four steps, shown as one worked example, and the packages and plans. */
+.talk,.opts{position:absolute;inset:9% 8%;display:flex;flex-direction:column;justify-content:center;gap:var(--g2)}
+.talk small,.opts small{font:var(--t-label);color:var(--muted)}
+.talk p{max-width:30ch;padding:var(--g2);border-radius:16px;border:1px solid var(--line)}
+.talk .c{background:rgb(245 243 238 / .06);align-self:flex-start}
+.talk .u{background:var(--cream);color:var(--night);align-self:flex-end;border-color:var(--cream)}
+.fx .talk [data-at]{opacity:0;transform:translateY(8px);transition:opacity .28s ease-out,transform .28s ease-out}
+.fx .talk [data-at].hl{opacity:1;transform:none}
+.opts li{border:1px solid var(--line);border-radius:16px;padding:var(--g2);display:flex;justify-content:space-between;gap:var(--g2);align-items:center}
+.opts li span{font:var(--t-small);color:var(--muted)}
+.fx .opts li.pick span{opacity:0;transition:opacity .28s ease-out}
+.fx .opts li.pick.hl span{opacity:1}
+.opts li.pick.hl,html:not(.fx) .opts li.pick{border-color:var(--accent)}
+.cvx.plain .ln b{color:var(--muted)}
+.pk .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
+.soon{color:var(--muted)}
+@media (max-width:860px){.talk,.opts{inset:7% 6%}.talk p{padding:var(--g1) var(--g2)}}
+@media (max-width:860px){#steps .frame{aspect-ratio:auto}#steps .talk,#steps .opts,#steps .cvx{position:relative;inset:auto;padding:var(--g3) var(--g2)}}

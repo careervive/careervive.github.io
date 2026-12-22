@@ -315,6 +315,7 @@ html:not(.fx) .ticks{display:none}
 
 /* The three paths */
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.paths.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .path{border:1px solid var(--line);border-radius:24px;padding:var(--g3);min-height:13rem;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--g1);background:rgb(20 48 78 / .25);text-decoration:none;color:var(--cream)}
 .path b{font:var(--t-title);font-weight:400}
 .path .go{font:var(--t-label);text-decoration:underline;text-underline-offset:.2em;margin-top:var(--g1)}
@@ -376,6 +377,24 @@ html:not(.fx) .ticks{display:none}
 .way4.big .way-pic{height:190px}
 .way4.wide .way-pic{order:3;width:30%;height:auto;align-self:stretch;margin:calc(-1 * var(--g3)) calc(-1 * var(--g3)) calc(-1 * var(--g3)) 0;-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%)}
 .way4 p{color:var(--muted)}
+/* The three stages of the method as a plain list, and three outcomes on one line each */
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.stages li{position:relative;padding-top:var(--g3);display:flex;flex-direction:column;gap:var(--g1)}
+.stages li::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--cream);z-index:1}
+.stages li::after{content:"";position:absolute;left:0;right:calc(-1 * var(--g3));top:5px;height:1px;background:var(--line)}
+.stages li:last-child::after{right:0}
+.stages h3{font:var(--t-head)}
+.stages p{color:var(--muted);max-width:34ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.trio li{font:var(--t-head);padding-top:var(--g2);border-top:1px solid var(--line)}
+/* The other ways in, at the foot of each way in: one row each, so a headline stays on one line (4.9) */
+.sibs{display:flex;flex-direction:column;gap:var(--g2)}
+.sib{flex-direction:row;align-items:center;gap:var(--g3);padding:0 var(--g3) 0 0;text-decoration:none;color:var(--cream);overflow:hidden}
+.sib:hover,.sib:focus-visible{border-color:var(--accent)}
+.sib .way-pic{flex:none;align-self:stretch;width:200px;height:auto;min-height:128px;margin:0;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
+.sib .stack{flex:1;gap:var(--g1);padding-block:var(--g3)}
+.sib p{color:var(--muted)}
+.sib .go{flex:none;font:var(--t-label);text-decoration:underline;text-underline-offset:.2em}
 .inapp{display:flex;flex-wrap:wrap;gap:var(--g1)}
 .inapp li{font:var(--t-small);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)}
 
@@ -469,11 +488,16 @@ html:not(.js) .bar{display:none}
   .stage.city.left .hero-bg{top:calc(34svh - var(--g2));height:auto;bottom:0;width:100%;object-position:38% 50%;-webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
   .stage.city.left::after{background:rgb(5 8 13 / .66)}
   .arcs{height:calc(34svh + var(--g4))}
-  .figs,.figs.three,.cols2,.cols3,.paths,.qa,.enq-row,.start{grid-template-columns:minmax(0,1fr)}
+  .figs,.figs.three,.cols2,.cols3,.paths,.paths.two,.qa,.enq-row,.start{grid-template-columns:minmax(0,1fr)}
   .figs.three{gap:var(--g3)}
   .story .slist{grid-template-columns:minmax(0,1fr);gap:var(--g2)}
   .path{min-height:0}
   .way4,.way4.big{grid-column:1/-1;grid-row:auto}
+  .stages,.trio{grid-template-columns:minmax(0,1fr)}.stages{gap:var(--g4)}.stages li::after{right:0}
+  .sib{flex-direction:column;align-items:flex-start;gap:var(--g2);padding:0 0 var(--g3)}
+  .sib .way-pic{width:100%;height:112px;min-height:0;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+  .sib .stack{padding:0 var(--g3)}
+  .sib .go{padding:0 var(--g3);min-height:0}
   .way4.wide{flex-direction:column;align-items:flex-start;gap:var(--g2)}
   .way4.wide .way-pic{order:-1;width:calc(100% + 2 * var(--g3));height:150px;align-self:auto;margin:calc(-1 * var(--g3)) calc(-1 * var(--g3)) 0;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
   .bar small{display:none}
