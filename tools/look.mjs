@@ -6,7 +6,8 @@
  * holds it to the rules of Aneal's "Website and app checker" that can only be judged on a screen. The rule's number
  * is in each message. It fails (exit 1) when, at any width:
  *
- *   1.2   on a phone, the page's main button is not on the first screen;
+ *   1.2   on a phone, the page's main button is not on the first screen (Privacy and Terms are let off: they are
+ *         there to be read, and sell nothing);
  *   4.9   a card's title runs past two lines;
  *   5.4   words that run to three lines or more are centred;
  *   8.3   one screen shows two filled buttons;
@@ -177,10 +178,10 @@ async function moving(url, [w, h]) {
   const { ctx, page } = await open(url, w, h, { hasTouch: w < 800 });
   await settle(page);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, (url === '/' ? 'home' : url.replace(/^\/|\/$/g, '').replace(/\//g, '-')) + '-' + w + '.png') });
-  const top = await page.evaluate(() => ({ cls: window.__cls, fonts: ['PT Serif', 'Lato'].filter(f => !document.fonts.check('16px "' + f + '"')), main: [...document.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost),.cvs-drop,.cvs-play')].some(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert],[hidden]'); }) }));
+  const top = await page.evaluate(() => ({ reads: document.body.dataset.entry === 'legal', cls: window.__cls, fonts: ['PT Serif', 'Lato'].filter(f => !document.fonts.check('16px "' + f + '"')), main: [...document.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost),.cvs-drop,.cvs-play')].some(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert],[hidden]'); }) }));
   if (top.cls > .05) fail(url, w, '11.4 the page jumps as it loads', 'a shift of ' + top.cls.toFixed(3));
   if (top.fonts.length) fail(url, w, '16.1 a font did not load', top.fonts.join(', '));
-  if (w < 500 && !top.main) fail(url, w, '1.2 on a phone the main button is not on the first screen');
+  if (w < 500 && !top.main && !top.reads) fail(url, w, '1.2 on a phone the main button is not on the first screen');
   for (const y of await stops(page, h)) {
     await page.evaluate(v => scrollTo(0, v), y); await page.waitForTimeout(380);
     const p = await page.evaluate(() => __look.probe());
@@ -260,11 +261,11 @@ async function still(url, [w, h]) {
 async function plain(url, [w, h]) {
   const { ctx, page } = await open(url, w, h, { javaScriptEnabled: false });
   await page.waitForTimeout(500);
-  const p = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, unseen: __look.unseen(), h1: !!document.querySelector('h1') && document.querySelector('h1').getBoundingClientRect().height > 10, btn: [...document.querySelectorAll('a.btn:not(.ghost)')].some(e => e.getBoundingClientRect().height >= 44) }));
+  const p = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, unseen: __look.unseen(), h1: !!document.querySelector('h1') && document.querySelector('h1').getBoundingClientRect().height > 10, reads: document.body.dataset.entry === 'legal', btn: [...document.querySelectorAll('a.btn:not(.ghost)')].some(e => e.getBoundingClientRect().height >= 44) }));
   if (p.wide > 1) fail(url, w, '14.1 with scripts off the page scrolls sideways', 'by ' + p.wide + 'px');
   for (const t of p.unseen) fail(url, w, 'with scripts off, words that cannot be seen', t);
   if (!p.h1) fail(url, w, 'with scripts off there is no headline');
-  if (!p.btn) fail(url, w, 'with scripts off there is no main button');
+  if (!p.btn && !p.reads) fail(url, w, 'with scripts off there is no main button');
   await ctx.close();
 }
 

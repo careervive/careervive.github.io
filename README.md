@@ -11,58 +11,96 @@ npm start
 
 It serves on the port in `PORT`, or 3000 if none is set. `serve.json` turns on clean web addresses, so `cv-score.html` answers at `/cv-score`, and `404.html` is shown for any address that does not exist.
 
-## Where it lives (22 November 2026)
+## Where it lives
 
 This repository is `careervive/careervive.github.io`, served by GitHub Pages from the `main` branch at
-https://careervive.github.io until www.careervive.io is pointed here. Every push to `main` is a release. The
-`.nojekyll` file tells GitHub to serve the files as they are. `package.json` and `serve.json` are kept for the
-Railway option below and are not used by GitHub Pages.
+www.careervive.io (the `CNAME` file). **Every push to `main` is a release.** The `.nojekyll` file tells GitHub to
+serve the files as they are. `package.json` and `serve.json` are for running it on your own computer and are not
+used by GitHub Pages.
 
-The video on `/cv-score-introduction` is `media/how-your-score-works.mp4` (2 minutes 36 seconds, 28 MB, Aneal's
-own film, 22 November 2026).
+## How the site is put together (22 December 2026)
 
-Changes of 22 November 2026, later: `privacy.html` and `terms.html` hold Aneal's own text from the Kajabi pages, word
-for word (last updated 26 July 2026); every page links to them. The webinar page and its links are gone (Aneal: "no
-more webinar"). `consent.js` is the cookie choice and the Meta pixel, loaded only after Accept. `job-search-os.html`
-is the platform's landing page.
+Aneal, 21 December 2026: "People have a number of entry points with CareerVive ... Most people who land on the
+CareerVive website have NO idea what we do ... we need to redesign the entire website". The whole site was rebuilt
+around one idea: one method (Clarity, your direction; Positioning, your STORY; Strategy, the how), four ways to use it,
+and one free first step.
 
-## Put it on Railway
+| Address | File | What it is | Entry key |
+| --- | --- | --- | --- |
+| `/` | `index.html` | What CareerVive does, and the four ways in | `home` |
+| `/job-search-os` | `job-search-os.html` | Way in 1, the app: what it does, the two CV packages and the three plans | `app` |
+| `/coaching` | `coaching.html` | Way in 2, coaching with Aneal for one month or three | `coaching` |
+| `/rise`, `/reposition`, `/build` | | The three coaching paths | `rise`, `reposition`, `build` |
+| `/one-to-one` | `one-to-one.html` | Way in 3, single sessions with Aneal | `one-to-one` |
+| `/training` | `training.html` | Way in 4, leadership and AI training | `training` |
+| `/programmes` | `programmes.html` | Every programme with its price, and "build your own" around a budget | `programmes` |
+| `/cv-score` | `cv-score.html` | The free first step. The form is first on the page | `cv-score` |
+| `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through | `thanks` |
+| `/results`, `/about` | | Reviews, and Aneal's story | `results`, `about` |
+| `/articles/` | `articles/index.html` | The list of articles, newest first | `articles` |
+| `/articles/human-intelligence-is-about-to-evolve` | in `articles/` | The article, 20 December 2026 | `articles` |
+| `/privacy`, `/terms` | | The legal pages | `legal` |
+| any address that is not there | `404.html` | "This page has moved on", with "Find where to start" | `other` |
 
-1. Push this folder to a GitHub repository.
-2. In Railway, create a service from that repository. Railway sees `package.json` and runs `npm start`. No settings are needed.
-3. Point the domain at the service once the checks below are done.
+Every page ends by pointing at the other ways in and at the free CV score, so the site reads as one thing. Prices
+are shown on `/programmes` and `/job-search-os` only.
 
-## If it goes inside the CV CRM service instead
+The other `.html` files are small forwarding pages for old or likely addresses (`/platform`, `/app`, `/packages`,
+`/pricing`, `/vision-call` and so on). Leave them as they are. To add one, copy `platform.html` and change the
+address it names in four places.
 
-The site can also be served by the CRM service itself (`cvcrm-production` on Railway) instead of a service of its own. Whoever does this needs to look at the CRM's code first, because this folder was built without sight of it.
+### The shared parts
 
-1. Copy the pages and the `img` folder into the CRM repository as a static folder. `package.json`, `serve.json` and `.gitignore` are only for the stand-alone option and are not needed.
-2. Serve that folder at the root of the site with clean addresses, so `/cv-score` answers with `cv-score.html` and `/` with `index.html`. Unknown addresses should return `404.html` with a 404 status.
-3. Keep the CRM's own routes ahead of the static pages. `/public/send-cv`, `/public/send-later`, the sign-in and everything under `/vision` must keep working exactly as they do today.
-4. In `cv-score.html`, set `data-service=""` on the card with id `cvs-card`. The form then posts to `/public/send-cv` on the same address, and the allowed origins question below goes away.
-5. Work on a branch and open a pull request. Nothing here changes what the CRM does with a CV, the consent words or anything a client is charged. If a change would touch any of those, propose it and wait for Aneal's yes.
+- **`partials/`** holds the three blocks every page shares: `head.html` (what goes in the `<head>`), `header.html`
+  (the top of the page and the menu) and `footer.html`. Each page carries a copy between markers such as
+  `<!-- shell:header -->` and `<!-- /shell:header -->`. **Never edit a shared block inside a page.** Edit the partial,
+  then run `node tools/shell.mjs`, which copies it into every page.
+- **`assets/site.css`** is the one stylesheet: the colours, the five text sizes, the spacing and every shared
+  component. **`assets/site.js`** is the one script: the menu, the scroll scenes, the review strip, the forms.
+  A page with something of its own has a small file in `assets/pages/`.
+- **`assets/offers.js`** is the one price file. No page types a price by hand: it marks the place
+  (`data-price="your-cv"`, `data-rise="your-cv"`, `data-plan="member"`) and the file writes it in. The two CV
+  packages and the three plans are sold in the app, whose own price list is the truth for them; read the top of
+  `offers.js` before changing a price.
+- **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
+- **`img/`** holds the photographs. The yellow (`#F5B841`) is the one accent colour, used for a page's main button
+  and for Aneal's own marks.
 
-## Pages
+### What must not change without Aneal's yes
 
-| Address | File | What it is |
-| --- | --- | --- |
-| `/` | `index.html` | Homepage |
-| `/rise`, `/reposition`, `/build` | | The three coaching paths |
-| `/training` | `training.html` | Leadership and AI training |
-| `/cv-score` | `cv-score.html` | The free CV score. The form is first on the page |
-| `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through |
-| `/job-search-os` | `job-search-os.html` | The platform |
-| `/webinar` | `webinar.html` | Future of Work webinar |
-| `/results`, `/about` | | Reviews, and Aneal's story |
-| `/articles/` | `articles/index.html` | The list of articles, newest first |
-| `/articles/human-intelligence-is-about-to-evolve` | `articles/human-intelligence-is-about-to-evolve.html` | The article, 20 December 2026 |
-| `/articles/where-the-jobs-are-going-in-2027` | `articles/where-the-jobs-are-going-in-2027.html` | The first version's address, which forwards to the article above |
+- **The CV score form.** Its markup and its script on `/cv-score`, and the script on the page after it, are carried
+  over from the earlier site byte for byte, because the CRM reads the form's fields by name. Each sits between
+  `<!-- kept:... -->` markers and `tools/check.mjs` holds it to a fingerprint.
+- **The words under the form** about where the CV goes and how long it is kept.
+- **The Privacy Notice and the Terms.** Aneal's own text, word for word, held to a fingerprint.
+- **An article's words** (the `ar-col` block), and the reviews and messages, which are quoted as they were written.
+- **`consent.js`**, the cookie choice and the Meta pixel, which loads only after Accept. The Privacy Notice
+  describes exactly what it does.
 
-Every main button on the site leads to `/cv-score#score`, which is the form.
+## The checks
+
+Run all four before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
+
+```
+node tools/check.mjs     # the files: shared blocks, links, the kept form, the legal words, the voice rules, the style rules
+node tools/prices.mjs    # the prices: the price file against the app's own list, and the rule for the date
+node tools/form.mjs      # the CV score form, driven in a browser against a stand-in for the CRM
+node tools/look.mjs      # every page on a phone, a tablet and a laptop: contrast, tap sizes, the keyboard, less movement
+```
+
+`npm test` runs the four in that order. `form.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
+site on your own computer and answer for the CRM themselves, so nothing is sent anywhere. `look.mjs` takes about a
+minute a page; `node tools/look.mjs --pages /,/programmes` looks at only those.
+
+The rules the checks hold are Aneal's "Website tidy-up and upgrade rules" and his "Website and app checker"; the
+rule's number is in each message.
+
+`node tools/preview.mjs <folder>` writes a click-through copy of the site that can be opened from any folder. In it
+no form can send anything and the cookie script is left out.
 
 ## How the CV form talks to the CRM
 
-It is the same contract as the Kajabi page it replaces, so the CRM needs no change to its endpoints.
+It is the same contract as the Kajabi page it first replaced, so the CRM needs no change to its endpoints.
 
 - The card with id `cvs-card` in `cv-score.html` carries the settings: `data-service` (the CRM, `https://cvcrm-production.up.railway.app`), `data-path` (`/public/send-cv`), `data-later` (`/public/send-later`) and `data-thanks` (`/cv-score-introduction`).
 - "Get my CV scored" sends a `multipart/form-data` POST to `data-service + data-path` with these fields: `file`, `target_role_1`, `not_sure`, `email`, `target_role_2`, `industry`, `brief`, and `website` (a hidden box that stays empty for real people).
@@ -73,41 +111,65 @@ It is the same contract as the Kajabi page it replaces, so the CRM needs no chan
   - a failed reply with `need_email: true`: the email box opens and shows the reply's `detail`;
   - any other failed reply: the card shows `detail`, or "Your CV could not be sent. Please try again in a moment."
 - Before moving on, the page stores `cvs-score-page` and `cvs-sent` in the tab's session storage. The next page uses `cvs-sent` to count one Meta Lead, and only if the Meta pixel (`fbq`) is on the page.
+- The CRM answers only the web addresses on its allowed list (`CVA_CORS_ORIGINS`). A copy of the site on any other address cannot send a CV or show a reader count.
 
-## Before the domain is pointed here
+`node tools/form.mjs` proves all of this in a browser, with 57 checks. No CV is ever sent to the real CRM by a check.
 
-1. **Allowed origins.** The CRM must accept requests from this site's address. Test with one real CV from the Railway address before switching the domain. If the CRM only allows `https://www.careervive.io`, add the Railway address for the test.
-2. **The video.** Done 22 November 2026: `data-video` is `/media/how-your-score-works.mp4`, kept in this repository, and it plays in the page.
-3. **The webinar link.** The "Join the webinar" buttons in `webinar.html` point to `https://www.careervive.io/webinar`, which is the Kajabi page today. Once this site holds that address the button would point at itself. Replace it with the registration link.
-4. **Privacy and terms.** The footer and the form link to `https://www.careervive.io/privacy` and `/terms`. Those pages are on Kajabi today and are not in this folder. Add them as `privacy.html` and `terms.html`.
-5. **The Meta pixel.** Kajabi loads it today. This site has to load it itself, after cookie consent, or Instagram leads stop being counted. The pages already call `fbq('track', 'Lead')` when it is present.
-6. **The words under the form** about where the CV goes and how long it is kept are copied from the live page, word for word. Change them only with Aneal's yes.
-7. **The logo.** `img/cv-logo.png` is a 228 pixel image. Swap in the original artwork when it is available.
+## Counting where people come in (switched off)
 
-## Tested
+Every page says which way in it is (`<body data-entry="...">`), and the shared script is ready to tell the CRM, with
+no cookie and nothing kept on the visitor's device, which page was opened and which button was pressed, and to send
+the enquiry forms on Coaching, One to one, Training and Programmes into the CRM. **Both are switched off**, in
+`partials/head.html`:
 
-Served from this folder with `npm start` and tested in a browser at phone and desktop width: every link on every page, both menus, the scroll to the form, the animations, and the form against a stand-in for the CRM (a new send, a CV with no email, a person who already has a score, the CRM being down). No CV has been sent to the real CRM from this build.
+```
+<meta name="cv-counts" content="off">
+<meta name="cv-enquiries" content="off">
+```
 
-## Articles (20 December 2026)
+They stay off until the CRM has the two addresses that receive them (`/public/site-count` and `/public/enquiry`)
+and the Privacy Notice says so. With them off nothing new is sent anywhere: in place of each enquiry form the page
+offers WhatsApp and email to Aneal, and on Programmes the WhatsApp message carries the programme the visitor chose.
+When they are switched on, release the CRM first and the website second. Nothing is ever sent from a preview or from
+a copy on your own computer.
 
-Aneal asked for an Articles page and his first article, "Where the jobs are going in 2027". The article is his text, word for
-word, with one typing slip corrected ("aThe rejections"). Its figures were checked against the World Economic Forum's own
-press release for the Future of Jobs Report 2027. Articles is in the top menu, the phone menu and the footer of every page.
+## Articles
 
-To add an article: copy `articles/human-intelligence-is-about-to-evolve.html` to a new file name in `articles/`, change the
-title, description, addresses and date in the head and the words in the `ar-col` block, then add a card for it at the top
-of the list in `articles/index.html` and a line in `sitemap.xml` and `llms.txt`. The newest article goes first.
+To add an article:
 
-Later on 20 December 2026: Aneal replaced the first article with a fuller one, "Human intelligence is about to evolve", at
-`/articles/human-intelligence-is-about-to-evolve`. The first address forwards to it. Six edits he agreed are in the text: "the days between Christmas and
-January" for "two or three weeks", "displaced" for "lost" (the report's word), and four cuts (a question, a saying, one
-clause that claimed the report's support, and the last line of the washing machine paragraph), with "I think" added to
-one line of his own reasoning.
+1. Copy `articles/human-intelligence-is-about-to-evolve.html` to a new file name in `articles/`.
+2. In its `<head>`, change the title, the description, the addresses and the date, here and in the block of
+   structured data.
+3. At the top of the page change the heading and the line with the date and reading time, and give the `ar-reads`
+   element the new file's name as its `data-slug`.
+4. Replace the words in the `ar-col` block. The classes it uses are in `assets/pages/article.css`: `ar-lead` for the
+   opening paragraph, `ar-nums` for a row of figures, `ar-pull` for a line set large, `ar-box` for a panel,
+   `ar-steps` for a numbered list, `ar-cta` for the invitation to the CV score, `ar-end`, `ar-by` and `ar-src`.
+5. Add a card for it at the top of the list in `articles/index.html`, and a line in `sitemap.xml` and `llms.txt`.
+6. Run the checks.
 
-## The reader count on an article (20 December 2026)
+The article of 20 December 2026 is Aneal's own text. Its figures were checked against the World Economic Forum's
+press release for the Future of Jobs Report 2027. Six edits he agreed are in the text: "the days between Christmas
+and January" for "two or three weeks", "displaced" for "lost" (the report's word), and four cuts (a question, a
+saying, one clause that claimed the report's support, and the last line of the washing machine paragraph), with "I
+think" added to one line of his own reasoning. Its first address,
+`/articles/where-the-jobs-are-going-in-2027`, forwards to it.
+
+### The reader count on an article
 
 Aneal asked for a readers counter that actually works. The site is static, so the number is kept by the CRM
 (`/public/article-reads`, the same service the CV form uses). The article page asks for the number when it loads, and
 once the article has been open and in view for 15 seconds it tells the CRM it was read. One reader counts once a day.
 No cookie is set and nothing is stored on the reader's device. If the CRM cannot be reached, no count is shown. The
-count is the `ar-reads` element beside the date; a new article gets it by keeping that element with its own `data-slug`.
+count is the `ar-reads` element beside the date; a new article gets it by keeping that element with its own
+`data-slug`. Changing a slug starts that article's count again from nothing.
+
+## Earlier notes
+
+- 22 November 2026: the site moved from Kajabi to this repository. `privacy.html` and `terms.html` hold Aneal's own
+  text from the Kajabi pages, word for word (the Privacy Notice last updated 22 November 2026, the Terms 26 July
+  2026). The webinar page is gone (Aneal: "no more webinar"); its address forwards. The film on
+  `/cv-score-introduction` is `media/how-your-score-works.mp4` (2 minutes 36 seconds, 28 MB, Aneal's own film).
+- The logo, `img/cv-logo.png`, is a 228 pixel image. Swap in the original artwork when it is available.
+- Nothing here changes what the CRM does with a CV, the consent words or anything a client is charged. If a change
+  would touch any of those, propose it and wait for Aneal's yes.

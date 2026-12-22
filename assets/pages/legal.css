@@ -1,0 +1,12 @@
+/* The Privacy and Terms pages. The legal words are Aneal's own, carried over exactly (tools/check.mjs holds them to
+   their fingerprint), so these styles dress the tags that text uses. Like an article, it is read dark on light. */
+.legal{background:var(--cream);color:var(--navy);margin-inline:clamp(8px,2vw,24px);border-radius:24px;padding:var(--g5) var(--g3)}
+.legal>*{max-width:680px;margin-inline:auto}
+.legal h2{font:var(--t-head);color:var(--navy);margin-top:var(--g4);text-wrap:balance}
+.legal h2:first-child{margin-top:0}
+.legal p{font:var(--t-body);line-height:1.7;color:var(--navy);margin-top:var(--g2);text-wrap:pretty}
+.legal p.cv-lead{font:var(--t-label);line-height:1.5;margin-top:var(--g1)}
+.legal a{color:var(--blue);font-weight:700;text-underline-offset:.2em;overflow-wrap:anywhere}
+.legal :focus-visible{outline-color:var(--navy)}
+.legal-top .small a{color:var(--cream);text-underline-offset:.2em}
+@media (max-width:860px){.legal{padding:var(--g4) var(--g2)}}

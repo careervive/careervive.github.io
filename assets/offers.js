@@ -12,7 +12,8 @@
  * the file src/lib/core/stripe-prices.json, under "cv": "christmasEnds" is the instant, tier "cv" is Your CV and tier
  * "full" is Your CV and Career Pack, and for each tier "christmas" is the lower price and "regular" the price after
  * it. The three plans further down come from the same file, under "plans". Change the app's list first, then this
- * file straight after. `npm test` compares the two whenever the app's repository is on the same computer.
+ * file straight after. `node tools/prices.mjs` (part of `npm test`) compares the two whenever the app's repository is
+ * on the same computer.
  *
  * The rule for the date is the app's rule (cv-price-list.mjs in the same folder of the app): before the instant in
  * "ends" the lower price is shown, and from that instant on the regular price. While the lower price is on, the one

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /cv-score-introduction
+Disallow: /partials/
+Disallow: /tools/
 
 Sitemap: https://www.careervive.io/sitemap.xml
