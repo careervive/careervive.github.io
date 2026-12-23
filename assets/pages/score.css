@@ -133,20 +133,16 @@
 .also{border-top:1px solid var(--line)}
 .also li{padding-block:12px;border-bottom:1px solid var(--line)}
 
-/* ---------- /cv-score: Aneal's line, large, one sentence to a line, with its paragraph under it ---------- */
+/* ---------- /cv-score: Aneal's line, large, one sentence to a line. It follows the reviews on the same ground ---------- */
+.said{padding-top:0}
 .said .note{max-width:none;gap:var(--g3)}
 .said .note blockquote p{font:var(--t-title);max-width:none}
 .said .note blockquote span,.thanks h1 span{display:block}
-.said .note .stack>p{max-width:65ch}
 .said .note img{width:64px;height:64px}
 @media (max-width:640px){.said .note{flex-direction:column;gap:var(--g2)}}
 
 /* ---------- The bar on a phone: the same two ways as the two cards at the top ---------- */
 .bar .btn{flex:1 1 0;min-width:0;padding-inline:var(--g1)}
-
-/* ---------- Steps that are named in words (First, Then, After that) carry no number ---------- */
-.nsteps.named li::before{content:none}
-@media (max-width:860px){.nsteps.named li{display:flex;flex-direction:column;gap:4px}}
 
 /* ---------- /cv-score-introduction: the page after sending a CV ---------- */
 /* The opening: the words at the left and Aneal's film at the right, both on the first screen */
