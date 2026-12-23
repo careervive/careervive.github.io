@@ -25,6 +25,8 @@ html:not(.js) .ways,html:not(.js) #waySets{display:none}
 /* A single session: one row under the first steps */
 .single{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--g2) var(--g4)}
 .single>div{display:flex;flex-direction:column;gap:var(--g1)}
+/* The first card stands on the blue, so its button is the white one: easy to find, and yellow stays with the page's own main button */
+.single.is-blue .btn.ghost{background:var(--white);border-color:var(--white);color:var(--navy)}
 .after{max-width:720px}
 /* Once a programme is chosen the cards are put away, and the space they stood in goes with them */
 #waySets:has(>#sets[hidden]){display:none}

@@ -66,7 +66,7 @@ Five sizes, no more (check 5.2); there is no `--t-lead`. A bare `<h3>` is still 
 <a class="btn ghost" href="/programmes">See the programmes and prices</a>
 ```
 - `.btn` is the filled yellow button: ONE per screen (check 8.3 fails on two; the fixed bar already steps aside).
-  On a light tone it gets its navy outline by itself.
+  On a light tone it gets a thin amber edge by itself.
 - `.btn ghost` is the outlined button (cream on dark, ink on light). `.link` is a bold underlined text link, 44px
   tall. `.tl` is a link inside a sentence.
 - A button's words never wrap (check 9.3). On a phone a `.row` puts the button full width and the link under it.

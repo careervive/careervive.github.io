@@ -54,7 +54,7 @@
 /* The one accent is yellow (Aneal, 22 Dec 2026). It means two things only: this is the action (a main button), and
    this is where you are (the stage you are on, the option you chose). Borders and rings are the tone's own colours,
    so the button is the only yellow shape on a screen (in the menu, a yellow line marks the page you are on). On a light
-   tone the button gains a thin navy outline (--btn-line).
+   tone the button gains a thin amber edge (--btn-line), so its shape is clear on white.
    The ground: --bg is the tone a block stands on. A card stands on --card, and tells what is inside it so. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
@@ -65,23 +65,23 @@ body{background:var(--night);color:var(--fg);font:var(--t-body);margin:0;overflo
 [data-z="3"],[data-z="6"]{--bg:var(--blue);--card:rgb(201 226 242 / .07);--next:var(--slate);--muted:#E3EFF8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:#E3EFF8}
 [data-z="4"],[data-z="5"]{--bg:var(--slate);--card:var(--navy);--next:var(--dawn);--muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5)}
 /* The light tones, and a sheet of paper, which is light in both looks */
-:root[data-look="day"] [data-z="5"],:root[data-look="day"] [data-z="6"],.paper,.is-white,[data-z="3"] .rev{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--white);--field:var(--white);--btn-line:rgb(20 48 78 / .62);--ghost:var(--blue);--ring:var(--blue);--muted:var(--ink2);--line:var(--rule);--edge:#5C86A9;--next:var(--rule);--mark:var(--petrol);--title:var(--blue);--dot:var(--blue);--on-dot:var(--white);--uline:var(--steel);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .4)}
+:root[data-look="day"] [data-z="5"],:root[data-look="day"] [data-z="6"],.paper,.is-white,[data-z="3"] .rev{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--white);--field:var(--white);--btn-line:#BC7C08;--ghost:var(--blue);--ring:var(--blue);--muted:var(--ink2);--line:var(--rule);--edge:#5C86A9;--next:var(--rule);--mark:var(--petrol);--title:var(--blue);--dot:var(--blue);--on-dot:var(--white);--uline:var(--steel);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .4)}
 :root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white)}
 :root[data-look="day"] [data-z="6"]{--bg:var(--white);--card:#EAF3FA}
 /* The old blue as a band: one to a page, for the proof (the moves people have made and what they say) */
 section[data-z="3"]{background:linear-gradient(180deg,var(--band1),var(--band2))}
-/* Where a light panel meets the dark or the band, its corners are round, as the panels on the site before were.
-   The corners are painted on the panel's own ground, so nothing on the page moves. */
-:root[data-look="day"] section:is([data-z="5"],[data-z="6"]){--ct:transparent;--cb:transparent;background:
-  radial-gradient(circle at 100% 100%,transparent calc(var(--corner) - .5px),var(--ct) var(--corner)) 0 0/var(--corner) var(--corner) no-repeat,
-  radial-gradient(circle at 0 100%,transparent calc(var(--corner) - .5px),var(--ct) var(--corner)) 100% 0/var(--corner) var(--corner) no-repeat,
-  radial-gradient(circle at 100% 0,transparent calc(var(--corner) - .5px),var(--cb) var(--corner)) 0 100%/var(--corner) var(--corner) no-repeat,
-  radial-gradient(circle at 0 0,transparent calc(var(--corner) - .5px),var(--cb) var(--corner)) 100% 100%/var(--corner) var(--corner) no-repeat,
-  var(--bg)}
-:root[data-look="day"] section:is([data-z="5"],[data-z="6"]):has(+section[data-z="3"]){--cb:var(--band1)}
-:root[data-look="day"] section[data-z="1"]+section:is([data-z="5"],[data-z="6"]){--ct:var(--foot)}
-:root[data-look="day"] section[data-z="3"]+section:is([data-z="5"],[data-z="6"]){--ct:var(--band2)}
-:root[data-look="day"] main>section:is([data-z="5"],[data-z="6"]):last-of-type{--cb:var(--night)}
+/* Where a light panel meets the opening, the band or the footer, its corners are round, as the panels on the site before
+   were. Behind the panel lies a strip of the dark neighbour's own colour (--ct above, --cb below) that reaches 2px into
+   the neighbour, and the round panel lies on it (two light panels overlap by 1px in the same way). So nothing on the
+   page moves, and no line shows between two blocks at any zoom. The panel's own ground is taken away, because a browser
+   fills a part-covered edge with it. A browser too old for :has() shows the lower corners square. */
+:root[data-look="day"] main>:is([data-z="5"],[data-z="6"]){position:relative;z-index:1;background:none;--ct:transparent;--cb:transparent;--rt:0px;--rb:0px;--over:-1px}
+:root[data-look="day"] main>[data-z="1"]+:is([data-z="5"],[data-z="6"]){--ct:var(--foot);--rt:var(--corner);--over:0px}
+:root[data-look="day"] main>[data-z="3"]+:is([data-z="5"],[data-z="6"]){--ct:var(--band2);--rt:var(--corner);--over:0px}
+:root[data-look="day"] main>section:is([data-z="5"],[data-z="6"]):last-of-type{--cb:var(--night);--rb:var(--corner)}
+:root[data-look="day"] main>:is([data-z="5"],[data-z="6"]):has(+[data-z="3"]){--cb:var(--band1);--rb:var(--corner)}
+:root[data-look="day"] main>:is([data-z="5"],[data-z="6"])::before{content:"";position:absolute;inset:-2px 0;z-index:-1;pointer-events:none;background:linear-gradient(var(--ct),var(--ct)) top/100% calc(var(--corner) + 2px) no-repeat,linear-gradient(var(--cb),var(--cb)) bottom/100% calc(var(--corner) + 2px) no-repeat}
+:root[data-look="day"] main>:is([data-z="5"],[data-z="6"])::after{content:"";position:absolute;inset:var(--over) 0 0;z-index:-1;pointer-events:none;background:var(--bg);border-radius:var(--rt) var(--rt) var(--rb) var(--rb)}
 p,h1,h2,h3,figure,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 p{text-wrap:pretty}
@@ -647,7 +647,7 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
    the blue sooner, so the first screen is blue. */
 section.open[data-z="1"]{--sun:linear-gradient(0deg,transparent,transparent);background:var(--sun),linear-gradient(180deg,var(--night) 0,#1F426B 36%,var(--blue) 74%,var(--foot) 100%)}
 @media (min-width:861px){section.open[data-z="1"]:has(.open-pic,.shot,.thanks-v){--sun:linear-gradient(0deg,var(--foot) 0,rgb(49 91 141 / 0) 22%),radial-gradient(44% 54% at 80% 58%,rgb(98 151 206 / .5) 0,rgb(98 151 206 / 0) 100%)}}
-@media (max-width:860px){section.open[data-z="1"]{background:linear-gradient(180deg,var(--night) 0,#1F426B 200px,var(--blue) 520px,var(--foot) 100%)}}
+@media (max-width:860px){section.open[data-z="1"]{background:linear-gradient(180deg,var(--night) 0,#1F426B min(200px,34%),var(--blue) min(520px,74%),var(--foot) 100%)}}
 .open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g4);align-items:center}
 .open-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2);max-width:680px}
 .open-t .row{margin-top:var(--g1)}
@@ -770,6 +770,11 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   .person>img{aspect-ratio:3/2;object-position:50% 14%}
   .close .card{padding:var(--g3)}
 }
+/* On a phone cards stand close together, so their shadows are short: no grey between them */
+@media (max-width:860px){
+  :root[data-look="day"]{--short:0 1px 2px rgb(20 48 78 / .06),0 8px 16px -12px rgb(20 48 78 / .3)}
+  :root[data-look="day"] :is([data-z="5"],[data-z="6"]){--lift:var(--short)}
+}
 /* Two doors on a phone: the cards stay side by side, so everything in them is smaller and the button fills the card */
 @media (max-width:640px){
   .doors{gap:var(--g1)}
@@ -782,10 +787,16 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
    Each brings its own tokens, so everything in it reads on any ground.
    Blue is the one to look at first: the CV written for you, the programme he would recommend, the closing card.
    Night is a piece of the app itself (its film, the example score), or the third of three. */
-.is-blue,.card.best,.is-night,:root[data-look="day"] section:is([data-z="5"],[data-z="6"]) .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--navy);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#DCEAF5;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);color:var(--fg)}
+.is-blue,.card.best,.is-night,:root[data-look="day"] :is([data-z="5"],[data-z="6"]) .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--navy);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#DCEAF5;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);color:var(--fg)}
 .is-blue,.card.best{--card:linear-gradient(250deg,var(--lit),var(--blue) 66%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .5);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(20 48 78 / .7)}
-.is-night,:root[data-look="day"] section:is([data-z="5"],[data-z="6"]) .shot{--card:linear-gradient(250deg,#24507F,var(--navy) 70%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .3);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(14 32 54 / .7)}
+.is-night,:root[data-look="day"] :is([data-z="5"],[data-z="6"]) .shot{--card:linear-gradient(250deg,#24507F,var(--navy) 70%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .3);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(14 32 54 / .7)}
 .is-white,[data-z="3"] .rev{--bg:var(--white);background:var(--white);color:var(--fg);border-color:var(--white);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 26px 54px -30px rgb(8 20 36 / .7)}
+@media (max-width:860px){
+  .is-blue,.card.best,.is-night,:root[data-look="day"] :is([data-z="5"],[data-z="6"]) .shot,.paper{box-shadow:0 1px 2px rgb(20 48 78 / .08),0 12px 22px -16px rgb(14 32 54 / .5)}
+}
+/* A form on the blue keeps white fields with navy words */
+.is-blue .field{--fg:var(--ink);--field:var(--white)}
+.is-blue .enq{background:none;box-shadow:none}
 /* A row that builds: each card a deeper blue than the last, because it comes later or holds more (light look only) */
 :root[data-look="day"] .tint2{--card:#D6E7F4;--line:#B0CFE4}
 :root[data-look="day"] .tint3{--card:#C3DCEE;--line:#9AC1DB;--muted:#36506B}
