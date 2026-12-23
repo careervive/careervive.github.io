@@ -6,6 +6,9 @@
  * order of their totals each time the page runs. A programme that is only an app item is bought in the app, with
  * the app's own button. Any other programme is sent to Aneal: on WhatsApp, or (when enquiries are switched on) with
  * a first name and an email that go to the CRM.
+ *
+ * A card says its name, then what you get, then its price, each once. tools/builder.mjs reads the cards in a browser:
+ * every card keeps a ".price" (its total), an ".items" list whose lines carry their prices, and one ".btn".
  */
 document.addEventListener('DOMContentLoaded', () => {
   const CV = window.CV, O = window.CV_OFFERS; if (!CV || !O) return;
@@ -21,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     deep:    { slug: 'deep-dive', n: 'The Deep Dive with me', m: 'The Deep Dive with Aneal', s: 'Your direction and your stories, drawn out in conversation.' },
     m1:      { slug: 'coaching-1-month', n: 'Month one of coaching', s: 'Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.' },
     c3:      { slug: 'coaching-3-months', n: 'Three months of coaching', s: 'Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
-    ai:      { slug: 'ai-training', n: 'AI training, four weeks', s: 'With online learning, tied to your own career and the level you are going for.' }
+    ai:      { slug: 'ai-training', n: 'AI training, four weeks', s: 'With online learning, tied to your own career and the level you’re going for.' }
   };
   const RUNGS = [
     { id: 'cv', items: ['cv'], covers: ['cv'] },
@@ -34,15 +37,19 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'c3', items: ['c3'], covers: ['cv', 'linkedin', 'direction', 'stories', 'search', 'apps', 'interviews'] }
   ];
   const NEED = { direction: 'working out your direction', linkedin: 'your LinkedIn profile', stories: 'your stories, drawn out with me', search: 'finding the right roles', apps: 'cover letters and application questions', interviews: 'interview preparation' };
-  // The ready-made programmes: the same prices as the calculator, put together in advance
+  // The ready-made programmes: the same prices as the calculator, put together in advance. Their cards are written in
+  // the page itself (programmes.html, inside #sets), in this order, so the page does not jump as it loads; this list
+  // says what is in each, and this file fills in the prices. "note" is the line under "Your programme" once one is chosen.
   const SETS = [
-    { slug: 'set-first-step', title: 'Your CV and Career Pack', items: ['cvdir'], note: 'You do this yourself on the CareerVive app, in your own time.' },
-    { slug: 'set-written-with-aneal', title: 'Your CV and LinkedIn, written with me', mt: 'Your CV and LinkedIn, written with Aneal', items: ['cvli'], note: 'I write both with you.' },
-    { slug: 'set-deep-dive', title: 'The Deep Dive', items: ['deep'], note: 'One to one with me.' },
-    { slug: 'set-one-month', title: 'One month of coaching', items: ['m1'], note: 'Four weeks, one to one with me.' },
-    { slug: 'set-three-months', title: 'Three months of coaching', items: ['c3'], note: 'Three months, one to one with me.' },
-    { slug: 'set-future', tag: 'What I’d recommend', title: 'Ready for the future of work', items: ['c3', 'ai'], best: true, note: 'Three months, one to one with me, with the AI training.' }
+    { slug: 'set-first-step', items: ['cvdir'], note: 'You do this yourself on the CareerVive app, in your own time.' },
+    { slug: 'set-written-with-aneal', mt: 'Your CV and LinkedIn, written with Aneal', items: ['cvli'], note: 'I write both with you.' },
+    { slug: 'set-deep-dive', items: ['deep'], note: 'One to one with me.' },
+    { slug: 'set-one-month', items: ['m1'], note: 'Four weeks, one to one with me.' },
+    { slug: 'set-three-months', items: ['c3'], note: 'Three months, one to one with me.' },
+    { slug: 'set-future', items: ['c3', 'ai'], best: true, note: 'Three months, one to one with me, with the AI training.' }
   ];
+  // A single session, chosen from its own card. The card is a proposal, in the page between its two marks; without it this is never used.
+  const SESSION = { slug: 'own', title: O.items['single-session'].name, items: ['session'], left: [], note: 'One to one with me.' };
   const S = { level: 'm', budget: 500, clarity: 'options', pos: [], find: [] };
   const price = k => O.price(ITEMS[k].slug, LEVELS[S.level]);
   const total = items => items.reduce((a, k) => a + price(k), 0);
@@ -62,36 +69,47 @@ document.addEventListener('DOMContentLoaded', () => {
     out.push(mk('What I’d recommend', 'Ready for the future of work', top ? b : m, ['ai'], true));
     return out;
   }
-  const itemRows = p => p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span><b>${gbp(price(k))}</b></li>`).join('');
+  // What is in a chosen programme, line by line. With one thing in it the price above is that thing's price, so the line does not say it again.
+  const itemRows = p => p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span>${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');
   const leftNote = p => p.left.length ? `Not in this one yet: ${p.left.map(n => NEED[n]).join(', ')}. You can add any of it later.` : 'This covers everything you chose.';
 
-  let PK = [], FX = [], shown = [0, 0, 0], shownF = [], way = 'sets';
+  let PK = [], FX = [], shown = [0, 0, 0], way = 'sets';
   const box = () => $(way === 'sets' ? '#sets' : '#pkgs');
   function bar() { const L = way === 'sets' ? FX : PK; if (!L.length) return; $('#barP').textContent = gbp(L[0].t) + ' to ' + gbp(L[L.length - 1].t); $('#barS').textContent = 'From ' + gbp(L[0].t); }
   function tween(el, from, to) { if (RM || from === to) { el.textContent = gbp(to); return; } const t0 = performance.now();
     (function f(t) { const k = clamp((t - t0) / 280), e = 1 - Math.pow(1 - k, 3); el.textContent = gbp(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0); }
+  // A card of "Build my own". With one thing in it, that thing's price is the card's price, said once.
   const card = (p, i) => {
-    const app = appItem(p), rise = app ? O.rise(app) : '', kind = p.best ? '' : ' ghost';
+    const app = appItem(p), rise = app ? O.rise(app) : '', kind = p.best ? '' : ' ghost', one = p.items.length === 1;
     return `
-    <article class="pkg${p.best ? ' best' : ''}">
-      ${p.tag ? `<div class="tag">${p.tag}</div>` : ''}<h3>${p.title}</h3>
-      <div class="price" data-i="${i}">${gbp(p.t)}</div>
+    <article class="card pkg${p.best ? ' best' : ''}">
+      ${p.tag ? `<p class="tag">${p.tag}</p>` : ''}<h3>${p.title}</h3>
+      <ul class="items${one ? ' one' : ''}">${p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span><b${one ? ' class="price"' : ''}>${gbp(price(k))}</b></li>`).join('')}</ul>
+      ${one ? '' : `<p class="price">${gbp(p.t)}</p>`}
       ${rise ? `<p class="small">${rise}</p>` : ''}
-      ${!p.note && i === 0 && p.t > S.budget ? `<p class="small">This is a little over your amount. It’s the smallest step that makes a difference.</p>` : ''}
-      <ul class="items">${itemRows(p)}</ul>
-      <p class="small">${p.note || leftNote(p)}</p>
-      ${app ? `<a class="btn${kind}" href="${O.items[app].url}">${O.items[app].button}</a>` : `<button class="btn${kind}" data-go="${i}">Choose this programme</button>`}
+      ${i === 0 && p.t > S.budget ? `<p class="small">This is a little over your amount. It’s the smallest step that makes a difference.</p>` : ''}
+      <p class="small">${leftNote(p)}</p>
+      ${app ? `<a class="btn${kind}" href="${O.items[app].url}">${O.items[app].button}</a>` : `<button class="btn${kind}" type="button" data-go="${i}">Choose this programme</button>`}
     </article>`;
   };
+  // The ready-made cards are in the page. Each price there is marked for the price file; the level chosen goes on the
+  // marks that depend on it, the price file writes them all, and a card with more than one thing in it gets its total.
+  const setCards = $$('#sets .pkg');
+  function fillSets() {
+    FX = SETS.map((x, i) => ({ ...x, title: setCards[i] ? $('h3', setCards[i]).textContent : '', t: total(x.items), left: [] }));
+    $$('#sets [data-price][data-level]').forEach(el => el.setAttribute('data-level', LEVELS[S.level]));
+    O.fill($('#sets'));
+    setCards.forEach((c, i) => {
+      const sum = $('.price:not([data-price])', c); if (sum && FX[i]) sum.textContent = gbp(FX[i].t);
+      const app = FX[i] ? appItem(FX[i]) : '', a = $('a.btn', c); if (app && a) { a.href = O.items[app].url; a.textContent = O.items[app].button; }
+    });
+  }
   function render() {
     PK = build();
     $('#pkgs').innerHTML = PK.map(card).join('');
-    $$('#pkgs .price').forEach((el, i) => { tween(el, shown[i] || PK[i].t, PK[i].t); });
+    $$('#pkgs .pkg .price').forEach((el, i) => { tween(el, shown[i] || PK[i].t, PK[i].t); });
     shown = PK.map(p => p.t);
-    FX = SETS.map(x => ({ ...x, t: total(x.items), left: [] }));
-    $('#sets').innerHTML = FX.map((p, i) => (i % 3 ? '' : `<h3 class="grp">${i ? 'Coaching programmes' : 'First steps'}</h3>`) + card(p, i)).join('');
-    $$('#sets .price').forEach((el, i) => { tween(el, shownF[i] || FX[i].t, FX[i].t); });
-    shownF = FX.map(p => p.t);
+    fillSets();
     bar(); $('#go').hidden = true; $('#pkgs').hidden = false; $('#sets').hidden = false;
   }
   // The two ways: the ready-made programmes, or your own around your amount
@@ -119,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const stepAt = n => steps.forEach((s, k) => { s.classList.toggle('done', k < n); s.classList.toggle('cur', k === n); });
   let chosen = null;
   [$('#pkgs'), $('#sets')].forEach(c => c.addEventListener('click', e => {
-    const b = e.target.closest('[data-go]'); if (!b) return; const fixed = c.id === 'sets', p = (fixed ? FX : PK)[+b.dataset.go];
+    const b = e.target.closest('[data-go]'); if (!b) return; const fixed = c.id === 'sets';
+    const p = b.dataset.go === 'session' ? { ...SESSION, t: total(SESSION.items) } : (fixed ? FX : PK)[+b.dataset.go];
     const msg = `Hi Aneal, I’d like to go ahead with this programme.\n\n${p.mt || p.title}: ${gbp(p.t)}\n${p.items.map(k => '- ' + (ITEMS[k].m || ITEMS[k].n) + ' (' + gbp(price(k)) + ')').join('\n')}\n\nThe role I’m going for pays: ${S.level === 'm' ? 'up to £100k' : '£100k or more'}${fixed ? '' : '\nAmount I entered: ' + gbp(S.budget)}`;
     chosen = { choice: p.slug, level: LEVELS[S.level], amount: p.t, budget: fixed ? '' : S.budget, options: p.items.map(k => ITEMS[k].slug).join(',') };
     $('#goT').textContent = p.title; $('#goP').textContent = gbp(p.t); $('#goList').innerHTML = itemRows(p); $('#goLeft').textContent = p.note || leftNote(p); $('#goMsg').textContent = msg;
@@ -137,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).catch(old) : old())
       .then(() => { e.target.textContent = 'Copied'; sent(); })
       .catch(() => { e.target.textContent = 'Copy the message below'; $('#goMsg').classList.remove('sr'); sent(); }); });
-  $('#goBack').addEventListener('click', () => { $('#go').hidden = true; box().hidden = false; box().scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); });
+  $('#goBack').addEventListener('click', () => { $('#go').hidden = true; box().hidden = false; box().scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: way === 'sets' ? 'start' : 'center' }); });
 
   // "Send it to Aneal": a first name and an email, with the programme, the level and the total, to the CRM.
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, fn = form.elements.first_name, em = form.elements.email, send = $('button[type="submit"]', form);
@@ -162,14 +181,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (/director|executive/.test(location.hash)) { S.level = 'd'; $$('[data-key="level"] .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === 'd')); }
   setBudget(500);
   if (/own/.test(location.hash)) showWay('own');
-  // Every button that leads to the programmes opens the way it names. "Add it to my programme" goes to the programme with the AI training in it.
-  const go2 = el => el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: el.id === 'build' ? 'start' : 'center' });
+  // Every button that leads to the programmes opens the way it names.
   $$('a[href="#build"],[data-way]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
     if (a.dataset.way) showWay(a.dataset.way, a.tagName === 'BUTTON');
-    if (a.id !== 'addai') { go2($('#build')); return; }
-    $('#go').hidden = true; box().hidden = false; const b = $('.pkg.best', box()); go2(b); const f = $('[data-go]', b); if (f) f.focus({ preventScroll: true }); }));
-
-  /* ---------- The opening ---------- */
-  // Points of light leave the five columns behind Aneal and settle into him, once. Then the photo takes over.
-  CV.opening({ box: $('#cutw'), img: $('#me0'), canvas: $('#hc'), from: $('.colsh'), inside: false });
+    $('#build').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }));
 });

@@ -1,19 +1,52 @@
-/* The app page (/job-search-os): the four steps, shown as one worked example, and the packages and plans. */
-.talk,.opts{position:absolute;inset:9% 8%;display:flex;flex-direction:column;justify-content:center;gap:var(--g2)}
-.talk small,.opts small{font:var(--t-label);color:var(--muted)}
-.talk p{max-width:30ch;padding:var(--g2);border-radius:16px;border:1px solid var(--line)}
-.talk .c{background:rgb(245 243 238 / .06);align-self:flex-start}
-.talk .u{background:var(--cream);color:var(--night);align-self:flex-end;border-color:var(--cream)}
-.fx .talk [data-at]{opacity:0;transform:translateY(8px);transition:opacity .28s ease-out,transform .28s ease-out}
-.fx .talk [data-at].hl{opacity:1;transform:none}
-.opts li{border:1px solid var(--line);border-radius:16px;padding:var(--g2);display:flex;justify-content:space-between;gap:var(--g2);align-items:center}
-.opts li span{font:var(--t-small);color:var(--muted)}
-.fx .opts li.pick span{opacity:0;transition:opacity .28s ease-out}
-.fx .opts li.pick.hl span{opacity:1}
-.opts li.pick.hl,html:not(.fx) .opts li.pick{border-color:var(--cream);background:rgb(245 243 238 / .08)}
-/* The CV as it arrives is shown as it is: nothing in it waits for the scroll */
-.cvx.plain .ln b,.fx .cvx.plain .ln b{color:var(--muted);opacity:1;transform:none}
-.pk .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
+/* The app page (/job-search-os). Everything it shows is a shared piece from site.css (PATTERNS.md); this file places
+   them, and draws the two small examples of the app (a conversation, the options) from the tone's own colours. */
+
+/* The opening: on a laptop the words and the film of the app take half the width each (on a narrower one the words
+   keep the wider share, so the title stays at three lines). On a phone the film follows the buttons. */
+@media (min-width:1120px){#top .open-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:959px){#top .open-in{grid-template-columns:minmax(0,1fr);gap:var(--g3)}#top .shot{max-width:640px}}
+/* The CV price beside the main button: the amount, and the date line the price file writes while the lower price is on */
+.now{font:var(--t-body);font-variant-numeric:lining-nums tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
+.now b{font:var(--t-head)}
+.now small{font:var(--t-small);color:var(--muted)}
+@media (max-width:480px){.now{flex:1 1 100%;justify-content:center}#top .open-t>.link{align-self:center}}
+
+/* The four steps, each with its small example under it: a number beside a title and one line, as the shared numbered
+   steps are drawn, but written for the step itself (>li), because a step here holds a list of its own.
+   Two by two on a laptop, with the examples level with each other. */
+.app-steps{display:grid;grid-template-columns:minmax(0,1fr);counter-reset:n}
+.app-steps>li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--g2);row-gap:4px;align-content:start;padding-block:var(--g2) var(--g3);border-top:1px solid var(--line)}
+.app-steps>li::before{content:counter(n);grid-row:1/3;font:var(--t-label);width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
+.app-steps>li>h3,.app-steps>li>p{grid-column:2}
+.app-steps>li>.paper,.app-steps>li>.card{grid-column:1/-1;margin-top:var(--g2);align-self:start}
+@media (min-width:861px){
+  .app-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g4) var(--g3)}
+  .app-steps>li{padding-bottom:0}
+  @supports (grid-template-rows:subgrid){.app-steps>li{grid-template-rows:subgrid;grid-row:span 3}}
+}
+/* An example conversation: the Coach on the left, your answer on the right */
+.talk>.c,.talk>.u{max-width:30ch;padding:var(--g1) var(--g2);border-radius:16px;border:1px solid var(--line)}
+.talk>.c{align-self:flex-start;background:var(--inv)}
+.talk>.u{align-self:flex-end;background:var(--fg);color:var(--inv);border-color:var(--fg)}
+/* An example of the options: three job titles, one of them chosen */
+.opts{display:flex;flex-direction:column;gap:var(--g1)}
+.opts li{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);padding:var(--g1) var(--g2);border:1px solid var(--line);border-radius:16px;background:var(--inv)}
+.opts li span{font:var(--t-small);color:var(--muted);white-space:nowrap}
+.opts li.pick{border-color:var(--fg);font-weight:700}
+
+/* What the app does: eight things, a title and one line each */
+.does{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g4) var(--g3)}
+.does li{display:flex;flex-direction:column;gap:var(--g1);padding-top:var(--g2);border-top:1px solid var(--line)}
+@media (max-width:1000px){.does{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}}
+@media (max-width:560px){.does{grid-template-columns:minmax(0,1fr);gap:0}.does li{padding-block:var(--g2)}}
+
+/* What you are, who you are: his line is two sentences, and it breaks between them, never inside one */
+.who-you-are>h2{max-width:none}
+.who-you-are>h2>span{display:inline-block}
+.who-you-are>p{max-width:720px}
+
+/* The packages and the plans: a price and what stands beside it share one line, and the buttons of two cards are level */
+#cv .price,#plans .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
+#cv .card>.row{margin-top:auto}
+.app-note{max-width:720px}
 .soon{color:var(--muted)}
-@media (max-width:860px){.talk,.opts{inset:7% 6%}.talk p{padding:var(--g1) var(--g2)}}
-@media (max-width:860px){#steps .frame{aspect-ratio:auto}#steps .talk,#steps .opts,#steps .cvx{position:relative;inset:auto;padding:var(--g3) var(--g2)}}

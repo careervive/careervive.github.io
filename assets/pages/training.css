@@ -1,0 +1,14 @@
+/* Training. Everything it shows is a shared piece from site.css (PATTERNS.md); this file only places them. */
+
+/* Between a tablet and a laptop the opening's words get a little more of the width, so the title holds to two lines */
+@media (min-width:861px) and (max-width:1199px){#top .open-t{max-width:min(560px,56%)}}
+/* The four weeks of the AI training: three plain columns, each under a hairline. They carry no step numbers,
+   because the first column is two weeks */
+.weeks>li{padding-top:var(--g2);border-top:1px solid var(--line)}
+/* Ask about the training: his small photograph and his name sit above the title at every width, so it is
+   plain who "me" is on a page that otherwise says "we" */
+#talk .byline{display:flex}
+/* The last line of the page stands apart from the form, over a hairline */
+.after{padding-top:var(--g3);border-top:1px solid var(--line);max-width:720px}
+/* The enquiry form, for when it is switched on: its rows stand apart (a hidden form stays hidden) */
+#talk .enq form:not([hidden]){display:flex;flex-direction:column;gap:var(--g3)}

@@ -25,13 +25,12 @@
 <link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' fx')</script>
+<script>(function(d){d.className+=' js rm';if(!/[?&]look=night\b/.test(location.search))d.setAttribute('data-look','day')})(document.documentElement)</script>
 <script src="/consent.js" defer></script>
 <script src="/assets/offers.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /shell:head -->
 <link rel="stylesheet" href="/assets/pages/programmes.css">
-<script src="/assets/points.js" defer></script>
 <script src="/assets/pages/programmes.js" defer></script>
 </head>
 <body data-entry="programmes">
@@ -80,53 +79,89 @@
 <!-- /shell:header -->
 <main id="main">
 
-<section class="hero op" data-main data-z="1">
-  <div class="stage">
-    <svg class="colsh" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="18" y="12" width="11" height="98"/><rect x="33" y="12" width="11" height="98"/><rect x="48" y="12" width="11" height="98"/><rect x="63" y="12" width="11" height="98"/><rect x="78" y="12" width="11" height="98"/><line x1="12" y1="34" x2="96" y2="34"/></svg>
-    <div class="cutw" id="cutw">
-      <img id="me0" src="/img/aneal-fx.webp" alt="Aneal Birdi, founder of CareerVive" width="1358" height="1697" fetchpriority="high">
-    </div>
-    <canvas id="hc" aria-hidden="true"></canvas>
-    <div class="in g12"><div class="stack herot">
-      <h1><span><i>Programmes that build your career</i></span> <span><i>around who you are</i></span></h1>
-      <p class="lead o">I help you work out which of your skills will still be needed as AI takes on more of the work, and build on them, so you’re hired for who you are and what you solve.</p>
-      <div class="row o o2"><a class="btn" href="#build" data-way="sets">See the programmes</a><a class="link" href="#build" data-way="own">Build my own around my budget</a></div>
-    </div></div>
-  </div>
-  <div class="stack">
-    <div class="in" style="width:100%"><p class="eyebrow">Rated Excellent on Trustpilot, in their own words</p></div>
-    <div class="strip" tabindex="0" role="region" aria-label="Reviews of CareerVive on Trustpilot"><div class="t">
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“In just a week, I secured a new job.”</p><footer>Trustpilot review, April 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Four weeks later I was in a role with a company that I wanted to work for!”</p><footer>Trustpilot review, August 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“After being out of work for six months, I actually ended up securing a new role within a month.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Before working with him, I had zero traction.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“All of it was true, but I never thought of myself, my accomplishments and my skills like that.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He made me think a different way to approach interviews.”</p><footer>Trustpilot review, December 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“It goes far beyond CV writing or interview prep.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He never once left me to figure things out on my own.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-    </div></div>
-  </div>
+<section class="open" id="top" data-z="1">
+  <div class="in"><div class="open-t">
+    <h1>Programmes and prices</h1>
+    <p class="lead">Your CV and your job search are part of what I do. The programmes also work on where you’re going next, so you’re hired for who you are and what you solve.</p>
+    <div class="row"><a class="btn" href="#build" data-way="sets">See the programmes</a><a class="link" href="#build" data-way="own">Build my own around my budget</a></div>
+    <ul class="trust"><li><span class="stars" aria-hidden="true">★★★★★</span>Rated Excellent on Trustpilot</li></ul>
+  </div></div>
 </section>
 
-<section id="build" data-main data-z="3">
+<section id="build" data-main data-z="5">
   <div class="in stack s4">
-    <div class="stack">
-      <h2>Choose a programme, or build your own around your budget</h2>
-      <p class="lead">Your CV and your job search are part of this. Every programme also works on where you’re going next.</p>
-      <p class="lead">Everyone’s situation is different, and so is the amount each person can invest right now. So this page shows you the programme that covers everything, and what you can start with today. You choose.</p>
-    </div>
     <noscript><p class="lead">This page works out the programmes and their prices in your browser, so it needs scripts switched on. If you’d rather not, <a class="tl" href="https://wa.me/447568916666">message me on WhatsApp</a> and I’ll send them to you.</p></noscript>
     <div class="ways" role="tablist" aria-label="Two ways to choose">
       <button class="way" role="tab" id="tabSets" aria-controls="waySets" aria-selected="true">Programmes</button>
       <button class="way" role="tab" id="tabOwn" aria-controls="wayOwn" aria-selected="false" tabindex="-1">Build my own</button>
     </div>
-    <div class="stack s4" id="waySets" role="tabpanel" aria-labelledby="tabSets">
-      <div class="q"><span class="ql" id="q0">The salary of the role you’re going for</span>
-        <div class="chips" data-key="level" role="group" aria-labelledby="q0"><button class="chip" data-v="m" aria-pressed="true">Up to £100k</button><button class="chip" data-v="d" aria-pressed="false">£100k or more</button></div></div>
-      <div class="pkgs" id="sets"></div>
-      <div class="stack"><p class="small">You can also put your own programme together, around the amount you’re comfortable investing.</p>
-        <div><button class="link" data-way="own">Build my own around my budget</button></div></div>
+    <div id="waySets" role="tabpanel" aria-labelledby="tabSets">
+      <div class="stack s4" id="sets">
+        <div class="stack s3">
+          <h2>First steps</h2>
+          <div class="pkgs" id="setsA">
+            <article class="card pkg">
+              <h3>Your CV and Career Pack</h3>
+              <ul class="items one"><li><span>Your CV, and your career options for the future job market. You do this yourself on the CareerVive app, in your own time.</span><b class="price" data-price="cv-career-pack">£249</b></li></ul>
+              <p class="small" data-rise="cv-career-pack" hidden></p>
+              <a class="btn ghost" href="https://app.careervive.io/cv?tier=full">Get my CV and Career Pack</a>
+            </article>
+            <article class="card pkg">
+              <h3>Your CV and LinkedIn, written with me</h3>
+              <ul class="items one"><li><span>I write both with you.</span><b class="price" data-price="cv-linkedin">£399</b></li></ul>
+              <button class="btn ghost" type="button" data-go="1">Choose this programme</button>
+            </article>
+            <article class="card pkg">
+              <h3>The Deep Dive</h3>
+              <ul class="items one"><li><span>Your direction and your stories, drawn out in conversation, one to one with me.</span><b class="price" data-price="deep-dive">£595</b></li></ul>
+              <button class="btn ghost" type="button" data-go="2">Choose this programme</button>
+            </article>
+          </div>
+          <!-- proposal:single-session -->
+          <div class="card single">
+            <div><h3>A single session</h3><p>One hour with me, on what matters most to you.</p></div>
+            <p class="price"><span data-price="single-session">£195</span></p>
+            <button class="btn ghost" type="button" data-go="session">Choose this session</button>
+          </div>
+          <!-- /proposal:single-session -->
+        </div>
+        <div class="stack s3">
+          <div class="stack">
+            <h2>Coaching programmes</h2>
+            <p class="lead">I work alongside you on one of three paths: <a class="tl" href="/rise">Rise</a>, <a class="tl" href="/reposition">Reposition</a> or <a class="tl" href="/build">Build</a>.</p>
+          </div>
+          <div class="q"><span class="ql" id="q0">The salary of the role you’re going for</span>
+            <div class="chips" data-key="level" role="group" aria-labelledby="q0"><button class="chip" data-v="m" aria-pressed="true">Up to £100k</button><button class="chip" data-v="d" aria-pressed="false">£100k or more</button></div>
+            <p class="small">Coaching for a role at £100k or more takes more time and more depth, and the investment reflects that.</p></div>
+          <div class="pkgs" id="setsB">
+            <article class="card pkg">
+              <h3>One month of coaching</h3>
+              <ul class="items one"><li><span>Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.</span><b class="price" data-price="coaching-1-month" data-level="up-to-100k">£1,500</b></li></ul>
+              <button class="btn ghost" type="button" data-go="3">Choose this programme</button>
+            </article>
+            <article class="card pkg">
+              <h3>Three months of coaching</h3>
+              <ul class="items one"><li><span>Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.</span><b class="price" data-price="coaching-3-months" data-level="up-to-100k">£3,000</b></li></ul>
+              <button class="btn ghost" type="button" data-go="4">Choose this programme</button>
+            </article>
+            <article class="card pkg best">
+              <p class="tag">What I’d recommend</p>
+              <h3>Ready for the future of work</h3>
+              <ul class="items">
+                <li><span>Everything in Three months of coaching</span><b data-price="coaching-3-months" data-level="up-to-100k">£3,000</b></li>
+                <li><span>AI training, four weeks<small>With online learning, tied to your own career and the level you’re going for.</small></span><b data-price="ai-training">£1,000</b></li>
+              </ul>
+              <p class="price">&nbsp;</p>
+              <button class="btn" type="button" data-go="5">Choose this programme</button>
+            </article>
+          </div>
+        </div>
+        <div class="stack after">
+          <p>After you choose, you send me your programme. I confirm it, send your payment link and get in touch to book your first step. You buy Your CV and Career Pack on the app itself.</p>
+          <p class="small">You can also put your own programme together, around the amount you’re comfortable investing.</p>
+          <div><button class="link" type="button" data-way="own">Build my own around my budget</button></div>
+        </div>
+      </div>
     </div>
     <div class="stack s4" id="wayOwn" role="tabpanel" aria-labelledby="tabOwn" hidden>
     <div class="panel">
@@ -156,7 +191,7 @@
         <p class="small" id="goLeft"></p>
       </div>
       <div class="goR stack s3">
-        <h3>What happens next</h3>
+        <h3 class="t3">What happens next</h3>
         <ol class="hsteps" id="steps"><li class="done">You chose your programme.</li><li class="cur">You send me this programme.</li><li>I confirm it and send your payment link.</li><li>I get in touch to book your first step.</li></ol>
         <form id="goForm" class="stack" hidden novalidate>
           <div class="q"><label for="go-n">First name</label><input class="field" id="go-n" name="first_name" autocomplete="given-name"></div>
@@ -174,161 +209,90 @@
         <pre class="sr" id="goMsg"></pre>
       </div>
     </div>
-    <blockquote><p>“Four weeks later I was in a role with a company that I wanted to work for!”</p><footer>Trustpilot review, August 2026</footer></blockquote>
-    <p class="small">Below: how we work together, who I am, and what clients say.</p>
   </div>
 </section>
 
-<section style="padding-block:var(--g4) var(--g2)" data-z="3"><div class="in stack"><h2 style="max-width:26ch">Moves people have made after working with me</h2><p class="small">These are my clients, with their names kept private.</p></div></section>
-<div class="moves" data-moves data-z="3">
-  <div class="mq" data-mq="-1"><div class="t"><span>£85k to £128k, into a global asset manager</span><span>AVP to VP at a global bank</span><span>£59k to £90k</span><span>Operations VP to Partner</span><span>£140k to £210k</span><span>£350 a day to £650 a day</span><span>£50k to £75k</span><span>Restaurant owner to charity CEO</span><span>More than double the base salary, London to the United States</span><span>Into a new job in one week</span><span>Out of work for six months, then a new role within a month</span></div></div>
-  <div class="mq dim rep" data-mq="1" aria-hidden="true"><div class="t"></div></div>
-  <div class="mq rep" data-mq="-1" aria-hidden="true"><div class="t"></div></div>
-</div>
-
-<section data-z="3">
+<section id="covers" data-z="6">
   <div class="in stack s4">
-    <h2>CareerVive in four numbers</h2>
-    <div class="g12"><div class="figs">
-      <div class="fig"><b data-countup="2000" data-suf="+">2,000+</b><span>career conversations since 2019</span></div>
-      <div class="fig"><b>1 week</b><span>the fastest move into a new job this year</span></div>
-      <div class="fig"><b>2x</b><span>more than double the base salary for one client, moving from London to the United States</span></div>
-      <div class="fig"><b>5 stars</b><span>Rated Excellent on Trustpilot</span></div>
-    </div></div>
+    <div class="stack">
+      <h2>What each programme covers</h2>
+      <p class="lead">Every programme is built on STORY™, my way of capturing your best work in your own words: the Situation, the Task, the Obstacles, the Results and why it mattered.</p>
+    </div>
+    <ul class="rows">
+      <li><div class="rw"><h3>Clarity: know where you’re going</h3><div><p>You get this in your Career Pack on the app, The Deep Dive or month one of coaching.</p></div></div></li>
+      <li><div class="rw"><h3>Positioning: show what you can do</h3><div><p>You get this in your CV on the app, your CV and LinkedIn written with me, or month one of coaching.</p></div></div></li>
+      <li><div class="rw"><h3>Strategy: apply for the right roles, prepared for each stage of hiring</h3><div><p>It’s what you solve that gets you the job, not your title. You get this in months two and three of coaching.</p></div></div></li>
+      <li><div class="rw"><h3>AI training</h3><div><p>AI can do the work, but it can’t be you. You learn where AI fits in your own career, so your time goes on judgement, strategy and leadership at the next level. It’s in Ready for the future of work, and you can add it at any point.</p></div></div></li>
+    </ul>
+    <div class="row"><a class="link" href="/coaching">See how coaching works</a><a class="link" href="/training">See the training</a></div>
   </div>
 </section>
 
-<section class="pin how" id="how" data-pin style="--h:320svh" data-z="4">
-  <div class="hold"><div class="in">
-    <div class="pin-h"><h2 class="eyebrow">How we work together, in three stages</h2><div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div></div>
-    <div class="steps">
-      <div class="step g12">
-        <div class="st-t"><h3 class="t2">Know where you’re going</h3><p class="lead">Your job title has boxed you in. Each job title is one column, and your value is the line that runs across every column you’ve worked in. We work out your direction from who you are and what you’ve done.</p><p class="small">You get this in your Career Pack on the app, The Deep Dive or month one of coaching.</p></div>
-        <div class="st-v frame"><div class="colsv" aria-hidden="true"><span>Analyst</span><span>Projects</span><span>Operations</span><span>Change</span><span>Strategy</span><u>Your value</u><em></em></div></div>
-      </div>
-      <div class="step g12">
-        <div class="st-t"><h3 class="t2">Show what you can do</h3><p class="lead">Your stories, in your words, become your CV and your LinkedIn profile, so an employer can see what you’re worth before they meet you.</p><p class="small">You get this in your CV on the app, CV and LinkedIn with me or month one of coaching.</p></div>
-        <div class="st-v frame auto"><div class="cvx"><small>An example CV, before and after</small>
-          <div class="ln" data-at="0.15"><s><span class="sr">Before: </span>Responsible for monthly reporting</s><b><span class="sr">After: </span>Cut the monthly close from nine days to four</b></div>
-          <div class="ln" data-at="0.4"><s><span class="sr">Before: </span>Managed a team</s><b><span class="sr">After: </span>Led twelve people through a merger</b></div>
-          <div class="ln" data-at="0.65"><s><span class="sr">Before: </span>Worked with stakeholders</s><b><span class="sr">After: </span>Won board backing for a £2m change</b></div></div></div>
-      </div>
-      <div class="step g12">
-        <div class="st-t"><h3 class="t2">Apply for the right roles, prepared for each stage of hiring</h3><p class="lead">It’s what you solve that gets you the job, not your title. So we pick the roles where the problem you solve is the one they’re hiring for, and we prepare every application and interview from your own stories.</p><p class="small">You get this in the second and third months of support.</p></div>
-        <div class="st-v frame"><div class="pipe">
-          <div class="st" data-at="0.08"><span>Applied</span><small>A CV and cover letter written for this role</small></div>
-          <div class="st" data-at="0.3"><span>Screening call</span><small>Your reasons for the move, ready to say</small></div>
-          <div class="st" data-at="0.52"><span>Interview</span><small>Your stories, practised until they’re yours</small></div>
-          <div class="st" data-at="0.74"><span>Offer</span><small>We talk it through before you answer</small></div></div></div>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<section class="pin story" id="story" style="--h:360svh" data-z="4">
-  <div class="hold">
-    <div class="in"><h2>Every programme is built on STORY™</h2>
-      <ol class="slist">
-        <li><b>Situation</b><p>Where you were, and what was going on around you.</p></li>
-        <li><b>Task</b><p>What was yours to do.</p></li>
-        <li><b>Obstacles</b><p>What stood in the way: the strategy, the people and the delivery.</p></li>
-        <li><b>Results</b><p>What changed because of you, with a number where you have one.</p></li>
-        <li><b>Why it mattered</b><p>What it meant for the business, and what it says about you.</p></li>
-      </ol>
-    </div>
-    <div class="scene" aria-hidden="true">
-      <div class="card3"><b><i>S</i><i>T</i><i>O</i><i>R</i><i>Y</i></b><small>Five parts, in your words</small></div>
-      <div class="t"><span>Situation</span><span>Task</span><span>Obstacles</span><span>Results</span><span>Why it mattered</span></div>
-      <div class="in sdesc">
-        <p>Where you were, and what was going on around you.</p>
-        <p>What was yours to do.</p>
-        <p>What stood in the way: the strategy, the people and the delivery.</p>
-        <p>What changed because of you, with a number where you have one.</p>
-        <p>What it meant for the business, and what it says about you.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="paths" data-z="4">
+<section id="proof" data-z="5">
   <div class="in stack s4">
-    <h2>Rise, Reposition or Build: choose the one that fits</h2>
-    <div class="paths" data-lit>
-      <a class="path" href="/rise"><b>Rise</b><p>A more senior role in your field.</p></a>
-      <a class="path" href="/reposition"><b>Reposition</b><p>Change direction without starting over.</p></a>
-      <a class="path" href="/build"><b>Build</b><p>Turn what you know into a consultancy or a business of your own.</p></a>
+    <div class="stack">
+      <h2>Moves people have made after working with me</h2>
+      <p class="small">These are my clients, with their names kept private.</p>
     </div>
-  </div>
-</section>
-
-<section class="horizon" id="hz" data-stars data-z="4">
-  <div class="arc"></div>
-  <div class="in g12"><div class="stack hzc">
-    <h2>Human intelligence is about to evolve</h2>
-    <p class="lead">The AI training runs for four weeks, with online learning alongside. AI can do the work, but it can’t be you. You learn where AI fits in your own career, so your time goes on judgement, strategy and leadership at the next level.</p>
-    <div class="row"><a class="btn ghost" href="#build" id="addai">Add it to my programme</a><a class="link" href="/articles/human-intelligence-is-about-to-evolve">Read the article</a></div>
-  </div></div>
-</section>
-
-<section class="pin who" id="tl" data-pin style="--h:440svh" data-z="4">
-  <div class="hold"><canvas class="rib" aria-hidden="true"></canvas><canvas class="pts" aria-hidden="true"></canvas><div class="in g12 whoin">
-    <figure class="cutf"><img data-me src="/img/aneal-fx.webp" alt="Aneal Birdi" width="1358" height="1697" loading="lazy"><figcaption>Aneal Birdi<small>Founder, CareerVive</small></figcaption></figure>
-    <div class="tlt">
-      <h2 class="sr">Your coach</h2>
-      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="steps">
-        <div class="step"><h3 class="t2">You work with me, Aneal</h3><p class="lead">2,000+ career conversations since 2019, every one of them with me. My process will capture what you are worth and bring it to the market.</p></div>
-        <div class="step"><h3 class="t2">Thirteen years in banking</h3><p class="lead">I moved from operations into change management inside banking by telling the same story a different way. I was good at it, but it wasn’t me.</p></div>
-        <div class="step"><h3 class="t2">2019: CareerVive begins</h3><p class="lead">I started coaching people through the same move I’d made myself. It’s up to me to help people see themselves again, and the byproduct of it is a job.</p></div>
-        <div class="step"><h3 class="t2">2022: the first reviews arrive</h3><p class="lead">People who’d been made redundant found their way back into work, and said so on Trustpilot.</p></div>
-        <div class="step"><h3 class="t2">2026: the app, and 2,000 conversations</h3><p class="lead">The CareerVive app means your CV and your direction can start from <span data-price="your-cv">a small first step</span>, built on the same method I use with my clients.</p></div>
+    <ul class="moveslist">
+      <li>£85k to £128k, into a global asset manager</li>
+      <li>AVP to VP at a global bank</li>
+      <li>£59k to £90k</li>
+      <li>Operations VP to Partner</li>
+      <li>£140k to £210k</li>
+      <li>£350 a day to £650 a day</li>
+      <li>£50k to £75k</li>
+      <li>Restaurant owner to charity CEO</li>
+      <li>More than double the base salary, London to the United States</li>
+      <li>Into a new job in one week</li>
+      <li>Out of work for six months, then a new role within a month</li>
+    </ul>
+    <div class="stack">
+      <p class="eyebrow">Rated Excellent on Trustpilot, in their own words</p>
+      <div class="revs3">
+        <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“It goes far beyond CV writing or interview prep.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
+        <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He never once left me to figure things out on my own.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
+        <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
       </div>
-    </div>
-  </div></div>
-</section>
-
-<section data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>Clients, in their own words</h2><p class="lead">CareerVive is rated Excellent on Trustpilot.</p></div>
-    <div class="wall">
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Within just six weeks of relocating, I secured an interview and was subsequently appointed to a senior leadership position within a global organisation, with a base salary more than double that of my previous UK role.”</p><footer>Trustpilot review, November 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“All of it was true, but I never thought of myself, my accomplishments and my skills like that.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“After being out of work for six months, I actually ended up securing a new role within a month.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Before working with him, I had zero traction. … The results are there to see, with multiple interviews and shortlisting already coming through.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“I had a few interviews which were near misses and felt stuck. … He made me think a different way to approach interviews.”</p><footer>Trustpilot review, December 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“It goes far beyond CV writing or interview prep.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Whenever I needed advice or reassurance, he was there, he never once left me to figure things out on my own.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
+      <div class="row"><a class="link" href="/results">See the results</a><a class="link" href="https://uk.trustpilot.com/review/careervive.co.uk" target="_blank" rel="noopener">Read every review on Trustpilot</a></div>
     </div>
   </div>
 </section>
 
-<section data-z="4">
-  <div class="in g12"><div class="stack s3 faq">
-    <h2>The questions people ask first</h2>
+<section id="aneal" data-z="6">
+  <div class="in person">
+    <img src="/img/cv-aneal.jpg" alt="Aneal Birdi, founder of CareerVive" width="849" height="1061" loading="lazy">
     <div>
-      <details class="f"><summary>What if I don’t land a job in that time?</summary><p>I don’t guarantee you a job. What I do is make your positioning as strong as it can be. One person worked with me for three months and wrote: <q data-verbatim>Even though I didn’t land a job during that time … I’ve now landed a role in a department I’ve been trying to break into for a while.</q></p></details>
-      <details class="f"><summary>Can I start small and add more later?</summary><p>Yes. You can add a month, a session or the AI training at any point, at the prices shown on this page.</p></details>
-      <details class="f"><summary>What happens after I go ahead?</summary><p>I confirm your programme, send your payment link and get in touch to book your first step.</p></details>
-      <details class="f"><summary>Can I get a refund?</summary><p>Payments aren’t refundable, so choose the programme you’re sure of. Starting with the smaller one and adding to it is a good way to do that.</p></details>
-      <details class="f"><summary>Why is the investment higher for directors?</summary><p>Positioning at director level and above takes more time and more depth, and the investment reflects that.</p></details>
+      <h2>You work with&nbsp;me, Aneal</h2>
+      <p>2,000+ career conversations since 2019, every one of them with me. I spent 13 years in investment banking and consulting, including Goldman Sachs. I was good at it, but it wasn’t me. It’s up to me to help people see themselves again, and the byproduct of it is a job.</p>
+      <a class="link" href="/about">Read my story</a>
     </div>
-  </div></div>
+  </div>
 </section>
 
-<div class="mq big" data-mq="-1" data-z="4"><div class="t"><span>We make your career fly</span><span aria-hidden="true">We make your career fly</span><span aria-hidden="true">We make your career fly</span></div></div>
-<section class="end" data-main data-z="4">
-  <div class="in">
+<section id="questions" data-z="5">
+  <div class="in stack s3">
+    <h2>Questions people ask</h2>
+    <div class="faq">
+      <details class="f"><summary>What if I don’t land a job during my programme?</summary><p>I don’t guarantee you a job. What I do is make your positioning as strong as it can be. One person worked with me for three months and wrote: <q data-verbatim>Even though I didn’t land a job during that time … I’ve now landed a role in a department I’ve been trying to break into for a while.</q></p></details>
+      <details class="f"><summary>Can I start small and add more later?</summary><p>Yes. You can add a month, a session or the AI training at any point, at the prices shown on this page.</p></details>
+      <details class="f"><summary>Can I get a refund?</summary><p>Payments aren’t refundable, so choose the programme you’re sure of. Starting with the smaller one and adding to it is a good way to do that.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close" data-z="5">
+  <div class="in"><div class="card">
     <h2>Choose your programme</h2>
     <p class="lead">Choose a programme or build your own now, or message me first if you have a question.</p>
     <div class="row"><a class="btn" href="#build">Choose my programme</a><a class="btn ghost" href="https://wa.me/447568916666" target="_blank" rel="noopener">Message Aneal on WhatsApp</a></div>
-  </div>
+  </div></div>
 </section>
 
 </main>
-<div class="bar all hide" id="bar" inert><div><div><b><span class="full" id="barP"></span><span class="short" id="barS"></span></b><small>From your CV to three months of coaching</small></div><a class="btn" href="#build">Choose my programme</a></div></div>
+<div class="bar hide" id="bar" inert><div><div><b><span class="full" id="barP"></span><span class="short" id="barS"></span></b></div><a class="btn" href="#build">Choose my programme</a></div></div>
 <!-- shell:footer -->
-<footer class="ft" data-z="2">
+<footer class="ft" data-z="1">
 <div class="in">
 <div class="ft-top">
 <div class="ft-brand">

@@ -25,11 +25,12 @@
 <link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' fx')</script>
+<script>(function(d){d.className+=' js rm';if(!/[?&]look=night\b/.test(location.search))d.setAttribute('data-look','day')})(document.documentElement)</script>
 <script src="/consent.js" defer></script>
 <script src="/assets/offers.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /shell:head -->
+<link rel="stylesheet" href="/assets/pages/results.css">
 </head>
 <body data-entry="results">
 <!-- shell:header -->
@@ -77,14 +78,21 @@
 <!-- /shell:header -->
 <main id="main">
 
-<section class="phero plain rhero op" data-z="3">
-  <div class="in g12">
-    <div class="stack s3 rh-t">
-      <h1><span><i>Client results,</i></span> <span><i>in their own words</i></span></h1>
-      <p class="lead o">CareerVive is rated Excellent on Trustpilot. These are my clients’ words.</p>
-      <div class="row o o2"><a class="btn" href="/cv-score#score" data-main>Get your free CV score</a><a class="link" href="#reviews">Read their words</a></div>
+<section class="open" id="top" data-z="1">
+  <div class="in">
+    <div class="open-t">
+      <p class="eyebrow">The career app built by a coach</p>
+      <h1>Client results, in their own words</h1>
+      <p class="lead">I’m Aneal Birdi, the founder of CareerVive. These are my clients’ words. The CareerVive app is built on the same method I use with them.</p>
+      <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a></div>
+      <ul class="trust"><li><span class="stars" aria-hidden="true">★★★★★</span>Rated Excellent on Trustpilot</li><li>Since 2019 I’ve had more than 2,000 career conversations, and I take every call myself.</li></ul>
     </div>
-    <div class="rh-q o o2">
+  </div>
+</section>
+
+<section id="first" data-z="4">
+  <div class="in">
+    <div class="revs3">
       <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“After being out of work for six months, I actually ended up securing a new role within a month.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
       <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Four weeks later I was in a role with a company that I wanted to work for!”</p><footer>Trustpilot review, August 2026</footer></blockquote>
       <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Before working with him, I had zero traction. … The results are there to see, with multiple interviews and shortlisting already coming through.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
@@ -92,86 +100,76 @@
   </div>
 </section>
 
-<section id="next" data-z="3">
+<section id="moves" data-z="5">
   <div class="in stack s4">
-    <div class="stack"><h2>More than 2,000 career conversations</h2><p class="lead">Every one of them with me.</p></div>
-    <div class="g12"><div class="figs three">
-      <div class="fig"><b data-countup="2000" data-suf="+">2,000+</b><span>Career conversations since 2019</span></div>
-      <div class="fig"><b>Excellent</b><span>Our rating on Trustpilot</span></div>
-      <div class="fig"><b>Every call</b><span>Is with me</span></div>
-    </div></div>
+    <div class="stack">
+      <h2>Moves people have made after working with me</h2>
+      <p class="small">These are my clients, with their names kept private.</p>
+    </div>
+    <ul class="moveslist">
+      <li>£85k to £128k, into a global asset manager</li>
+      <li>AVP to VP at a global bank</li>
+      <li>£59k to £90k</li>
+      <li>Operations VP to Partner</li>
+      <li>£140k to £210k</li>
+      <li>£350 a day to £650 a day</li>
+      <li>£50k to £75k</li>
+      <li>Restaurant owner to charity CEO</li>
+      <li>More than double the base salary, London to the United States</li>
+      <li>Into a new job in one week</li>
+      <li>Out of work for six months, then a new role within a month</li>
+    </ul>
+    <!-- proposal:no-guarantee -->
+    <p>I don’t guarantee you a job. What I do is make your positioning as strong as it can be.</p>
+    <!-- /proposal:no-guarantee -->
   </div>
 </section>
 
-<section style="padding-block:var(--g4) var(--g2)" data-z="4"><div class="in stack"><h2 style="max-width:26ch">Moves people have made after working with me</h2><p class="small">These are my clients, with their names kept private.</p></div></section>
-<div class="moves" data-moves data-z="4">
-  <div class="mq" data-mq="-1"><div class="t"><span>£85k to £128k, into a global asset manager</span><span>AVP to VP at a global bank</span><span>£59k to £90k</span><span>Operations VP to Partner</span><span>£140k to £210k</span><span>£350 a day to £650 a day</span><span>£50k to £75k</span><span>Restaurant owner to charity CEO</span><span>More than double the base salary, London to the United States</span><span>Into a new job in one week</span><span>Out of work for six months, then a new role within a month</span></div></div>
-  <div class="mq dim rep" data-mq="1" aria-hidden="true"><div class="t"></div></div>
-  <div class="mq rep" data-mq="-1" aria-hidden="true"><div class="t"></div></div>
-</div>
-
-
-<section id="reviews" data-z="4">
+<section id="reviews" data-z="6">
   <div class="in stack s4">
-    <div class="stack"><h2>What clients thank Aneal for</h2><p class="lead">Their words, from Trustpilot.</p></div>
-    <div class="groups">
-      <div><h3>Seeing themselves differently</h3><div class="wall">
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal made me realize that my ability is more than I recognize.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He helped me realise that I am worth it.”</p><footer>Trustpilot review, June 2022</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal really is passionate about helping people realise and showcase their potential.”</p><footer>Trustpilot review, November 2025</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He listens well and understands who you are and how to extract the essence of your proclivities.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      </div></div>
-      <div><h3>Support all the way through</h3><div class="wall">
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“he never once left me to figure things out on my own.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He was a constant support in my job search and has continued to help guide and check on me since I received my offer”</p><footer>Trustpilot review, December 2023</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He goes far beyond what you might expect from a career coach.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      </div></div>
-      <div><h3>Their mindset and confidence</h3><div class="wall">
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He has an incredible ability to shift your mindset when you’ve become stagnant or started second-guessing yourself.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal gave me the confidence I needed to change careers.”</p><footer>Trustpilot review, June 2022</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“it isn’t my CV that is failing; it is more my mindset and my presentation of myself”</p><footer>Trustpilot review, September 2025</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Getting my mindset right, crafting a top class CV, positioning in the market”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      </div></div>
-      <div><h3>How genuine and caring he is</h3><div class="wall">
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal created an open and safe space and he believed in me.”</p><footer>Trustpilot review, August 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“there was no sales pitch, just genuine advice and tips that I could use.”</p><footer>Trustpilot review, November 2025</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He immediately put me at ease, took the time to truly understand my situation”</p><footer>Trustpilot review, April 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He cares deeply about his reputation and doing the right thing.”</p><footer>Trustpilot review, October 2025</footer></blockquote>
-      </div></div>
-      <div><h3>Landing a job or interviews</h3><div class="wall">
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“a base salary more than double that of my previous UK role”</p><footer>Trustpilot review, November 2026</footer></blockquote>
-      <blockquote><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“I wouldn’t be able to make my career transition from sales to customers success without your help and support.”</p><footer>Trustpilot review, August 2024</footer></blockquote>
-      </div></div>
+    <h2>What clients thank Aneal for</h2>
+    <div class="rgroups">
+      <div class="g12 split rgroup">
+        <h3 class="a3 t3">Landing a job or interviews</h3>
+        <div class="b9 cols2">
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“a base salary more than double that of my previous UK role”</p><footer>Trustpilot review, November 2026</footer></blockquote>
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“I wouldn’t be able to make my career transition from sales to customers success without your help and support.”</p><footer>Trustpilot review, August 2024</footer></blockquote>
+        </div>
+      </div>
+      <div class="g12 split rgroup">
+        <h3 class="a3 t3">Seeing themselves differently</h3>
+        <div class="b9 cols2">
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“it isn’t my CV that is failing; it is more my mindset and my presentation of myself”</p><footer>Trustpilot review, September 2025</footer></blockquote>
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Getting my mindset right, crafting a top class CV, positioning in the market”</p><footer>Trustpilot review, December 2025</footer></blockquote>
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal gave me the confidence I needed to change careers.”</p><footer>Trustpilot review, June 2022</footer></blockquote>
+        </div>
+      </div>
+      <div class="g12 split rgroup">
+        <h3 class="a3 t3">Support all the way through</h3>
+        <div class="b9 cols2">
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“he never once left me to figure things out on my own.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
+          <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He was a constant support in my job search and has continued to help guide and check on me since I received my offer”</p><footer>Trustpilot review, December 2023</footer></blockquote>
+        </div>
+      </div>
     </div>
     <div class="row"><a class="link" href="https://uk.trustpilot.com/review/careervive.co.uk" target="_blank" rel="noopener">Read every review on Trustpilot</a></div>
+    <figure class="note"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240" loading="lazy"><div class="stack"><blockquote data-verbatim><p>I work with everybody the whole way.</p><footer>Aneal Birdi, founder, CareerVive</footer></blockquote></div></figure>
   </div>
 </section>
 
-<section id="whole" data-z="4">
-  <div class="in"><figure class="note"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240" loading="lazy"><div class="stack"><blockquote data-verbatim><p>I work with everybody the whole way.</p><footer>Aneal Birdi, founder, CareerVive</footer></blockquote></div></figure></div>
-</section>
-
-<section class="others" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>Four ways to work with CareerVive</h2><p class="lead">Use the app yourself, work with me for a month or three, book a single session, or learn the skills your next role will ask for.</p></div>
-    <div class="sibs"><a class="card sib" href="/job-search-os"><img class="way-pic" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>The CareerVive app</h3><p>My coaching method, built into an app you use yourself.</p></div><span class="go">See the app</span></a><a class="card sib" href="/coaching"><img class="way-pic me" src="/img/cv-aneal.jpg" alt="" width="849" height="1061" loading="lazy"><div class="stack"><h3>Coaching with me, for one month or three</h3><p>I work alongside you on one of three paths: Rise, Reposition or Build.</p></div><span class="go">See coaching</span></a><a class="card sib" href="/one-to-one"><img class="way-pic" src="/img/cv-dusk.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>Single sessions with me</h3><p>Interview training, The Deep Dive, or your CV and LinkedIn written with me. You learn to sell yourself at the level you’re going for.</p></div><span class="go">See one to one</span></a><a class="card sib" href="/training"><img class="way-pic" src="/img/cv-glass.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>Leadership and AI training</h3><p>The future of work is either to go deeper or to go broader. Either way, you start by learning how AI works in your own field.</p></div><span class="go">See the training</span></a></div>
-  </div>
-</section>
-
-<section class="end pic" data-z="4">
-  <img class="end-bg" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy">
-  <div class="in">
+<section class="close" data-z="5">
+  <div class="in"><div class="card">
     <h2>Start with your free CV score</h2>
-    <p class="lead">It scores your CV for today’s job market and the future one. From there we work out who you are and what you solve, and build your future positioning around it. If it’s a fit, I’ll invite you to a Vision Call.</p>
-    <div class="row"><a class="btn" href="/cv-score#score" data-main>Get your free CV score</a><a class="link" href="/programmes">See the programmes</a></div>
-  </div>
+    <p class="lead">Send in your CV and I’ll score it out of 100. From there we work out who you are and what you solve, and build your future positioning around it. If it’s a fit, I’ll invite you to a Vision Call, a free 20-minute call with me.</p>
+    <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="/job-search-os">See the app</a><a class="link" href="/programmes">See the programmes</a></div>
+  </div></div>
 </section>
 
 </main>
 <div class="bar hide" id="bar" inert><div><div><b>Free CV score</b><small>For today’s job market and the future one</small></div><a class="btn" href="/cv-score#score">Get your free CV score</a></div></div>
 <!-- shell:footer -->
-<footer class="ft" data-z="2">
+<footer class="ft" data-z="1">
 <div class="in">
 <div class="ft-top">
 <div class="ft-brand">

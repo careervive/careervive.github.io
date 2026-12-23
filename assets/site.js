@@ -1,9 +1,13 @@
 /*
  * CareerVive: what every page does (December 2026).
  *
- * The menu, the scroll scenes, the fixed bar, "Find where to start", the films, the form that goes to Aneal, and the anonymous
+ * The menu, the fixed bar, "Find where to start", the films, the form that goes to Aneal, and the anonymous
  * counts that tell the CRM which way in people use. Each page's own script (assets/pages/<page>.js) builds on the
  * small toolkit this file leaves on window.CV.
+ *
+ * Since the launch build (23 December 2026) nothing pins, slides or counts: the head of every page sets "js rm" and
+ * never "fx", so FX below is always false and the scroll scenes (pins, story, paths, drift, who, opening) do
+ * nothing. They stay only until every page that still carries their markup has been rebuilt.
  *
  * What reaches the CRM, and when:
  *   - a count (POST /public/site-count: the page's entry key and one event name, nothing about the person) only
@@ -119,16 +123,18 @@
     });
   }
 
-  /* ---------- The fixed bar: the page's main button, whenever none of its own is on screen ---------- */
+  /* ---------- The fixed bar on a phone: the page's main button, kept in reach ---------- */
+  // It shows only once the page's opening section has scrolled away, never while a filled button of the page's own
+  // is on screen (so one screen never holds two), and never while the cookie choice (consent.js: .cv-cookie) is up.
   function fixedBar() {
     const bar = $('#bar'); if (!bar) return;
     doc.body.classList.add('has-bar');
-    const show = on => { bar.classList.toggle('hide', !on); bar.inert = !on; };
-    const mains = $$('[data-main]');
-    if (!('IntersectionObserver' in W) || !mains.length) { show(true); return; }
-    const seen = new Set();
-    const o = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); show(seen.size === 0); }, { threshold: .02 });
-    mains.forEach(el => o.observe(el));
+    const seen = new Set(), watched = [...new Set([$('main > section'), ...$$('main .btn:not(.ghost), main [data-main]')])].filter(Boolean);
+    const show = () => { const on = !seen.size && !$('.cv-cookie'); bar.classList.toggle('hide', !on); bar.inert = !on; };
+    if (!('IntersectionObserver' in W)) { show(); return; }
+    const o = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); show(); }, { threshold: .02 });
+    watched.forEach(el => o.observe(el));
+    if ('MutationObserver' in W) new MutationObserver(show).observe(doc.body, { childList: true });
   }
 
   /* ---------- Scenes ---------- */

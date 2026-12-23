@@ -1,67 +1,63 @@
-/* The home page: the opening, the two scroll scenes, the four ways in, and who you work with. */
+/* The home page. It places the shared pieces from site.css (PATTERNS.md) and draws the two blocks that are its own:
+   the four steps as cards and the five ways in as cards. Colours come from the tone tokens alone, so both looks
+   work, and no text size is set here: only the named sizes (--t-head, --t-body). */
 
-/* Opening: Aneal steps out of the job-title box (the portrait opening itself is in site.css) */
-.jbox{display:none}
-.fx .jbox{display:block;position:absolute;left:46%;top:44%;width:50%;height:11%;translate:-50% -50%;border:1.5px solid rgb(245 243 238 / .85);border-radius:8px;transition:opacity .5s ease-out,transform .5s ease-out}
-.fx .jbox span{position:absolute;left:0;bottom:calc(100% + 6px);font:var(--t-small);color:var(--muted);white-space:nowrap}
-.fx .jbox.open{opacity:0;transform:scale(1.14)}
-.hero .lead{max-width:48ch}
-
-/* Scene one: the box opens */
-.shl{grid-column:1/6;display:flex;flex-direction:column;gap:var(--g3)}
-.shl .steps{gap:var(--g4)}
-.shl .step{display:flex;flex-direction:column;gap:var(--g2)}
-.fx .pin .shl .steps{height:17rem}
-.shiftv{grid-column:7/13}
-.fx .shift .hold>.in{align-items:center}
-.jt{display:none}
-.hires{position:absolute;left:8%;right:8%;top:12%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g1)}
-.hires li{font:var(--t-label);border:1px solid var(--edge);border-radius:999px;padding:var(--g1) var(--g2);background:var(--bg);white-space:nowrap;text-align:center}
-.bridge{position:absolute;left:8%;right:8%;top:80%;height:2px;background:var(--line)}
-.bridge i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--c,1))}
-.bridge span{position:absolute;top:var(--g1);font:var(--t-small);color:var(--muted);white-space:nowrap}
-.bridge span+span{right:0}
-.fx .jt{display:flex;position:absolute;left:50%;top:44%;width:52%;height:20%;translate:-50% -50%;border:1.5px solid rgb(245 243 238 / .85);border-radius:8px;align-items:center;justify-content:center;font:var(--t-label);color:var(--muted);opacity:calc(1 - var(--b,0));transform:scale(calc(1 + var(--b,0) * .22))}
-.fx .jt::before{content:"";position:absolute;inset:-9px;border:1px solid var(--line);border-radius:14px}
-.fx .hires{display:block;inset:0}
-.fx .hires li{position:absolute;left:50%;top:44%;translate:-50% -50%;opacity:0;will-change:transform,opacity}
-
-/* The future job market, on the horizon */
-.future{min-height:0;padding-block:var(--g5) 30svh}
-.future .arc{top:calc(100% - 20svh)}
-
-/* Scene two: one method, three stages */
-.method .st-t h3{margin-top:0}
-.fanw{position:absolute;inset:0}
-.fan{position:absolute;inset:0;width:100%;height:100%}
-.fan path{fill:none;stroke:rgb(245 243 238 / .42);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--l,1))}
-.fan .pick{stroke:var(--accent);stroke-width:2.5}
-.fx .fan .pick:not(.hl){stroke:rgb(245 243 238 / .42);stroke-width:1.5}
-.fan circle{fill:var(--cream)}
-.fanw span{position:absolute;font:var(--t-label);white-space:nowrap;background:var(--bg);padding:2px var(--g1);border-radius:8px}
-.fanw span.m{color:var(--muted)}
-.fanw small{display:block;font:var(--t-small);color:var(--muted)}
-.fx .fanw [data-at]{opacity:0;transition:opacity .28s ease-out}
-.fx .fanw [data-at].hl{opacity:1}
-
-/* The app's card: what happens, in order */
-.way4.big h3{font:var(--t-title)}
-.order{display:flex;flex-direction:column;counter-reset:o;margin-top:var(--g1)}
-.order li{counter-increment:o;position:relative;padding:0 0 var(--g2) var(--g4);color:var(--cream)}
-.order li::before{content:counter(o);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font:var(--t-label);background:var(--bg)}
-.order li::after{content:"";position:absolute;left:14px;top:28px;bottom:2px;width:1px;background:var(--edge)}
-.order li:last-child{padding-bottom:0}.order li:last-child::after{display:none}
-
-/* Who you work with */
-.me-pic{grid-column:1/6}
-.me-pic img{display:block;width:100%;height:auto;border-radius:24px}
-.me-t{grid-column:7/13;display:flex;flex-direction:column;gap:var(--g3);align-self:center}
-.me-t blockquote p{font:var(--t-title);max-width:20ch}
-
+/* ---- The opening ---- */
+/* Who built it: one row above the label, at every width */
+#top .byline{display:flex}
+/* Small words on the night are full strength, never the dim caption colour */
+#top .byline span,#top .small,#top .open-pic figcaption{color:var(--fg)}
+/* The app itself beside the words: the whole screen, uncropped, in its card */
+#top .open-pic img{aspect-ratio:800/1080}
+#top .open-pic figcaption{margin:0;padding:var(--g1) var(--g1) 4px}
+/* On a laptop the picture is 400px wide at the right edge, so the whole of it and its caption fit a 768px-tall screen */
+@media (min-width:861px){#top .open-pic{max-width:400px;justify-self:end}}
 @media (max-width:860px){
-  .fx .pin .shl .steps{height:auto}
-  .hires li{font:var(--t-small);font-weight:700;padding:6px 10px}
-  .fx .shift .hold>.in{align-content:start;gap:var(--g2)}
-  .shl{gap:var(--g2)}
-  .me-pic img{max-width:320px}
+  /* On a phone the picture follows the small line, so its top shows at the foot of the first screen */
+  #top .open-in{gap:var(--g3)}
+  #top .open-pic{display:block;max-width:400px}
+  /* A phone shows the lower three quarters of the same picture: one question from the Coach, and the answer being
+     typed. It is the same file, so nothing is loaded twice; a laptop shows the whole screen. */
+  #top .open-pic img{aspect-ratio:1/1;object-position:50% 100%}
+}
+
+/* ---- The app: four steps as four cards, two by two on a laptop, so each line keeps a short measure ---- */
+#app .nsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g2)}
+#app .nsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g1) var(--g2);align-content:start;align-items:center;padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card)}
+#app .nsteps li::before{grid-area:1/1;width:40px;height:40px;margin:0;background:var(--fg);border-color:var(--fg);color:var(--inv)}
+#app .nsteps li>*{grid-column:2}
+#app .nsteps p{max-width:46ch}
+/* What the app does after the CV, and the way to the app's own page */
+.app-after{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g3);max-width:720px}
+@media (max-width:860px){
+  #app .nsteps{grid-template-columns:minmax(0,1fr);gap:12px}
+  #app .nsteps li{grid-template-columns:32px minmax(0,1fr);padding:var(--g2)}
+  #app .nsteps li::before{width:32px;height:32px}
+  #app .nsteps li>p{grid-column:1/-1}
+  .app-after{gap:var(--g2)}
+}
+
+/* ---- Find where to start: the title and the five cards share one grid, three across on a laptop.
+   Each card is one link: what the person would say, then where it leads, with a chevron to say it can be pressed. ---- */
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g2)}
+.sgrid-h{padding:var(--g1) var(--g3) var(--g3) 0}
+.sgrid .rows{display:contents}
+.sgrid .rows>li{display:flex;border:0}
+.sgrid a.rw{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:var(--g3);padding:var(--g3);border:1px solid var(--edge);border-radius:24px;background:var(--card)}
+.sgrid a.rw>b{font:var(--t-head)}
+.sgrid a.rw>span{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);font:var(--t-body);font-weight:700;text-decoration:none}
+.sgrid a.rw>span::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+.sgrid a.rw:hover{border-color:var(--fg)}
+/* When you want a person: one sentence, and the way to the programmes */
+.sgrid-after{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--g2) var(--g4)}
+.sgrid-after p{flex:1 1 320px;max-width:60ch}
+@media (max-width:860px){
+  .sgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sgrid-h{padding:0 0 var(--g1)}
+  .sgrid a.rw{gap:var(--g1);padding:var(--g2)}
+}
+/* A tablet held upright: the steps and the five cards go two across, the title above them */
+@media (min-width:620px) and (max-width:860px){
+  #app .nsteps,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgrid-h,.sgrid .rows>li:last-child{grid-column:1/-1}
 }

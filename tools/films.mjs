@@ -47,7 +47,7 @@ const same = (got, want, what) => ok(JSON.stringify(got) === JSON.stringify(want
 
 /* Which page carries which film, and the picture it shows before it is played. */
 const FILMS = [
-  { page: 'index.html', url: '/', film: 'careervive-story-film', poster: '/img/film-story.webp' },
+  { page: 'index.html', url: '/', film: 'careervive-app-film', poster: '/img/film-app.webp' },          // the app's film since 23 Dec 2026: the home page leads with the app
   { page: 'job-search-os.html', url: '/job-search-os', film: 'careervive-app-film', poster: '/img/film-app.webp' },
   { page: 'cv-score.html', url: '/cv-score', film: 'careervive-app-film', poster: '/img/film-cv.webp' },
 ];

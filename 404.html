@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Page not found | CareerVive</title>
-<meta name="description" content="That page isn’t here. You can start with your free CV score, or go to the home page.">
+<meta name="description" content="That page isn’t here. The link may be out of date, or the address may be mistyped.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Page not found | CareerVive">
-<meta property="og:description" content="That page isn’t here. You can start with your free CV score, or go to the home page.">
+<meta property="og:description" content="That page isn’t here. The link may be out of date, or the address may be mistyped.">
 <meta property="og:image" content="https://www.careervive.io/img/og.jpg">
 <!-- shell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' fx')</script>
+<script>(function(d){d.className+=' js rm';if(!/[?&]look=night\b/.test(location.search))d.setAttribute('data-look','day')})(document.documentElement)</script>
 <script src="/consent.js" defer></script>
 <script src="/assets/offers.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -76,52 +76,33 @@
 <!-- /shell:header -->
 <main id="main">
 
-<section class="phero op" id="top" data-z="1">
-  <img class="phero-bg" src="/img/cv-bridge.jpg" alt="" width="1600" height="900" fetchpriority="high">
-  <div class="in"><div class="stack s3">
-    <h1><span><i>That page</i></span> <span><i>isn’t here</i></span></h1>
-    <p class="lead o o2">You can start with your free CV score, or go to the home page.</p>
-    <div class="row o o3"><a class="btn" href="/cv-score#score" data-main>Get your free CV score</a><a class="link" href="/">Go to the home page</a></div>
+<section class="open" id="top" data-z="1">
+  <div class="in"><div class="open-t">
+    <h1>That page isn’t here</h1>
+    <p class="lead">The link may be out of date, or the address may be mistyped.</p>
+    <div class="row"><a class="btn" href="/">Go to the home page</a><a class="link" href="/cv-score#score">Get your free CV score</a></div>
   </div></div>
 </section>
 
-<section id="find" data-z="3">
-  <div class="in">
-    <div class="start" data-start id="start">
-      <fieldset class="q" style="border:0;padding:0;margin:0">
-        <legend class="t2" style="padding:0;margin-bottom:var(--g2)">Find where to start</legend>
-        <p class="small" style="margin-bottom:var(--g2)">Tap the one that sounds most like you.</p>
-        <div class="chips">
-          <label class="chipr"><input type="radio" name="start" value="start-cv">My CV isn’t getting me interviews</label>
-          <label class="chipr"><input type="radio" name="start" value="start-direction">I’m not sure what’s next for me</label>
-          <label class="chipr"><input type="radio" name="start" value="start-interviews">I get interviews, but not the offer</label>
-          <label class="chipr"><input type="radio" name="start" value="start-level">I’m ready for a more senior role</label>
-          <label class="chipr"><input type="radio" name="start" value="start-future">I want to be ready for the future of work</label>
-        </div>
-      </fieldset>
-      <div class="start-out" aria-live="polite">
-        <p class="lead" data-start-hint hidden>Choose one, and this shows you where to start.</p>
-        <div data-start-for="start-cv"><h3>Start with your free CV score</h3><p class="lead">It scores your CV for today’s job market and the future one, and shows the three changes to make first. After that, the app writes your CV for the job you want.</p><div class="row"><a class="btn ghost" href="/cv-score#score">Get your free CV score</a><a class="link" href="/job-search-os">See the app</a></div></div>
-        <div data-start-for="start-direction"><h3>Work out your direction with me</h3><p class="lead">Coaching starts by getting clear on where you want to go. The Deep Dive is a good place to begin: your direction and your stories, drawn out in conversation.</p><div class="row"><a class="btn ghost" href="/coaching">See coaching</a><a class="link" href="/one-to-one">See The Deep Dive</a></div></div>
-        <div data-start-for="start-interviews"><h3>Practise telling your story, one to one</h3><p class="lead">A session with me on how you talk about yourself at the level you’re going for, using your own stories.</p><div class="row"><a class="btn ghost" href="/one-to-one">See one to one</a></div></div>
-        <div data-start-for="start-level"><h3>Rise: a more senior role in your field</h3><p class="lead">Coaching for the next level up, from how you’re positioned to how you interview for it.</p><div class="row"><a class="btn ghost" href="/rise">See Rise</a></div></div>
-        <div data-start-for="start-future"><h3>Learn the skills your next role will ask for</h3><p class="lead">Leadership and AI training, taught for your own field.</p><div class="row"><a class="btn ghost" href="/training">See the training</a></div></div>
-      </div>
+<section id="find" data-z="5">
+  <div class="in g12 split">
+    <div class="a3 stack">
+      <h2>Find where to start</h2>
+      <p>Choose the one that sounds most like you.</p>
     </div>
-  </div>
-</section>
-
-<section class="others" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>Four ways to work with CareerVive</h2><p class="lead">Use the app yourself, work with me for a month or three, book a single session, or learn the skills your next role will ask for.</p></div>
-    <div class="sibs"><a class="card sib" href="/job-search-os"><img class="way-pic" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>The CareerVive app</h3><p>My coaching method, built into an app you use yourself.</p></div><span class="go">See the app</span></a><a class="card sib" href="/coaching"><img class="way-pic me" src="/img/cv-aneal.jpg" alt="" width="849" height="1061" loading="lazy"><div class="stack"><h3>Coaching with me, for one month or three</h3><p>I work alongside you on one of three paths: Rise, Reposition or Build.</p></div><span class="go">See coaching</span></a><a class="card sib" href="/one-to-one"><img class="way-pic" src="/img/cv-dusk.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>Single sessions with me</h3><p>Interview training, The Deep Dive, or your CV and LinkedIn written with me. You learn to sell yourself at the level you’re going for.</p></div><span class="go">See one to one</span></a><a class="card sib" href="/training"><img class="way-pic" src="/img/cv-glass.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>Leadership and AI training</h3><p>The future of work is either to go deeper or to go broader. Either way, you start by learning how AI works in your own field.</p></div><span class="go">See the training</span></a></div>
+    <ul class="b9 rows">
+      <li><a class="rw" href="/cv-score#score" data-count="start-cv"><b>My CV isn’t getting me interviews</b><span>Start with your free CV score</span></a></li>
+      <li><a class="rw" href="/coaching" data-count="start-direction"><b>I’m not sure what’s next for me</b><span>Work out your direction with me</span></a></li>
+      <li><a class="rw" href="/one-to-one" data-count="start-interviews"><b>I get interviews, but not the offer</b><span>Practise telling your story, one to one</span></a></li>
+      <li><a class="rw" href="/rise" data-count="start-level"><b>I’m ready for a more senior role</b><span>Rise: a more senior role in your field</span></a></li>
+      <li><a class="rw" href="/training" data-count="start-future"><b>I want to be ready for the future of work</b><span>Learn the skills your next role will ask for</span></a></li>
+    </ul>
   </div>
 </section>
 
 </main>
-<div class="bar hide" id="bar" inert><div><div><b>Free CV score</b><small>For today’s job market and the future one</small></div><a class="btn" href="/cv-score#score">Get your free CV score</a></div></div>
 <!-- shell:footer -->
-<footer class="ft" data-z="2">
+<footer class="ft" data-z="1">
 <div class="in">
 <div class="ft-top">
 <div class="ft-brand">

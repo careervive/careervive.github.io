@@ -1,0 +1,8 @@
+/* The Results page. Everything it shows is a shared piece from site.css (PATTERNS.md); this file only places them. */
+
+/* Reviews under a heading each: the heading on the left and its reviews two to a row beside it. On a phone the
+   heading is over its reviews, one to a row. A review card here is as wide as its column, as in .revs3. */
+.rgroups{display:flex;flex-direction:column;gap:var(--g4)}
+.rgroup .rev{width:auto;margin:0;justify-content:flex-start}
+.rgroup .rev footer{margin-top:auto}
+@media (max-width:860px){.rgroups{gap:var(--g3)}.rgroup{gap:var(--g2)}}

@@ -1,58 +1,66 @@
-/* Programmes: the two ways to choose, the calculator and its ending. (Its opening is the portrait opening in site.css.) */
+/* Programmes: the programme cards, the two ways to choose, the calculator and its ending.
+   Every colour is the tone's own token and every text size one of the five, so the page reads in both looks. */
 
-/* The two ways, the calculator, and its ending */
+/* Without scripts the cards cannot be worked out, so the page shows its plain line about that and nothing half-built */
+html:not(.js) .ways,html:not(.js) #waySets{display:none}
+
+/* The two ways to choose */
+.ways{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:999px;background:transparent;align-self:flex-start;max-width:100%}
+.ways .way{font:var(--t-label);color:var(--fg);background:transparent;border:0;border-radius:999px;min-height:44px;padding:var(--g1) var(--g3);cursor:pointer;white-space:nowrap}
+.ways .way[aria-selected="true"]{background:var(--fg);color:var(--inv)}
+
+/* A programme card: its name, what you get, its price, its button. The price and the button sit at the foot, so a row of cards lines up. */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3);align-items:stretch}
+.items{display:flex;flex-direction:column;gap:var(--g1)}
+.pkg .items{flex:1}
+.items li{display:flex;justify-content:space-between;gap:var(--g2);border-top:1px solid var(--line);padding-top:var(--g1)}
+.items li b{font:var(--t-label);white-space:nowrap;text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.items li small{display:block;font:var(--t-small)}
+/* One thing in the programme: its line and its price are the card's own, said once */
+.items.one li{flex:1;flex-direction:column;justify-content:space-between;gap:var(--g2);border-top:0;padding-top:0}
+.items.one li b{font:var(--t-title);text-align:left}
+.pkg .price+.small,.pkg .items.one+.small{margin-top:calc(-1 * var(--g1))}
+/* A single session: one row under the first steps */
+.single{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--g2) var(--g4)}
+.single>div{display:flex;flex-direction:column;gap:var(--g1)}
+.after{max-width:720px}
+
+/* Build my own: the questions */
 .panel{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
 .wide{grid-column:1/-1}
-.money{display:flex;align-items:center;gap:var(--g1);background:var(--night);border:1px solid var(--edge);border-radius:8px;padding:0 var(--g2);width:fit-content}
-.money span,.money input{font:var(--t-title);color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+.money{display:flex;align-items:center;gap:var(--g1);background:var(--field);border:1px solid var(--edge);border-radius:8px;padding:0 var(--g2);width:fit-content}
+.money span,.money input{font:var(--t-title);color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
 .money input{background:transparent;border:0;outline:0;width:6.5ch;min-height:56px}
-.money:focus-within{outline:2px solid var(--accent);outline-offset:3px}
-#berr{color:var(--cream)}
+.money:focus-within{outline:2px solid var(--ring);outline-offset:3px}
+#berr{color:var(--fg)}
 details.more{border-top:1px solid var(--line);padding:0}
 details.more summary{font:var(--t-label);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--g2);min-height:56px}
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--muted);transition:transform .15s ease-out}
 details.more[open]>summary::after{transform:rotate(45deg)}
 .morein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3);padding-block:var(--g2) var(--g1)}
-.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3);align-items:stretch}
-.ways{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:999px;background:transparent;align-self:flex-start;max-width:100%}
-.way{font:var(--t-label);color:var(--cream);background:transparent;border:0;border-radius:999px;min-height:44px;padding:var(--g1) var(--g3);cursor:pointer;white-space:nowrap}
-.way[aria-selected="true"]{background:var(--cream);color:var(--night)}
-.grp{grid-column:1/-1;color:var(--muted);margin-bottom:calc(var(--g1) - var(--g3))}
-.pkg{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g2);min-width:0}
-.pkg.best{--bg:var(--best);border-color:var(--cream)}
-.pkg h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.items{display:flex;flex-direction:column;gap:var(--g1);flex:1}
-.items li{display:flex;justify-content:space-between;gap:var(--g2);font:var(--t-small);border-top:1px solid var(--line);padding-top:var(--g1)}
-.items li b{font:var(--t-label);white-space:nowrap;text-align:right;font-variant-numeric:lining-nums tabular-nums}
-.items li small{display:block;font:var(--t-small);color:var(--muted)}
-#go{border-top:1px solid var(--line);padding-top:var(--g4)}
+
+/* The ending: the programme you chose, what happens next, and one way to send it */
+#go{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3)}
 .goL{grid-column:1/8}.goR{grid-column:8/13}
 .hsteps{display:flex;flex-direction:column;gap:var(--g2);counter-reset:s}
 .hsteps li{display:flex;gap:var(--g2);align-items:center;color:var(--muted)}
-.hsteps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font:var(--t-label)}
-.hsteps li.cur{color:var(--cream)}.hsteps li.cur::before{border-color:var(--cream)}
-.hsteps li.done::before{content:"✓";background:var(--cream);color:var(--night);border-color:var(--cream)}
+.hsteps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;font:var(--t-label)}
+.hsteps li.cur{color:var(--fg)}.hsteps li.cur::before{border-color:var(--fg)}
+.hsteps li.done::before{content:"✓";background:var(--fg);color:var(--inv);border-color:var(--fg)}
 #goMsg{font:var(--t-small);color:var(--muted);white-space:pre-wrap;border:1px solid var(--line);border-radius:16px;padding:var(--g2);user-select:all;margin:0}
 #goMsg.sr{white-space:pre-wrap}
 #goForm{border:1px solid var(--line);border-radius:16px;padding:var(--g2)}
 
-/* How the work runs: your value is the line across every column */
-.colsv{position:absolute;inset:0;padding:11%;display:flex;align-items:stretch;gap:5%}
-.colsv span{flex:1;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:flex-start;padding-block:var(--g1);writing-mode:vertical-rl;rotate:180deg;font:var(--t-small);color:var(--muted)}
-.colsv em{position:absolute;left:8%;right:8%;top:46%;height:3px;border-radius:3px;background:var(--accent);transform-origin:left;transform:scaleX(min(1,calc(var(--l,1) * 1.3)))}
-.colsv u{position:absolute;left:8%;top:calc(46% - 2rem);font:var(--t-label);text-decoration:none}
-.fx .pin.how .steps{height:min(60svh,540px)}
-
+/* The fixed bar on a phone keeps its price: the range where there is room, "From" on a narrow phone */
 .bar .short{display:none}
 
 @media (max-width:860px){
-  .panel,.morein,.pkgs{grid-template-columns:minmax(0,1fr)}
-  .panel{padding:var(--g2)}
-  .colsv{padding:7%}
-  .how .st-t .small{display:none}
-  .fx .pin.how .steps{height:auto}
-  .fx .pin.how.flat .st-t .small{display:block}
-  html:not(.fx) .how .st-t .small{display:block}
+  .panel,.morein,.pkgs,.single{grid-template-columns:minmax(0,1fr)}
+  .panel,#go{padding:var(--g2)}
+  .single{gap:var(--g2)}
+  /* On a phone the cards come straight after the opening, so the first programme and its price are on the first screen */
+  #top{padding-bottom:var(--g3)}
+  #build{padding-top:var(--g3)}
 }
-@media (max-width:480px){.ways{display:flex;align-self:stretch}.way{flex:1;padding:var(--g1) var(--g2)}.bar.all>div>div{display:block;flex:none}.bar.all .btn{flex:1}.bar .full{display:none}.bar .short{display:inline}}
+@media (max-width:480px){.ways{display:flex;align-self:stretch}.ways .way{flex:1;padding:var(--g1) var(--g2)}#bar>div>div{display:block;flex:none}#bar .btn{flex:1}.bar .full{display:none}.bar .short{display:inline}}

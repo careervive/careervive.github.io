@@ -25,13 +25,13 @@
 <link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' fx')</script>
+<script>(function(d){d.className+=' js rm';if(!/[?&]look=night\b/.test(location.search))d.setAttribute('data-look','day')})(document.documentElement)</script>
 <script src="/consent.js" defer></script>
 <script src="/assets/offers.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /shell:head -->
 <link rel="stylesheet" href="/assets/pages/score.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Free CV score", "description": "A free score out of 100 for your CV, for today's job market and the future one, with the three changes to make first.", "url": "https://www.careervive.io/cv-score", "provider": {"@id": "https://www.careervive.io/#org"}, "areaServed": "GB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which way should I start?", "acceptedAnswer": {"@type": "Answer", "text": "If you know the job you want and you need your CV for it, get your CV done. If you're not sure of your direction, or you'd like to talk about coaching, send in your CV for your free score. You can do both: the free score first, and your CV after it."}}, {"@type": "Question", "name": "Is the CV score free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The CV score is free, and there is one CV score per person."}}, {"@type": "Question", "name": "What do I get with my CV score?", "acceptedAnswer": {"@type": "Answer", "text": "You get a score out of 100 for today's job market and one for the future job market, across four parts: Clarity, Positioning, Future desirability and Strategy. You also get the three changes to make first."}}, {"@type": "Question", "name": "What file can I send?", "acceptedAnswer": {"@type": "Answer", "text": "A Word or PDF file of up to six pages. Send your CV as it is today."}}, {"@type": "Question", "name": "How do I get my score?", "acceptedAnswer": {"@type": "Answer", "text": "You get an email with a link to your score on the CareerVive platform. The link lasts 7 days."}}, {"@type": "Question", "name": "What happens to my CV?", "acceptedAnswer": {"@type": "Answer", "text": "Your score, your report and the text of your CV go into your own space on the CareerVive platform. If you don't open it, it is all deleted after 30 days."}}, {"@type": "Question", "name": "Does a higher score mean I will get interviews?", "acceptedAnswer": {"@type": "Answer", "text": "The score is for your CV. It is never a score for you. A higher score means your CV shows more of you. It is not a promise of interviews."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Free CV score", "description": "A free score out of 100 for your CV, for today's job market and the future one, with the three changes to make first.", "url": "https://www.careervive.io/cv-score", "provider": {"@id": "https://www.careervive.io/#org"}, "areaServed": "GB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is the Coach?", "acceptedAnswer": {"@type": "Answer", "text": "The Coach is CareerVive’s guided conversation, built on how I coach. It asks about your experience the way I would, and your CV is written from your answers. I read every conversation and check every CV myself."}}, {"@type": "Question", "name": "Do I have to talk out loud?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can type your answers or speak them, whichever you prefer."}}, {"@type": "Question", "name": "What if my CV isn’t right?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to the email it arrives with and tell me what you’d change. I’ll look at it myself."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "You pay once, by card, through Stripe. Nothing else is taken unless you choose a plan later."}}, {"@type": "Question", "name": "What happens to my CV?", "acceptedAnswer": {"@type": "Answer", "text": "Your score, your report and the text of your CV go into your own account in the app. If you don’t open it, it’s all deleted after 30 days. Once you open it, it stays in your account until you delete it."}}, {"@type": "Question", "name": "Does a higher score mean I’ll get interviews?", "acceptedAnswer": {"@type": "Answer", "text": "The score is for your CV. It’s never a score for you. A higher score means your CV shows more of you. It’s not a promise of interviews."}}]}]}</script>
 </head>
 <body data-entry="cv-score">
 <!-- shell:header -->
@@ -79,18 +79,38 @@
 <!-- /shell:header -->
 <main id="main">
 
-<section class="shero op" id="top" data-main data-z="3">
-  <div class="in stack s4">
-    <div class="stack fk-h">
-      <h1>Start with your CV, and choose your path</h1>
-      <p class="lead">Have your CV written for you now. Or <a href="#send">send it in for a free score</a>, which is where coaching and working out your direction begin.</p>
+<section class="open ways" id="top" data-main data-z="1">
+  <div class="in">
+    <div class="open-t">
+      <h1>Get your CV scored for free, or have it written for you</h1>
+      <p class="lead who"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240"><span>I’m Aneal Birdi, a career coach.<span class="lap"> Both start with the CV you have today, and I check every score and every CV myself.</span></span></p>
     </div>
-    <div class="fork">
-      <div class="fk">
-        <p class="tag">Get your CV done</p>
-        <h2>Your CV, written for the job you want</h2>
-        <p>It starts with a conversation about the work you’re proud of. Your CV is written from it, for the job you want, and I check it before it reaches you.</p>
-        <div class="row"><a class="btn" href="https://app.careervive.io/cv"><span>Get your CV done for <span data-price="your-cv">£149</span></span></a><small data-rise="your-cv" hidden></small></div>
+    <div class="doors">
+      <div class="door">
+        <h3>A free score for your CV</h3>
+        <p>Out of 100, with the three changes to make first. It comes by email within one working day.</p>
+        <a class="btn ghost" href="#send">Send my CV</a>
+      </div>
+      <div class="door">
+        <h3>Your CV, written for the job you want</h3>
+        <p class="door-p"><b data-price="your-cv">£149</b> <small data-rise="your-cv" hidden></small></p>
+        <p>Written from a conversation about the work you’re proud of, and checked by me.</p>
+        <a class="btn" href="https://app.careervive.io/cv">Get my CV done</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="written" data-z="6">
+  <div class="in stack s4">
+    <div class="stack way-t">
+      <p class="eyebrow">Get your CV done</p>
+      <h2>Your CV, written for the job you want</h2>
+      <p>In the CareerVive app, you talk through the work you’re proud of with the Coach, which asks the questions I’d ask. The conversation takes 30 minutes to an hour. Your CV is written from it, for the job you want, and I check it before it reaches you.</p>
+      <p>It’s written with the help of AI, but every line comes from your CV and what you tell the Coach, and I check every CV myself before it reaches you.</p>
+    </div>
+    <div class="g12 split mid">
+      <div class="a7 shot">
         <figure class="film" data-film>
           <div class="film-box">
             <video controls preload="none" playsinline poster="/img/film-cv.webp" width="1280" height="720" aria-label="The CareerVive app in 60 seconds">
@@ -101,15 +121,33 @@
           </div>
           <figcaption>The app in 60 seconds, with music and no speech. Maya is an invented person, and every figure in the film is an example.</figcaption>
         </figure>
-        <ul class="ticklist"><li>A conversation with the Coach of 30 minutes to an hour</li><li>Your CV written for the job you want</li><li>Word and PDF, ready to send</li><li>Checked by me before it reaches you</li></ul>
-        <p class="small">You pay once, by card, through Stripe. <a href="/job-search-os">See everything the app does</a>.</p>
       </div>
-      <p class="fk-or">or</p>
-      <div class="fk" id="send">
-        <p class="tag">Coaching and direction</p>
-        <h2>A free score for your CV, and a call with me if it’s a fit</h2>
-        <p>If you’d like to talk about coaching and your direction, start here. Send in your CV and I’ll score it out of 100, for today’s job market and the future one. If it’s a fit, I’ll invite you to a Vision Call, a free 20-minute call with me.</p>
-        <div class="sc" data-verbatim>
+      <ul class="b5 ticklist"><li>A conversation with the Coach of 30 minutes to an hour</li><li>Your CV written for the job you want</li><li>Word and PDF, ready to send</li><li>Checked by me before it reaches you</li></ul>
+    </div>
+    <!-- proposal:own-cv -->
+    <figure class="owncv g12 split mid">
+      <div class="a7 paper"><img src="/img/aneal-cv-top.png" srcset="/img/aneal-cv-top.png 1x, /img/aneal-cv-top@2x.png 2x" alt="The top half of Aneal Birdi’s own CV: his headline, core expertise and career highlights" width="720" height="547" loading="lazy"></div>
+      <figcaption class="b5">My own CV. Yours is written to the same standard, from your conversation with the Coach.</figcaption>
+    </figure>
+    <!-- /proposal:own-cv -->
+    <div class="stack buy">
+      <div class="row"><a class="btn" href="https://app.careervive.io/cv"><span>Get your CV done for <span data-price="your-cv">£149</span></span></a><small data-rise="your-cv" hidden></small></div>
+      <p class="small">You pay once, by card, through Stripe. <a class="tl" href="/job-search-os">See everything the app does</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="free-s" data-main data-z="5">
+  <div class="in stack s4">
+    <p class="fk-or">or</p>
+    <div class="free" id="send">
+      <div class="free-a stack">
+        <p class="eyebrow">Free CV score</p>
+        <h2>A free score for your CV, out of 100</h2>
+        <p>Send in your CV and I’ll score it out of 100, for today’s job market and the future one, with the three changes to make first.</p>
+      </div>
+      <div class="free-f">
+<div class="sc" data-verbatim>
 <!-- kept:form -->
 <div class="cvs-card" id="cvs-card" data-service="https://cvcrm-production.up.railway.app" data-path="/public/send-cv" data-later="/public/send-later" data-thanks="/cv-score-introduction">
 <span id="score" class="cvs-anchor"></span>
@@ -171,113 +209,95 @@
 </div>
 </div>
 <!-- /kept:form -->
-        </div>
+</div>
+      </div>
+      <div class="free-b stack">
         <ul class="ticklist"><li>Your score for today’s job market</li><li>Your score for the future job market</li><li>The three changes to make first</li></ul>
         <p class="small">Your CV doesn’t need to be finished. Send it as it is today.</p>
+        <p>This is also where coaching and working out your direction begin. If it’s a fit, I’ll invite you to a Vision Call, a free 20-minute call with me.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="proof" data-z="3">
-  <div class="stack">
-    <div class="in w100"><p class="eyebrow">Rated Excellent on Trustpilot, in their own words</p></div>
-    <div class="strip" tabindex="0" role="region" aria-label="Reviews of CareerVive on Trustpilot"><div class="t">
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“it isn’t my CV that is failing; it is more my mindset and my presentation of myself”</p><footer>Trustpilot review, September 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Getting my mindset right, crafting a top class CV, positioning in the market”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He goes far beyond what you might expect from a career coach.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“he never once left me to figure things out on my own.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“a base salary more than double that of my previous UK role”</p><footer>Trustpilot review, November 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal made me realize that my ability is more than I recognize.”</p><footer>Trustpilot review, May 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“I wouldn’t be able to make my career transition from sales to customers success without your help and support.”</p><footer>Trustpilot review, August 2024</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He has an incredible ability to shift your mindset when you’ve become stagnant or started second-guessing yourself.”</p><footer>Trustpilot review, September 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“there was no sales pitch, just genuine advice and tips that I could use.”</p><footer>Trustpilot review, November 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal gave me the confidence I needed to change careers.”</p><footer>Trustpilot review, June 2022</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He helped me realise that I am worth it.”</p><footer>Trustpilot review, June 2022</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He was a constant support in my job search and has continued to help guide and check on me since I received my offer”</p><footer>Trustpilot review, December 2023</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal created an open and safe space and he believed in me.”</p><footer>Trustpilot review, August 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He immediately put me at ease, took the time to truly understand my situation”</p><footer>Trustpilot review, April 2026</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“Aneal really is passionate about helping people realise and showcase their potential.”</p><footer>Trustpilot review, November 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He cares deeply about his reputation and doing the right thing.”</p><footer>Trustpilot review, October 2025</footer></blockquote>
-      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He listens well and understands who you are and how to extract the essence of your proclivities.”</p><footer>Trustpilot review, December 2025</footer></blockquote>
-    </div></div>
-  </div>
-</section>
-
-<section id="next" data-z="4">
+<section id="shows" data-z="6">
   <div class="in stack s4">
-    <div class="stack"><h2>One CV, read for two job markets</h2><p class="lead">Your CV gets a score out of 100, across four parts. Clarity, Positioning and Strategy show where it stands in today’s job market. Future desirability shows how ready it is for the one that is coming.</p></div>
-    <div class="card cvs-sample"><p class="tag">An example</p><h3>Maya, your CV scores 61. It can get to 88.</h3>
-      <div class="dialrow">
-        <div class="dial"><svg class="cvs-dial" viewBox="0 0 120 120" role="img" aria-label="A dial showing 61 of 100"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="61 100"/></svg><div><b id="cvs-dial-num">61</b><span>out of 100</span></div></div>
-        <div><div class="mk"><div><span>Today’s job market</span><span>68%</span></div><i style="--n:68"></i><small>Clarity, Positioning and Strategy together</small></div>
-          <div class="mk"><div><span>The future job market</span><span>20%</span></div><i style="--n:20"></i><small>Future desirability</small></div></div>
+    <div class="stack way-t">
+      <h2>What your score shows</h2>
+      <p>Your score has four parts. Clarity, Positioning and Strategy show where your CV stands in today’s job market. Future desirability shows how ready it is for the one that’s coming.</p>
+    </div>
+    <div class="g12 split">
+      <div class="a7 card cvs-sample"><p class="tag">An example</p><h3>Maya, your CV scores 61. It can get to 88.</h3>
+        <div class="dialrow">
+          <div class="dial"><svg class="cvs-dial" viewBox="0 0 120 120" role="img" aria-label="A dial showing 61 of 100"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="61 100"/></svg><div><b>61</b><span>out of 100</span></div></div>
+          <div><div class="mk"><div><span>Today’s job market</span><span>68%</span></div><i style="--n:68"></i><small>Clarity, Positioning and Strategy together</small></div>
+            <div class="mk"><div><span>The future job market</span><span>20%</span></div><i style="--n:20"></i><small>Future desirability</small></div></div>
+        </div>
+        <p class="small">Maya is an invented person, and every figure here is an example.</p></div>
+      <div class="b5 stack">
+        <p>Your score comes with a report. It also shows:</p>
+        <ul class="also">
+          <li>How much of what employers ask for, in adverts for the job you want, is already on your CV.</li>
+          <li>Whether your CV shows the four skills employers will want most, from the World Economic Forum’s Future of Jobs Report 2025.</li>
+          <li>How much of your CV already covers the role above yours, and the roles around it.</li>
+          <li>The score your CV can reach, beside your score today.</li>
+        </ul>
+        <div><a class="btn ghost" href="#send">Get my CV scored</a></div>
       </div>
-      <p class="small">Maya is an invented person, and every figure here is an example.</p></div>
-    <div class="row"><a class="btn ghost" href="#send">Get my CV scored</a></div>
+    </div>
   </div>
 </section>
 
-<section id="get" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>What your report shows</h2><p class="lead">It is called your Career Vision Analysis, and it opens with your own name and your own score.</p></div>
-    <dl class="qa">
-      <div><dt>Where your CV stands in today’s job market</dt><dd>Three scores, for Clarity, Positioning and Strategy, and how much of what adverts for the job you want ask for is already on your CV.</dd></div>
-      <div><dt>How ready it is for the future job market</dt><dd>The four skills employers will want most, from the World Economic Forum’s Future of Jobs Report 2025. For each one you see whether it shows on your CV, is hidden in it or is not there yet.</dd></div>
-      <div><dt>The roles your experience already covers</dt><dd>How much of your CV already covers the role above yours, and the roles around it.</dd></div>
-      <div><dt>The three changes to make first</dt><dd>With your score today beside the score your CV can reach.</dd></div>
-    </dl>
+<section class="said" id="quote" data-z="5">
+  <div class="in stack s3">
+    <figure class="note"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240" loading="lazy"><div class="stack"><blockquote data-verbatim><p>What you are is a job. Who you are is your future.</p><footer>Aneal Birdi, founder, CareerVive</footer></blockquote></div></figure>
+    <p class="way-t">Your skill set and your job title are what you are. Your CV has to get these right, and they’re only the start. Who you are is the skills that go with you anywhere: your judgement, your strategy and your leadership, along with what you care about and what you want to do. Your future positioning is your strategy and your professional identity, built around the problems you solve in your own way. It starts with your CV.</p>
   </div>
 </section>
 
-<section id="how" data-z="4">
-  <div class="in stack s4">
-    <h2>Add your CV, and I’ll score it</h2>
-    <ol class="stages"><li><span class="tag">First</span><h3>Add your CV and the job you want</h3><p>Send your CV as it is today, as a Word or PDF file. If you are not sure what you want next, tick the box and I’ll score your CV against the roles you have already done.</p></li><li><span class="tag">Then</span><h3>I score how much of you it shows</h3><p>Your CV gets a score out of 100, across four parts. They are Clarity, Positioning, Future desirability and Strategy.</p></li><li><span class="tag">After that</span><h3>Your score opens in your own space</h3><p>You get an email with a link to your score on the CareerVive platform, and the link lasts 7 days. From there you can close the gaps yourself, or I can help you.</p></li></ol>
+<section id="proof" data-z="6">
+  <div class="in stack">
+    <p class="eyebrow">Rated Excellent on Trustpilot, in their own words</p>
+    <div class="revs3">
+      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He immediately put me at ease, took the time to truly understand my situation”</p><footer>Trustpilot review, April 2026</footer></blockquote>
+      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“it isn’t my CV that is failing; it is more my mindset and my presentation of myself”</p><footer>Trustpilot review, September 2025</footer></blockquote>
+      <blockquote class="rev"><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>“He didn’t just look at my past experience; he saw who I could become.”</p><footer>Trustpilot review, March 2026</footer></blockquote>
+    </div>
+    <div><a class="link" href="https://uk.trustpilot.com/review/careervive.co.uk" target="_blank" rel="noopener">Read every review on Trustpilot</a></div>
   </div>
 </section>
 
-<section id="quote" data-z="4">
-  <div class="in"><figure class="note"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240" loading="lazy"><div class="stack"><blockquote data-verbatim><p>What you are is a job. Who you are is your future.</p><footer>Aneal Birdi, founder, CareerVive</footer></blockquote></div></figure></div>
-</section>
-
-<section id="more" data-z="4">
+<section id="how" data-z="5">
   <div class="in stack s4">
-    <div class="stack"><h2>Your CV is built from who you are</h2><p class="lead">It starts with your CV, and it builds your future positioning from there.</p></div>
-    <ul class="trio">
-      <li>What you are<p>Your skill set and your job title. Your CV has to get these right, and they’re only the start.</p></li>
-      <li>Who you are<p>The skills that go with you anywhere: your judgement, your strategy and your leadership, along with what you care about and what you want to do.</p></li>
-      <li>Your future positioning<p>Your strategy and your professional identity, built around the problems you solve in your own way.</p></li>
-    </ul>
+    <h2>What happens after you send your CV</h2>
+    <ol class="nsteps three named">
+      <li><h3>First</h3><p>I score your CV. AI helps me read it, and the score comes from what is on the page.</p></li>
+      <li><h3>Then</h3><p>You get an email with a link to your score in the app. The link lasts 7 days.</p></li>
+      <li><h3>After that</h3><p>You can make the three changes yourself, or I can help you.</p></li>
+    </ol>
   </div>
 </section>
 
-<section id="about" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>The score is for your CV, and never a score for you</h2><p class="lead">AI helps me read your CV, and the score comes from what is on the page. A higher score means your CV shows more of you. It is not a promise of interviews.</p></div>
-    <div class="g12"><div class="figs">
-      <div class="fig"><b data-countup="2000" data-suf="+">2,000+</b><span>Career conversations since 2019, every one of them with me</span></div>
-      <div class="fig"><b>Excellent</b><span>Our rating on Trustpilot</span></div>
-    </div></div>
-  </div>
-</section>
-
-<section id="questions" data-z="4">
-  <div class="in stack s4">
+<section id="questions" data-z="6">
+  <div class="in stack s3">
     <h2>Questions people ask</h2>
-    <dl class="qa"><div><dt>Which way should I start?</dt><dd>If you know the job you want and you need your CV for it, get your CV done. If you’re not sure of your direction, or you’d like to talk about coaching, send in your CV for your free score. You can do both: the free score first, and your CV after it.</dd></div><div><dt>Is the CV score free?</dt><dd>Yes. The CV score is free, and there is one CV score per person.</dd></div><div><dt>What do I get with my CV score?</dt><dd>You get a score out of 100 for today’s job market and one for the future job market, across four parts: Clarity, Positioning, Future desirability and Strategy. You also get the three changes to make first.</dd></div><div><dt>What file can I send?</dt><dd>A Word or PDF file of up to six pages. Send your CV as it is today.</dd></div><div><dt>How do I get my score?</dt><dd>You get an email with a link to your score on the CareerVive platform. The link lasts 7 days.</dd></div><div><dt>What happens to my CV?</dt><dd>Your score, your report and the text of your CV go into your own space on the CareerVive platform. If you don’t open it, it is all deleted after 30 days.</dd></div><div><dt>Does a higher score mean I will get interviews?</dt><dd>The score is for your CV. It is never a score for you. A higher score means your CV shows more of you. It is not a promise of interviews.</dd></div></dl>
+    <div class="faq">
+      <details class="f"><summary>Who is the Coach?</summary><p>The Coach is CareerVive’s guided conversation, built on how I coach. It asks about your experience the way I would, and your CV is written from your answers. I read every conversation and check every CV myself.</p></details>
+      <details class="f"><summary>Do I have to talk out loud?</summary><p>No. You can type your answers or speak them, whichever you prefer.</p></details>
+      <details class="f"><summary>What if my CV isn’t right?</summary><p>Reply to the email it arrives with and tell me what you’d change. I’ll look at it myself.</p></details>
+      <details class="f"><summary>How do I pay?</summary><p>You pay once, by card, through Stripe. Nothing else is taken unless you choose a plan later.</p></details>
+      <details class="f"><summary>What happens to my CV?</summary><p>Your score, your report and the text of your CV go into your own account in the app. If you don’t open it, it’s all deleted after 30 days. Once you open it, it stays in your account until you delete it.</p></details>
+      <details class="f"><summary>Does a higher score mean I’ll get interviews?</summary><p>The score is for your CV. It’s never a score for you. A higher score means your CV shows more of you. It’s not a promise of interviews.</p></details>
+    </div>
   </div>
 </section>
 
-<section class="end pic" data-z="4">
-  <img class="end-bg" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy">
-  <div class="in">
+<section class="close" data-z="5">
+  <div class="in"><div class="card">
     <h2>See where your CV can get to</h2>
-    <p class="lead">Add your CV and the job you want. It’s free, and your score for today’s job market and the future one comes straight to your inbox.</p>
-    <div class="row"><a class="btn" data-main href="#send">Get my CV scored</a><a class="btn ghost" href="https://app.careervive.io/cv"><span>Get your CV done for <span data-price="your-cv">£149</span></span></a><small data-rise="your-cv" hidden></small></div>
-    <p><a class="link" href="/job-search-os">Or see the app</a></p>
-  </div>
+    <p class="lead">It’s free, and your score comes by email within one working day.</p>
+    <div class="row"><a class="btn" href="#send">Get my CV scored</a><a class="btn ghost" href="https://app.careervive.io/cv"><span>Get your CV done for <span data-price="your-cv">£149</span></span></a><small data-rise="your-cv" hidden></small></div>
+  </div></div>
 </section>
 <!-- kept:form-script -->
 <script>
@@ -409,7 +429,7 @@
 </main>
 <div class="bar hide" id="bar" inert><div><div><b>Free CV score</b><small>For today’s job market and the future one</small></div><a class="btn" href="#send">Get my CV scored</a></div></div>
 <!-- shell:footer -->
-<footer class="ft" data-z="2">
+<footer class="ft" data-z="1">
 <div class="in">
 <div class="ft-top">
 <div class="ft-brand">

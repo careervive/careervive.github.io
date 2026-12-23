@@ -1,58 +1,77 @@
 /* The Articles list (/articles/) and an article. An article's own words sit in the .ar-col block, which is copied
    as it is when a new article is added (see the README), so these styles dress the classes that block uses.
-   The article is read on a cream sheet, dark words on light, because twelve minutes of reading is easier that way. */
-.ar-kick a{color:inherit;text-underline-offset:.2em}
-.ar-meta{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g2);align-items:center;font:var(--t-small);color:var(--fog)}
-.ar-meta img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.ar-meta b{color:var(--cream)}
-.ar-meta span+span{border-left:1px solid currentColor;padding-left:var(--g2)}
+   The page opens on the night with its title, and the article is read on the pale sheet, ink on light, because
+   twelve minutes of reading is easier that way. Every colour here is a tone token, so the page also stands up
+   with the light look switched off (?look=night). */
 
-.ar-sheet{background:var(--cream);color:var(--navy);margin-inline:clamp(8px,2vw,24px);border-radius:24px;padding:var(--g5) var(--g3)}
+/* The opening, the reading column and the closing card share one column, so the title sits over the words */
+.ar-top{padding-bottom:var(--g4)}
+.ar-top>.in,.ar-sheet+.close>.in{max-width:712px}
+.ar-kick a{color:inherit;text-underline-offset:.2em}
+.ar-meta{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g2);align-items:center;font:var(--t-small);color:var(--muted)}
+.ar-meta img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ar-meta b{font:var(--t-label);color:var(--fg)}
+.ar-meta span+span{border-left:1px solid var(--edge);padding-left:var(--g2)}
+
+.ar-sheet{padding:var(--g4) var(--g2) var(--g5)}
+.ar-sheet+.close{padding-top:0}
 .ar-col{max-width:680px;margin-inline:auto;display:flex;flex-direction:column;gap:var(--g3)}
-.ar-col p{font:var(--t-body);line-height:1.7;color:var(--navy);text-wrap:pretty;max-width:none}
-.ar-col p.ar-lead{font:var(--t-head);line-height:1.45}
-.ar-col h2{font:var(--t-head);color:var(--navy);margin-top:var(--g3);max-width:none;text-wrap:balance}
-.ar-col a{color:var(--blue);font-weight:700;text-underline-offset:.2em}
+.ar-col p{font:var(--t-body);line-height:1.7;color:var(--fg);text-wrap:pretty;max-width:none}
+.ar-col p.ar-lead{font:var(--t-head);font-family:var(--body);line-height:1.45}
+.ar-col h2{font:var(--t-head);color:var(--fg);margin-top:var(--g3);max-width:none;text-wrap:balance}
+.ar-col a{color:var(--fg);font-weight:700;text-underline-offset:.2em}
+/* The article's figures are cards on the sheet */
 .ar-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g2)}
-.ar-num{background:var(--navy);color:var(--cream);border-radius:16px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g1)}
+.ar-num,.ar-box,.ar-steps li,.ar-cta{--bg:var(--card);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:24px}
+.ar-num{padding:var(--g3);display:flex;flex-direction:column;gap:var(--g1)}
 .ar-num b{font:var(--t-title);font-variant-numeric:lining-nums}
-.ar-num span{font:var(--t-small);color:var(--sky)}
-.ar-col p.ar-pull{font:var(--t-title);line-height:1.25;color:var(--navy);padding-block:var(--g3);border-block:1px solid rgb(20 48 78 / .25);text-wrap:balance}
-.ar-box{background:var(--night);color:var(--cream);border-radius:24px;padding:var(--g4) var(--g3);display:flex;flex-direction:column;gap:var(--g2)}
-.ar-box h2{color:var(--cream);margin:0}
-.ar-box p{color:var(--cream)}
+.ar-num span{font:var(--t-small)}
+.ar-col p.ar-pull{font:var(--t-title);line-height:1.25;padding-block:var(--g3);border-block:1px solid var(--line);text-wrap:balance}
+.ar-box{padding:var(--g4) var(--g3);display:flex;flex-direction:column;gap:var(--g2)}
+.ar-box h2{margin:0}
 .ar-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--g2);counter-reset:s}
-.ar-steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g2);align-items:start;background:#fff;border:1px solid rgb(20 48 78 / .15);border-radius:16px;padding:var(--g3);font:var(--t-body);line-height:1.6;color:var(--navy)}
-.ar-steps li::before{content:counter(s);font:var(--t-head);color:var(--blue);font-variant-numeric:lining-nums}
-.ar-cta{background:var(--navy);border-radius:24px;padding:var(--g3);display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center;justify-content:space-between}
-.ar-cta p{flex:1 1 280px;color:var(--cream)}
-.ar-cta .cv-btn{font:var(--t-label);background:var(--accent);color:var(--night);border-radius:999px;min-height:48px;padding:12px 24px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
+.ar-steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g2);align-items:start;padding:var(--g3);font:var(--t-body);line-height:1.6}
+.ar-steps li::before{content:counter(s);font:var(--t-head);color:var(--muted);font-variant-numeric:lining-nums}
+/* The article's own invitation keeps the filled button, as the author placed it. The closing card under the
+   article carries the outlined one, so no screen shows two filled buttons. */
+.ar-cta{padding:var(--g3);display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center;justify-content:space-between}
+.ar-cta p{flex:1 1 280px}
+.ar-cta .cv-btn{font:var(--t-body);font-weight:700;background:var(--accent);color:var(--night);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
 .ar-cta .cv-btn:active{transform:scale(.97)}
 .ar-col p.ar-end{font:var(--t-title);line-height:1.2;margin-top:var(--g3);text-wrap:balance}
 .ar-by{display:flex;gap:var(--g2);align-items:center}
 .ar-by img{width:64px;height:64px;border-radius:50%;object-fit:cover}
-.ar-by b{display:block;font:var(--t-label);color:var(--navy)}
-.ar-by span{font:var(--t-small);color:var(--blue)}
-.ar-col p.ar-src{border-top:1px solid rgb(20 48 78 / .2);padding-top:var(--g3);font:var(--t-small);color:var(--blue)}
-.ar-sheet :focus-visible{outline-color:var(--navy)}
+.ar-by b{display:block;font:var(--t-label);color:var(--fg)}
+.ar-by span{font:var(--t-small);color:var(--muted)}
+.ar-col p.ar-src{border-top:1px solid var(--line);padding-top:var(--g3);font:var(--t-small);color:var(--muted)}
 
-/* The list: one card an article, the whole card a link */
-.ar-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;color:var(--cream);--bg:var(--card);background:var(--bg)}
-.ar-card:hover,.ar-card:focus-visible{border-color:var(--cream)}
-.ar-pic{width:100%;height:100%;min-height:320px;object-fit:cover}
-.ar-txt{padding:var(--g4);display:flex;flex-direction:column;gap:var(--g2);justify-content:center}
-.ar-txt h2{max-width:none}
-.ar-txt p{color:var(--cream)}
-.ar-txt .ar-kick,.ar-txt small{font:var(--t-small);color:var(--sky)}
-.ar-txt small span{color:var(--sky)}
-.ar-go{font:var(--t-label);text-decoration:underline;text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}
+/* The list: one card an article. The card's one link is its button, and the button's reach is the whole card,
+   so pressing the title or the words opens the article too. */
+.ar-short{padding-bottom:var(--g4)}
+.ar-list{padding-top:var(--g4)}
+.ar-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--g3) var(--g4);align-items:center;padding:var(--g4)}
+.ar-card:hover{border-color:var(--edge)}
+.ar-card .btn::after{content:"";position:absolute;inset:0;border-radius:24px}
+/* The shared button shrinks a little while pressed, and a shrinking button would pull its reach back to its own
+   outline in the middle of the press; this one stays still so a press on the title lands */
+.ar-card .btn:active{transform:none}
+.ar-txt{display:flex;flex-direction:column;gap:var(--g2)}
+.ar-txt h2{max-width:26ch}
+.ar-txt>p{max-width:65ch}
 
 @media (max-width:860px){
-  .ar-sheet{padding:var(--g4) var(--g2)}
+  .ar-top,.ar-short{padding-bottom:var(--g3)}
+  .ar-sheet{padding-block:var(--g3) var(--g4)}
   .ar-nums{grid-template-columns:minmax(0,1fr)}
-  .ar-card{grid-template-columns:minmax(0,1fr)}
-  .ar-pic{min-height:0;aspect-ratio:16/9;height:auto}
-  .ar-txt{padding:var(--g3)}
+  .ar-box{padding:var(--g3) var(--g2)}
   .ar-steps li{grid-template-columns:28px minmax(0,1fr);padding:var(--g2)}
+  .ar-cta .cv-btn{flex:1 1 100%;min-height:52px}
   .ar-meta span+span{border-left:0;padding-left:0}
+  .ar-list{padding-top:var(--g3)}
+  /* On a phone the card is one column and its button comes straight after the sentence, with the small line
+     (who, when, how long) under it, so the button is on the first screen */
+  .ar-card{display:flex;flex-direction:column;align-items:stretch;padding:var(--g3);gap:var(--g2)}
+  .ar-txt{display:contents}
+  .ar-card .btn{order:1}
+  .ar-card .ar-meta{order:2}
 }

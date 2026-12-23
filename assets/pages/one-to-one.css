@@ -1,0 +1,14 @@
+/* One to one. Everything it shows is a shared piece from site.css (PATTERNS.md); this file only places them. */
+
+/* This page sells his hours, so his small photograph and his name stand above the page title at every width,
+   not only on a phone */
+#top .byline{display:flex}
+/* Between a tablet and a laptop the opening's words get a little more of the width, so the title holds to two lines */
+@media (min-width:861px) and (max-width:1199px){#top .open-t{max-width:min(560px,56%)}}
+/* The lines that follow a block stand apart from it, over a hairline, in one reading column */
+.after{padding-top:var(--g3);border-top:1px solid var(--line);max-width:720px}
+/* On a phone the bar at the foot of the screen already says "See the programmes and prices", so the outlined
+   button under the sessions shows only where there is no bar */
+@media (max-width:860px){#book .wide{display:none}}
+/* The enquiry form, for when it is switched on: its rows stand apart (a hidden form stays hidden) */
+#talk .enq form:not([hidden]){display:flex;flex-direction:column;gap:var(--g3)}

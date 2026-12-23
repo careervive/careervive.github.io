@@ -25,13 +25,13 @@
 <link rel="preload" href="/assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' fx')</script>
+<script>(function(d){d.className+=' js rm';if(!/[?&]look=night\b/.test(location.search))d.setAttribute('data-look','day')})(document.documentElement)</script>
 <script src="/consent.js" defer></script>
 <script src="/assets/offers.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /shell:head -->
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/pages/score.css">
+<meta name="robots" content="noindex">
 </head>
 <body data-entry="thanks">
 <!-- shell:header -->
@@ -79,58 +79,68 @@
 <!-- /shell:header -->
 <main id="main">
 
-<section class="phero plain thanks op" id="top" data-z="2">
-  <div class="in"><div class="stack s3">
-    <h1>Thank you. Your CV is with me</h1>
-    <p class="lead">Watch this before you go. It’s me, telling you what happens next and how I score your CV.</p>
-  </div></div>
+<section class="open thanks" id="top" data-z="1">
+  <div class="in thanks-in">
+    <div class="open-t">
+      <h1>Thank you. Your CV is with me</h1>
+      <p class="lead">Your score will come by email within one working day. Before you go, watch this. It’s me, telling you what happens next and how I score your CV.</p>
+    </div>
+    <div class="thanks-v" id="video">
+      <div class="cvs-video" id="cvs-video" data-video="/media/how-your-score-works.mp4"><img src="/img/cv-aneal.jpg" alt="" width="849" height="1061"><button type="button" class="cvs-play" aria-label="Play the video"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></button></div>
+      <p class="small">Aneal Birdi, founder, CareerVive.</p>
+    </div>
+  </div>
 </section>
 
-<section id="video" style="padding-top:0" data-z="2">
+<section id="next" data-z="6">
+  <div class="in stack s4">
+    <h2>Here’s what happens next</h2>
+    <ol class="nsteps three">
+      <li><h3>I score your CV</h3><p>I score how much of you it shows, out of 100. The score is part of my process, the same one I use with my clients. AI helps me read your CV, and the score comes from what is on the page.</p></li>
+      <li><h3>Your score arrives by email</h3><p>You get an email with a link to your score in the CareerVive app, and the link lasts 7 days. Your score shows what’s working, what to fix first and how far your CV can go.</p></li>
+      <li><h3>We talk it through, if it’s a fit</h3><p>A Vision Call is a free 20-minute call with me. It’s by invitation, so if I can help, I’ll send you the link.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- proposal:cv-offer -->
+<!-- A proposal for Aneal's yes: it puts the CV price on this page. To take it out, delete everything from the line
+     above to the closing line below. This is the page's one filled button, so if it goes, make "See the app" in the
+     last section the filled button (remove the word "ghost" from its class). -->
+<section id="offer" data-z="5">
   <div class="in stack s3">
-    <div class="cvs-video" id="cvs-video" data-video="/media/how-your-score-works.mp4"><img src="/img/cv-aneal.jpg" alt="" width="849" height="1061"><button type="button" class="cvs-play" aria-label="Play the video"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></button></div>
-    <p class="small">Aneal Birdi, founder, CareerVive. 2,000+ career conversations since 2019, every one of them with me.</p>
+    <h2>You can start your new CV now</h2>
+    <div class="card offer">
+      <h3>Your CV, written for the job you want</h3>
+      <p>You don’t have to wait for your score. In the CareerVive app, you talk through the work you’re proud of with the Coach, your CV is written from it for the job you want, and I check it before it reaches you.</p>
+      <p>It’s written with the help of AI, but every line comes from your CV and what you tell the Coach, and I check every CV myself before it reaches you.</p>
+      <p class="price"><span data-price="your-cv">£149</span> <small data-rise="your-cv" hidden></small></p>
+      <a class="btn" href="https://app.careervive.io/cv">Get my CV done</a>
+      <p class="small">You pay once, by card, through Stripe. Your free score still comes by email.</p>
+    </div>
+  </div>
+</section>
+<!-- /proposal:cv-offer -->
+
+<section id="words" data-z="6">
+  <div class="in stack s3">
+    <div class="stack"><h2>What my clients say to me</h2><p>These are messages my clients have sent me on WhatsApp, word for word.</p></div>
+    <div class="revs3">
+      <blockquote class="rev"><p>“I promise you it’s like you are reading my mind &amp; putting it into words”</p><footer>WhatsApp message, February 2026</footer></blockquote>
+      <blockquote class="rev"><p>“I got the job Aneal”</p><footer>WhatsApp message, November 2025</footer></blockquote>
+      <blockquote class="rev"><p>“I also think in our short conversation that we made some notable progress. I honestly do think you would be able to help me.”</p><footer>WhatsApp message, January 2026</footer></blockquote>
+    </div>
+    <div><a class="link" href="https://uk.trustpilot.com/review/careervive.co.uk" target="_blank" rel="noopener">Read my reviews on Trustpilot</a></div>
   </div>
 </section>
 
-<section id="next" data-z="3">
-  <div class="in stack s4">
-    <h2>Your score is on its way, and it opens in your own space</h2>
-    <ol class="stages"><li><span class="tag">First</span><h3>I score your CV against the job you want</h3><p>I score how much of you it shows, out of 100, across four parts. They are Clarity, Positioning, Future desirability and Strategy.</p></li><li><span class="tag">Then</span><h3>Your score arrives by email</h3><p>You get an email with a link to your score on the CareerVive platform, and the link lasts 7 days. It shows what’s working, what to fix first and how far your CV can go.</p></li><li><span class="tag">After that</span><h3>We talk it through, if it’s a fit</h3><p>A Vision Call is a free 20-minute call with me. They are by invitation, so if I can help, I’ll send you the link.</p></li></ol>
-  </div>
-</section>
-
-<section id="made" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>Your score comes from my process</h2><p class="lead">The score, the report and what I tell you in it are part of my process, the same one I use with my clients. AI helps me read your CV, and the score comes from what is on the page.</p></div>
-    <div class="g12"><div class="figs">
-      <div class="fig"><b>Out of 100</b><span>How much of you your CV shows</span></div>
-      <div class="fig"><b>Four parts</b><span>Clarity, Positioning, Future desirability and Strategy</span></div>
-    </div></div>
-  </div>
-</section>
-
-<section id="words" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>What my clients say to me</h2><p class="lead">These are messages my clients have sent me on WhatsApp, word for word.</p><div class="row"><a class="link" href="https://uk.trustpilot.com/review/careervive.co.uk" target="_blank" rel="noopener">Read my reviews on Trustpilot</a></div></div>
-    <div class="groups" data-verbatim><div><h3>About their CV</h3><div class="wall"><blockquote><p>“I promise you it’s like you are reading my mind &amp; putting it into words”</p><footer><b>Antoine</b><span>WhatsApp message, February 2026</span></footer></blockquote><blockquote><p>“You’ve done a great job with it - it looks worlds apart from what I submitted to you!”</p><footer><b>Nikita</b><span>WhatsApp message, December 2025</span></footer></blockquote><blockquote><p>“Wow!!! That’s amazing!!! Thank you so much! Just shared my CV with my son and brother and they both fed back its ‘brilliant!’”</p><footer><b>Ravinder</b><span>WhatsApp message, December 2025</span></footer></blockquote><blockquote><p>“It was helpful in condensing down my key accomplishments and highlighting things I had glazed over”</p><footer><b>Sheena</b><span>WhatsApp message, June 2026</span></footer></blockquote><blockquote><p>“I think the cv reads better, thank you and certainly makes me sound more experienced and senior to some degree”</p><footer><b>Ami</b><span>WhatsApp message, November 2025</span></footer></blockquote><blockquote><p>“I just wanted to say thank you so much for the cvs, I’m really impressed by how you’ve updated them and just made them stand out.”</p><footer><b>Stacia</b><span>WhatsApp message, July 2026</span></footer></blockquote><blockquote><p>“You’ve done a great job so far, I was surprised at how well you have managed to distil it down onto one page, without losing anything useful!”</p><footer><b>Alasdair</b><span>WhatsApp message, December 2025</span></footer></blockquote><blockquote><p>“I remember one of the biggest helps you gave me was the updating and rewriting of the CV”</p><footer><b>Greg</b><span>WhatsApp message, December 2025</span></footer></blockquote><blockquote><p>“I showed my clients my cv and application letters and these two CEO were like can you send me a copy that’s excellent !!”</p><footer><b>Steve</b><span>WhatsApp message, November 2025</span></footer></blockquote></div></div><div><h3>What happened next</h3><div class="wall"><blockquote><p>“I got the job Aneal”</p><footer><b>Will</b><span>WhatsApp message, November 2025</span></footer></blockquote><blockquote><p>“Since new CV came out I’ve had three conversations this week an it’s a week before Xmas! So excited to see what January brings. THANK YOU SO MUCH!!!”</p><footer><b>Ravinder</b><span>WhatsApp message, December 2025</span></footer></blockquote><blockquote><p>“Thank you so much for your amazing help and support! Could not have done all this without you. 3 interviews in 4 days!!! You can use that as testament to your incredible talents!”</p><footer><b>Jonathan</b><span>WhatsApp message, August 2026</span></footer></blockquote><blockquote><p>“All credit goes to your techniques and methods of guidance. Thank you again for your support, motivation and encouragement.”</p><footer><b>Salma</b><span>WhatsApp message, March 2026</span></footer></blockquote><blockquote><p>“I had a couple interviews this week and I’ve genuinely never felt more prepared”</p><footer><b>Navdeep</b><span>WhatsApp message, April 2026</span></footer></blockquote><blockquote><p>“Yes, thats with the new CV! Definitely having an impact. Thank you redoing it.”</p><footer><b>Nicola</b><span>WhatsApp message, December 2025</span></footer></blockquote><blockquote><p>“I've received an offer for a role 🎉”</p><footer><b>Catherine</b><span>WhatsApp message, August 2026</span></footer></blockquote><blockquote><p>“I only went and nailed it”</p><footer><b>Mark</b><span>WhatsApp message, March 2026</span></footer></blockquote><blockquote><p>“I officially got an offer!”</p><footer><b>Shanice</b><span>WhatsApp message, September 2026</span></footer></blockquote></div></div><div><h3>Working with me</h3><div class="wall"><blockquote><p>“You know best so honestly take your time I trust the process”</p><footer><b>Isha</b><span>WhatsApp message, February 2026</span></footer></blockquote><blockquote><p>“I must say it was a relief to realise there are good, genuine people out there that could help you with the right intent and expertise.”</p><footer><b>Arya</b><span>WhatsApp message, January 2026</span></footer></blockquote><blockquote><p>“really appreciate you, and the honest advice”</p><footer><b>Kieran</b><span>WhatsApp message, August 2026</span></footer></blockquote><blockquote><p>“I’m super impressed by your attention to detail , the buy In you have to my mission . You sir are definitely one of the good guys”</p><footer><b>Steve</b><span>WhatsApp message, November 2025</span></footer></blockquote><blockquote><p>“Thank you for your belief in me. You don’t know how much that means to us candidates.”</p><footer><b>Renu</b><span>WhatsApp message, November 2025</span></footer></blockquote><blockquote><p>“You have provided me with so much clarity and confidence about my future in just this last week. I am so grateful for all you've done for me so far and your many pearls of wisdom!”</p><footer><b>Jonathan</b><span>WhatsApp message, July 2026</span></footer></blockquote><blockquote><p>“I really enjoyed our chat today! It helped me see how everything fits together and how we can bring all the bits and pieces together to get results. I’m feeling much clearer and excited about the next steps.”</p><footer><b>Akashya</b><span>WhatsApp message, September 2026</span></footer></blockquote><blockquote><p>“This sounds brilliant. It was great speaking with you too and a bit of a realization of just how much I have actually done!”</p><footer><b>Raji</b><span>WhatsApp message, July 2026</span></footer></blockquote><blockquote><p>“I also think in our short conversation that we made some notable progress. I honestly do think you would be able to help me.”</p><footer><b>Cleo</b><span>WhatsApp message, January 2026</span></footer></blockquote></div></div></div>
-  </div>
-</section>
-
-<section class="others" data-z="4">
-  <div class="in stack s4">
-    <div class="stack"><h2>While you wait: the four ways to work with CareerVive</h2><p class="lead">Use the app yourself, work with me for a month or three, book a single session, or learn the skills your next role will ask for.</p></div>
-    <div class="sibs"><a class="card sib" href="/job-search-os"><img class="way-pic" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>The CareerVive app</h3><p>My coaching method, built into an app you use yourself.</p></div><span class="go">See the app</span></a><a class="card sib" href="/coaching"><img class="way-pic me" src="/img/cv-aneal.jpg" alt="" width="849" height="1061" loading="lazy"><div class="stack"><h3>Coaching with me, for one month or three</h3><p>I work alongside you on one of three paths: Rise, Reposition or Build.</p></div><span class="go">See coaching</span></a><a class="card sib" href="/one-to-one"><img class="way-pic" src="/img/cv-dusk.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>Single sessions with me</h3><p>Interview training, The Deep Dive, or your CV and LinkedIn written with me. You learn to sell yourself at the level you’re going for.</p></div><span class="go">See one to one</span></a><a class="card sib" href="/training"><img class="way-pic" src="/img/cv-glass.jpg" alt="" width="1600" height="900" loading="lazy"><div class="stack"><h3>Leadership and AI training</h3><p>The future of work is either to go deeper or to go broader. Either way, you start by learning how AI works in your own field.</p></div><span class="go">See the training</span></a></div>
-  </div>
-</section>
-
-<section class="end pic" data-z="4">
-  <img class="end-bg" src="/img/cv-city.jpg" alt="" width="1600" height="900" loading="lazy">
-  <div class="in">
+<section class="close" data-z="5">
+  <div class="in"><div class="card">
     <h2>Watch for my email</h2>
-    <p class="lead">Your score opens from the link in it, in your own space on the CareerVive platform.</p>
-    <div class="row"><a class="btn" href="/job-search-os" data-main>See the app</a><a class="link" href="/programmes">See the programmes</a></div>
-  </div>
+    <p class="lead">It comes within one working day, once I’ve scored your CV. If you can’t see it, check your junk folder.</p>
+    <p>While you wait, see what the app does. It’s where your score will open, and my coaching method is built into it. From there you can close the gaps yourself, or I can help you.</p>
+    <div class="row"><a class="btn ghost" href="/job-search-os">See the app</a><a class="link" href="/programmes">See the programmes</a></div>
+  </div></div>
 </section>
 <!-- kept:after-script -->
 <script>
@@ -164,7 +174,7 @@
 
 </main>
 <!-- shell:footer -->
-<footer class="ft" data-z="2">
+<footer class="ft" data-z="1">
 <div class="in">
 <div class="ft-top">
 <div class="ft-brand">
