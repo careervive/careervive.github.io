@@ -104,14 +104,16 @@ articles): the same, with a real picture in `.open-pic` (a `.shot`, a `.paper`, 
 `.open-pic` at all, in which case use `<div class="in">` in place of `<div class="in open-in">`.
 
 **The City photographs.** Every opening has one behind its words, every band (`data-z="3"`) has one, and so does every
-closing card, as on the site before. The band is the Thames at dusk and the close is the City, unless the opening
-already used that picture. The dark blue is laid over a photograph only where the words are; `site.css` does it, so a page
-only places the picture, first thing inside the block. A phone gets the square `-s` cut, with the tops of the
-buildings just under the header. In an opening the class is `open-bg` with `fetchpriority="high"`; in a band it is
+closing card, as on the site before. A page never shows the same photograph twice, and pages that people read one after
+another (Rise, Reposition, Build, Results) each have their own set. The dark blue is laid over a photograph only where the
+words are; `site.css` does it, so a page only places the picture, first thing inside the block. A phone gets the square
+`-s` cut, with the tops of the buildings just under the header, and a clear strip of it before the words. How deep that
+strip is (`--room`) comes from the height the phone really shows: an iPhone in Safari shows about 660 pixels, not 844, so
+look at 390 by 664 as well as 390 by 844. In an opening the class is `open-bg` with `fetchpriority="high"`; in a band it is
 `band-bg` and in a closing card `card-bg`, both with `loading="lazy"`. `card-top` is a photograph across the top of a card
 that opens another page (the three paths on `/coaching`).
 On `/coaching` and `/programmes` the opening also has the class `me` and Aneal in front of the City (`open-me`,
-`aneal-fx.webp`); his small round picture steps aside there. On a phone 720 pixels tall or less the City stands alone.
+`aneal-city.webp`); his small round picture steps aside there. On a phone that shows 570 pixels or less the City stands alone.
 
 A page about working with Aneal (`/coaching`, `/rise`, `/reposition`, `/build`, `/one-to-one`, `/training`) has no picture
 beside its words, so it adds the class `city`: a taller opening, with the photograph clear at the right.

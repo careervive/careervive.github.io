@@ -80,3 +80,6 @@ details.more[open]>summary::after{transform:rotate(45deg)}
   #build{padding-top:var(--g3)}
 }
 @media (max-width:480px){.ways{display:flex;align-self:stretch}.ways .way{flex:1;padding:var(--g1) var(--g2)}#bar>div>div{display:block;flex:none}#bar .btn{flex:1}.bar .full{display:none}.bar .short{display:inline}}
+/* On a phone the programme he would recommend carries a photograph across its top, as the closing card does: this is the
+   longest list of cards on the site, and his recommendation stands out in it */
+@media (max-width:860px){.pkg.best{padding-top:148px;background:linear-gradient(180deg,rgb(45 83 128 / .08) 0,rgb(45 83 128 / .46) 104px,rgb(45 83 128 / .9) 156px,var(--blue) 230px),url(../../img/cv-up-s.webp) 50% 0/100% auto no-repeat,var(--blue)}}

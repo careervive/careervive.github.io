@@ -3,6 +3,10 @@
    and the text is read on the pale sheet, ink on light, in one column under the title. Every colour is a tone
    token, so the page also stands up with the light look switched off (?look=night). */
 .legal-top{padding-bottom:var(--g4)}
+/* The photograph: Parliament against the sky, where the middle of it is dark trees */
+@media (min-width:861px){.legal-top .open-bg{object-position:50% 25%}
+/* Its words stand in the middle of the page, so the dark blue reaches across to them */
+.open.legal-top::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 36%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .9) 56%,rgb(18 42 70 / .76) 76%,rgb(23 50 79 / .4) 100%)}}
 .legal-top>.in{max-width:712px}
 /* Small words on the night are full strength, never the dim caption colour */
 .legal-top .small{color:var(--fg)}
