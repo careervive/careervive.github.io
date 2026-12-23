@@ -4,6 +4,8 @@
    token, so the page also stands up with the light look switched off (?look=night). */
 .legal-top{padding-bottom:var(--g4)}
 .legal-top>.in{max-width:712px}
+/* Small words on the night are full strength, never the dim caption colour */
+.legal-top .small{color:var(--fg)}
 .legal-top .small a{color:var(--fg);text-underline-offset:.2em}
 .legal-sheet{padding:var(--g4) var(--g2) var(--g5)}
 .legal{max-width:680px;margin-inline:auto}

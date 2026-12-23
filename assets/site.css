@@ -425,10 +425,10 @@ html:not(.fx) .ticks{display:none}
 
 /* Find where to start, and any other choice people tap */
 .chips{display:flex;flex-wrap:wrap;gap:var(--g1)}
-.chip,.chipr{font:var(--t-label);color:var(--fg);background:transparent;border:1px solid var(--edge);border-radius:22px;min-height:44px;padding:var(--g1) var(--g2);cursor:pointer;text-align:left;transition:transform .15s ease-out;display:inline-flex;align-items:center}
+.chip,.chipr{font:var(--t-label);color:var(--fg);background:transparent;border:1px solid var(--edge);border-radius:22px;min-height:44px;padding:var(--g1) 30px;cursor:pointer;text-align:left;transition:transform .15s ease-out;display:inline-flex;align-items:center;position:relative}
 .chip[aria-pressed="true"],.chipr.sel{background:var(--fg);color:var(--inv);border-color:var(--fg)}
 .chipr:has(input:checked){background:var(--fg);color:var(--inv);border-color:var(--fg)}
-.chip::before,.chipr::before{content:"✓";margin-right:.45em;opacity:0}
+.chip::before,.chipr::before{content:"✓";position:absolute;left:11px;opacity:0}
 .chip[aria-pressed="true"]::before,.chipr.sel::before{opacity:1}
 .chipr:has(input:checked)::before{opacity:1}
 .chipr input{position:absolute;opacity:0;width:1px;height:1px}
@@ -446,7 +446,7 @@ html:not(.fx) .ticks{display:none}
 .faq{grid-column:1/9;max-width:760px}
 details.f{border-top:1px solid var(--line)}
 details.f:last-of-type{border-bottom:1px solid var(--line)}
-details.f summary{font:var(--t-body);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--g2);min-height:56px}
+details.f summary{font:var(--t-body);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--g2);min-height:56px;padding-block:12px}
 details.f summary::-webkit-details-marker{display:none}
 details.f summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--muted);transition:transform .15s ease-out}
 details.f[open]>summary::after{transform:rotate(45deg)}
@@ -610,7 +610,7 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
 .open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g4);align-items:center}
 .open-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2);max-width:680px}
 .open-t .row{margin-top:var(--g1)}
-.open .eyebrow{color:var(--fg)}
+.open .eyebrow,.open .byline span,.open .small,.open figcaption{color:var(--fg)}
 .open-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
 .open-pic figcaption{font:var(--t-small);color:var(--muted);margin-top:var(--g2)}
 /* Who is speaking: one row with a small round photograph, a name and a line */
@@ -721,7 +721,8 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   .rw,a.rw{grid-template-columns:minmax(0,1fr);padding-block:var(--g2)}
   a.rw{gap:4px}
   .person{grid-template-columns:minmax(0,1fr);gap:var(--g3)}
-  .person>img{max-width:240px}
+  /* His photograph fills the width of a phone, cut wide, so there is no empty half beside it */
+  .person>img{aspect-ratio:3/2;object-position:50% 14%}
   .close .card{padding:var(--g3)}
 }
 /* Two doors on a phone: the cards stay side by side, so everything in them is smaller and the button fills the card */

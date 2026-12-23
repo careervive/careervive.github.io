@@ -1,5 +1,5 @@
 /* The app page (/job-search-os). Everything it shows is a shared piece from site.css (PATTERNS.md); this file places
-   them, and draws the two small examples of the app (a conversation, the options) from the tone's own colours. */
+   them, and draws the example of the options from the tone's own colours. */
 
 /* The opening: on a laptop the words and the film of the app take half the width each (on a narrower one the words
    keep the wider share, so the title stays at three lines). On a phone the film follows the buttons. */
@@ -8,45 +8,60 @@
 /* The CV price beside the main button: the amount, and the date line the price file writes while the lower price is on */
 .now{font:var(--t-body);font-variant-numeric:lining-nums tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
 .now b{font:var(--t-head)}
-.now small{font:var(--t-small);color:var(--muted)}
+/* Small words on the night are full strength, never the dim caption colour */
+.now small{font:var(--t-small);color:var(--fg)}
+#top .shot figcaption{color:var(--fg)}
 @media (max-width:480px){.now{flex:1 1 100%;justify-content:center}#top .open-t>.link{align-self:center}}
 
-/* The four steps, each with its small example under it: a number beside a title and one line, as the shared numbered
+/* What the app is: his words, and the Coach as it looks. It shows the lower part of the picture (as the home page
+   does on a phone): one question from the Coach, and the answer being typed. */
+#what .shot{width:100%;max-width:400px;justify-self:end}
+#what .shot>img{aspect-ratio:788/802;object-fit:cover;object-position:50% 100%}
+@media (max-width:860px){#what .shot{justify-self:start}}
+
+/* The four steps, the last two with a small example under them: a number beside a title and one line, as the shared numbered
    steps are drawn, but written for the step itself (>li), because a step here holds a list of its own.
    Two by two on a laptop, with the examples level with each other. */
+#steps .lead{max-width:none}
 .app-steps{display:grid;grid-template-columns:minmax(0,1fr);counter-reset:n}
 .app-steps>li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--g2);row-gap:4px;align-content:start;padding-block:var(--g2) var(--g3);border-top:1px solid var(--line)}
-.app-steps>li::before{content:counter(n);grid-row:1/3;font:var(--t-label);width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
+.app-steps>li::before{content:counter(n);grid-row:1/3;font:var(--t-label);width:32px;height:32px;border-radius:50%;border:1px solid var(--fg);background:var(--fg);color:var(--inv);display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
 .app-steps>li>h3,.app-steps>li>p{grid-column:2}
 .app-steps>li>.paper,.app-steps>li>.card{grid-column:1/-1;margin-top:var(--g2);align-self:start}
 @media (min-width:861px){
   .app-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g4) var(--g3)}
   .app-steps>li{padding-bottom:0}
-  @supports (grid-template-rows:subgrid){.app-steps>li{grid-template-rows:subgrid;grid-row:span 3}}
+  @supports (grid-template-rows:subgrid){.app-steps>li{grid-template-rows:subgrid;grid-row:span 3}.app-steps>li:nth-child(-n+2){grid-row:span 2}}
 }
-/* An example conversation: the Coach on the left, your answer on the right */
-.talk>.c,.talk>.u{max-width:30ch;padding:var(--g1) var(--g2);border-radius:16px;border:1px solid var(--line)}
-.talk>.c{align-self:flex-start;background:var(--inv)}
-.talk>.u{align-self:flex-end;background:var(--fg);color:var(--inv);border-color:var(--fg)}
 /* An example of the options: three job titles, one of them chosen */
 .opts{display:flex;flex-direction:column;gap:var(--g1)}
 .opts li{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);padding:var(--g1) var(--g2);border:1px solid var(--line);border-radius:16px;background:var(--inv)}
 .opts li span{font:var(--t-small);color:var(--muted);white-space:nowrap}
 .opts li.pick{border-color:var(--fg);font-weight:700}
 
-/* What the app does: eight things, a title and one line each */
-.does{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g4) var(--g3)}
+/* What the app does after your CV: six things, a title and one line each */
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g4) var(--g3)}
 .does li{display:flex;flex-direction:column;gap:var(--g1);padding-top:var(--g2);border-top:1px solid var(--line)}
 @media (max-width:1000px){.does{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}}
 @media (max-width:560px){.does{grid-template-columns:minmax(0,1fr);gap:0}.does li{padding-block:var(--g2)}}
 
 /* What you are, who you are: his line is two sentences, and it breaks between them, never inside one */
 .who-you-are>h2{max-width:none}
-.who-you-are>h2>span{display:inline-block}
-.who-you-are>p{max-width:720px}
+.who-you-are>h2>span{display:block}
+.who-you-are>p{max-width:720px;text-wrap:pretty}
 
 /* The packages and the plans: a price and what stands beside it share one line, and the buttons of two cards are level */
 #cv .price,#plans .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--g1)}
 #cv .card>.row{margin-top:auto}
+/* Side by side, the cards share their rows, so titles, prices and ticks are level across them */
+@media (min-width:861px){@supports (grid-template-rows:subgrid){
+  #cv .card,#plans .card{display:grid;grid-template-rows:subgrid;row-gap:var(--g2);align-content:start}
+  #cv .card{grid-row:span 7}
+  #cv .card.best>h3{grid-row:span 2}
+  #plans .card{grid-row:span 4}
+  #cv .cols2,#plans .cols3{row-gap:0}
+}}
 .app-note{max-width:720px}
-.soon{color:var(--muted)}
+/* Not in the plan yet, so it carries no tick */
+.ticklist .soon{color:var(--muted)}
+.ticklist .soon::before{content:none}

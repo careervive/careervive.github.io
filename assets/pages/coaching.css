@@ -4,10 +4,14 @@
 #top .open-bg{object-position:50% 62%}
 /* The page title on a laptop: wide enough for its two lines ("Career coaching" and "with me, Aneal Birdi") */
 @media (min-width:1100px){#top h1{width:37.5rem;max-width:none}}
+/* His name and career line under the photograph read at full strength on the night ground */
+#top .byline span{color:var(--fg)}
+/* The three links stand level at the foot of their cards */
+#paths .card .link{margin-top:auto}
 /* The three paths: one column until three cards have room for their titles on two lines */
 @media (min-width:861px) and (max-width:1023px){#paths .cols3{grid-template-columns:minmax(0,1fr)}}
 /* How you start: the sentence above the button reads as one column */
 .runs-next{max-width:640px}
-/* The two smaller ways to start stand under the enquiry, apart from it */
+/* The smaller ways to start stand under the enquiry, apart from it */
 .smaller{border-top:1px solid var(--line);padding-top:var(--g4)}
 @media (max-width:860px){.smaller{padding-top:var(--g3)}}

@@ -9,6 +9,8 @@
 .ar-top>.in,.ar-sheet+.close>.in{max-width:712px}
 .ar-kick a{color:inherit;text-underline-offset:.2em}
 .ar-meta{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g2);align-items:center;font:var(--t-small);color:var(--muted)}
+/* Small words on the night are full strength, never the dim caption colour */
+#top .ar-meta,#top .byline span{color:var(--fg)}
 .ar-meta img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
 .ar-meta b{font:var(--t-label);color:var(--fg)}
 .ar-meta span+span{border-left:1px solid var(--edge);padding-left:var(--g2)}
@@ -25,12 +27,12 @@
 .ar-num,.ar-box,.ar-steps li,.ar-cta{--bg:var(--card);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:24px}
 .ar-num{padding:var(--g3);display:flex;flex-direction:column;gap:var(--g1)}
 .ar-num b{font:var(--t-title);font-variant-numeric:lining-nums}
-.ar-num span{font:var(--t-small)}
+.ar-num span{font:var(--t-small);text-wrap:balance}
 .ar-col p.ar-pull{font:var(--t-title);line-height:1.25;padding-block:var(--g3);border-block:1px solid var(--line);text-wrap:balance}
 .ar-box{padding:var(--g4) var(--g3);display:flex;flex-direction:column;gap:var(--g2)}
 .ar-box h2{margin:0}
 .ar-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--g2);counter-reset:s}
-.ar-steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g2);align-items:start;padding:var(--g3);font:var(--t-body);line-height:1.6}
+.ar-steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g2);align-items:start;padding:var(--g3);font:var(--t-body);line-height:1.6;text-wrap:pretty}
 .ar-steps li::before{content:counter(s);font:var(--t-head);color:var(--muted);font-variant-numeric:lining-nums}
 /* The article's own invitation keeps the filled button, as the author placed it. The closing card under the
    article carries the outlined one, so no screen shows two filled buttons. */
@@ -67,9 +69,15 @@
   .ar-steps li{grid-template-columns:28px minmax(0,1fr);padding:var(--g2)}
   .ar-cta .cv-btn{flex:1 1 100%;min-height:52px}
   .ar-meta span+span{border-left:0;padding-left:0}
+  /* The photograph stands at the left of the author line and the words wrap beside it, never under it */
+  .ar-top .ar-meta{position:relative;min-height:40px;padding-left:56px;gap:0 var(--g2)}
+  .ar-top .ar-meta img{position:absolute;left:0;top:50%;transform:translateY(-50%)}
   .ar-list{padding-top:var(--g3)}
   /* On a phone the card is one column and its button comes straight after the sentence, with the small line
-     (who, when, how long) under it, so the button is on the first screen */
+     (when, how long) under it, so the button is on the first screen */
+  /* The title says what the page is, so a phone leaves out the line under it and the card's second sentence: the
+     button then stays clear of the cookie choice on a short screen */
+  .ar-short .lead,.ar-card .lap{display:none}
   .ar-card{display:flex;flex-direction:column;align-items:stretch;padding:var(--g3);gap:var(--g2)}
   .ar-txt{display:contents}
   .ar-card .btn{order:1}

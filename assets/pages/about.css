@@ -9,9 +9,13 @@
   #aneal .rows{grid-row:1/3}
   #aneal .note{grid-row:2;align-self:end}
 }
-/* On a phone his photograph follows the buttons, square, like the shared photograph beside words (.person).
-   On a tablet it stops growing at 420px, so it never fills the screen. */
+/* The play button sits lower at every width, clear of the words in the film's picture (site.css does it up to 900px) */
+#film .film-play{padding-top:8%}
+/* On a phone his photograph follows the button, square, like the shared photograph beside words (.person).
+   On a tablet it stops growing at 420px, so it never fills the screen.
+   "Read my story" is left out there: his story comes next anyway, and without it his face is on the first screen. */
 @media (max-width:860px){
+  #top .row .link{display:none}
   #top .open-pic{display:block;max-width:420px}
   #top .open-pic img{aspect-ratio:1/1;object-position:50% 12%}
 }

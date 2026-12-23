@@ -193,7 +193,8 @@ for (const [body, want] of [[{ detail: 'That file is over 10 MB. Please send a s
   // Until 22 Dec 2026 this asked for the "Add your CV" box on the first screen. The page now opens on two ways to
   // start, and on a phone the form is the second (Aneal: "the customer chooses their path"), so the first screen has
   // to name the form with a link, and that link has to bring the box on to the screen. Changed by design.
-  const toForm = '.fk-h .lead a[href="#send"]';
+  // Since 23 Dec 2026 the two ways are two cards side by side at the top, and the first card's button is that link.
+  const toForm = '#top .door:nth-child(1) a.btn[href="#send"]';
   ok(await page.evaluate(s => { const a = document.querySelector(s); if (!a) return false; const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, toForm), 'on a 360 by 640 phone the first screen has the link to the form');
   await page.click(toForm);
   ok(await page.waitForFunction(() => { const r = document.getElementById('cvs-drop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, null, { timeout: 4000 }).then(() => true, () => false), 'on a 360 by 640 phone that link brings the "Add your CV" box on to the screen');

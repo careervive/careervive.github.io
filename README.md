@@ -25,16 +25,30 @@ CareerVive website have NO idea what we do ... we need to redesign the entire we
 around one idea: one method (Clarity, your direction; Positioning, your STORY; Strategy, the how), four ways to use it,
 and one free first step.
 
+**On 23 December 2026 every page was rebuilt again**, so that a stranger can tell in a few seconds what CareerVive is,
+and has far less to read. What that means for anyone working on the site:
+
+- **The app leads.** Home says "The career app built by a coach". Coaching, single sessions and training with Aneal are
+  there for anyone who wants a person, and the free CV score is the first step everywhere.
+- **One job and one main button to a page.** Before adding a section, take one away. Nothing is said twice on a page.
+- **The look is light.** The opening of a page and the footer are night, and what you read sits on a pale sheet or on
+  white. Add `?look=night` to any address to see that page dark. `tools/PATTERNS.md` shows every piece a page is built
+  from, with its markup. A page file only places those pieces: it never sets a colour or a text size.
+- **Nothing moves as you scroll.** The held scenes, the sliding strips and the dots are gone from the pages. Their old
+  styles are still in `assets/site.css`, unused, and can be taken out in a clean-up of their own.
+- **Three offers are proposals** until Aneal says yes, each between its own markers so that it comes off in one piece:
+  `proposal:cv-offer` on `/cv-score-introduction`, and `proposal:your-cv` and `proposal:single-session` on `/programmes`.
+
 | Address | File | What it is | Entry key |
 | --- | --- | --- | --- |
-| `/` | `index.html` | What CareerVive does, and the four ways in | `home` |
+| `/` | `index.html` | What CareerVive is (the career app built by a coach), and where to start | `home` |
 | `/job-search-os` | `job-search-os.html` | Way in 1, the app: what it does, the two CV packages and the three plans | `app` |
 | `/coaching` | `coaching.html` | Way in 2, coaching with Aneal for one month or three | `coaching` |
 | `/rise`, `/reposition`, `/build` | | The three coaching paths | `rise`, `reposition`, `build` |
 | `/one-to-one` | `one-to-one.html` | Way in 3, single sessions with Aneal | `one-to-one` |
 | `/training` | `training.html` | Way in 4, leadership and AI training | `training` |
 | `/programmes` | `programmes.html` | Every programme with its price, and "build your own" around a budget | `programmes` |
-| `/cv-score` | `cv-score.html` | The free first step, and the two ways to start (see "The films, and the two ways to start") | `cv-score` |
+| `/cv-score` | `cv-score.html` | Where the adverts land: a free score, or your CV written for you (see "The films, and the two ways to start") | `cv-score` |
 | `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through | `thanks` |
 | `/results`, `/about` | | Reviews, and Aneal's story | `results`, `about` |
 | `/articles/` | `articles/index.html` | The list of articles, newest first | `articles` |
@@ -42,9 +56,9 @@ and one free first step.
 | `/privacy`, `/terms` | | The legal pages | `legal` |
 | any address that is not there | `404.html` | "This page has moved on", with "Find where to start" | `other` |
 
-Every page ends by pointing at the other ways in and at the free CV score, so the site reads as one thing. Prices
-are shown on `/programmes` and `/job-search-os`, and since 22 December 2026 the price of Your CV is on `/cv-score`
-too, on its "Get your CV done" buttons (Aneal: "Get your CV doen for £99").
+Every page ends at the free CV score or at its own next step. Prices are shown on `/programmes` and `/job-search-os`,
+and since 22 December 2026 the price of Your CV is on `/cv-score` too, on its "Get your CV done" buttons (Aneal: "Get
+your CV doen for £99"). It is also in the proposed offer on `/cv-score-introduction`. No other page shows a price.
 
 The other `.html` files are small forwarding pages for old or likely addresses (`/platform`, `/app`, `/packages`,
 `/pricing`, `/vision-call` and so on). Leave them as they are. To add one, copy `platform.html` and change the
@@ -57,15 +71,16 @@ address it names in four places.
   `<!-- shell:header -->` and `<!-- /shell:header -->`. **Never edit a shared block inside a page.** Edit the partial,
   then run `node tools/shell.mjs`, which copies it into every page.
 - **`assets/site.css`** is the one stylesheet: the colours, the five text sizes, the spacing and every shared
-  component. **`assets/site.js`** is the one script: the menu, the scroll scenes, the review strip, the forms.
+  component. **`assets/site.js`** is the one script: the menu, the bar at the foot of a phone, the films, the forms.
   A page with something of its own has a small file in `assets/pages/`.
 - **`assets/offers.js`** is the one price file. No page types a price by hand: it marks the place
   (`data-price="your-cv"`, `data-rise="your-cv"`, `data-plan="member"`) and the file writes it in. The two CV
   packages and the three plans are sold in the app, whose own price list is the truth for them; read the top of
   `offers.js` before changing a price.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
-- **`img/`** holds the photographs. The yellow (`#F5B841`) is the one accent colour, used for a page's main button
-  and for Aneal's own marks.
+- **`img/`** holds the photographs. The yellow (`#F5B841`) is the one accent colour. It means two things only: this is
+  the action, and this is where you are.
+- **`tools/PATTERNS.md`** is the pattern sheet for the pages.
 
 ### What must not change without Aneal's yes
 
@@ -131,8 +146,8 @@ for a laptop (`-1080.mp4`) and a smaller one for a phone (`-720.mp4`). The maste
 
 | Film | Files | Where it is shown | Poster |
 | --- | --- | --- | --- |
-| How CareerVive works, with Aneal's drawn picture | `media/careervive-story-film-*.mp4` | `/`, after the three stages | `img/film-story.webp` |
-| The app's own screens | `media/careervive-app-film-*.mp4` | `/job-search-os`, under "What Job Search OS is", and `/cv-score`, in the first way | `img/film-app.webp`, `img/film-cv.webp` |
+| How CareerVive works, with Aneal's drawn picture | `media/careervive-story-film-*.mp4` | `/about` | `img/film-story.webp` |
+| The app's own screens | `media/careervive-app-film-*.mp4` | `/`, `/job-search-os` and `/cv-score` | `img/film-app.webp`, `img/film-cv.webp` |
 
 A film is the shared block `<figure class="film" data-film>` (styles in `assets/site.css`, the play button in
 `assets/site.js`): a plain `<video controls preload="none" playsinline>` with a poster, the phone copy first. Nothing of
@@ -140,20 +155,23 @@ a film is fetched until it is played. With scripts on there is one cream play bu
 off the browser's own controls. To change a film, replace both copies under the same names, and make the poster again
 from a frame of it. The person and the figures on the app's screens are invented, and the line under each film says so.
 
-**The two ways to start.** `/cv-score` opens on two ways, side by side on a laptop with "or" between them, and one
-above the other on a phone:
+**The two ways to start.** `/cv-score` opens on two cards, side by side on a phone as well as on a laptop, so that the
+customer chooses their path on the first screen:
 
-1. **Get your CV done.** The button goes to the app's CV page with the price from `assets/offers.js`, and the film of
-   the app is under it.
-2. **Coaching and direction.** The form, as it was: send in your CV for the free score. The page says the Vision Call
-   is by invitation ("If it's a fit, I'll invite you to a Vision Call"), as the rest of the site does.
+1. **A free score for your CV.** The button goes to the form lower on the page, which is as it was. This is also where
+   coaching begins. The page says the Vision Call is by invitation ("If it's a fit, I'll invite you to a Vision Call"),
+   as the rest of the site does.
+2. **Your CV, written for the job you want.** The button goes to the app's CV page, with the price from
+   `assets/offers.js`. How the CV is written, the film of the app and a before-and-after example are straight below.
+
+The bar at the foot of a phone carries the same two buttons.
 
 Every "free CV score" button on the site still points at `/cv-score#score`. That anchor is inside the form, which must
 not change, so `assets/pages/score.css` places it far above the form: those buttons land on the top of the page, where
-both ways can be seen. The buttons on the page that mean the form itself point at `#send`, the second way.
-`tools/form.mjs` used to ask for the "Add your CV" box on a phone's first screen; it now asks for the link to the form
-there, and that the link brings the box on to the screen (changed by design). `node tools/films.mjs` holds the rest
-(99 checks).
+both ways can be seen. The buttons on the page that mean the form itself point at `#send`.
+`tools/form.mjs` used to ask for the "Add your CV" box on a phone's first screen; it now asks for the button to the
+form there, and that the button brings the box on to the screen (changed by design). `node tools/films.mjs` holds the
+rest (126 checks).
 
 ## Counting where people come in (switched off)
 

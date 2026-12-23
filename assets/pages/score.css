@@ -12,13 +12,14 @@
 .who>span{max-width:56ch}
 /* The price in the second door: the figure, then the one line the price file may write beside it */
 .door-p b{font:var(--t-head)}
-.door-p small{font:var(--t-small);color:var(--muted)}
+.door-p small{font:var(--t-small);color:var(--fg)}
 @media (min-width:861px){
   .ways .door{padding:var(--g3) var(--g4) var(--g3) var(--g3)}
   .ways .door .btn{width:auto;align-self:flex-start;min-width:220px}
 }
 @media (max-width:860px){
   .ways>.in{gap:var(--g2)}
+  .ways .trust li+li{display:none}
   .who{gap:12px}
   .who img{width:48px;height:48px}
   /* the two buttons stand side by side, so they are one height */
@@ -38,13 +39,17 @@
 /* ---------- /cv-score: the first way, having your CV written ---------- */
 .way-t{max-width:680px}
 .shot .film figcaption{padding:0 var(--g1) var(--g1)}
-/* Aneal's own CV, as a sheet of paper that carries on below what is shown */
-.owncv{margin:0}
-.owncv .paper{padding:0;overflow:hidden;max-width:720px;box-shadow:none;-webkit-mask-image:linear-gradient(black 58%,transparent);mask-image:linear-gradient(black 58%,transparent)}
-.owncv img{display:block;width:100%;height:auto}
-.owncv figcaption{max-width:34ch}
-/* The button with its price, the date line beside it, and the line about paying */
+/* The button with its price and the date line, beside the film on a laptop and under it on a phone */
 .buy small,.close .row small{font:var(--t-small);color:var(--muted)}
+/* The example CV: on a laptop each old line stands beside its new one, across the column */
+@media (min-width:861px){
+  #written .paper li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g3);align-items:baseline}
+}
+/* On a phone the date line sits centred straight under its button */
+@media (max-width:480px){
+  .buy .row,.close .row{row-gap:var(--g1)}
+  .buy .row small,.close .row small{flex:1 1 100%;text-align:center}
+}
 
 /* ---------- /cv-score: "or", then the second way, the free score and its form ---------- */
 .free-s{padding-top:var(--g4)}
@@ -101,6 +106,7 @@
 .cvs-later{margin-top:var(--g2);border-top:1px solid var(--line);padding-top:var(--g1)}
 .cvs-later-open{background:none;border:0;color:var(--fg);font:var(--t-body);min-height:44px;cursor:pointer;text-align:left;padding:0}
 .cvs-later-open b{text-decoration:underline;text-underline-offset:.2em}
+.cvs-later-open b{white-space:nowrap}
 #cv-later-form{display:flex;flex-direction:column;gap:var(--g1);margin-top:var(--g1)}
 .cvs-done{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
 .cvs-done img{width:76px;height:76px;border-radius:50%}
@@ -108,7 +114,7 @@
 .cvs-done>div{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
 
 /* ---------- /cv-score: what your score shows. The invented example: a dial and two bars ---------- */
-.dialrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--g4);align-items:center}
+.dialrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--g3);align-items:center}
 .dial{position:relative;width:168px;height:168px}
 .cvs-dial{width:100%;height:100%;transform:rotate(-90deg)}
 .cvs-dial circle{fill:none;stroke-width:9;stroke:var(--line)}
@@ -116,6 +122,7 @@
 .dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dial b{font:var(--t-display);font-variant-numeric:lining-nums tabular-nums}
 .dial span{font:var(--t-small);color:var(--muted)}
+@media (min-width:861px){.dial{width:148px;height:148px}}
 .mk{display:flex;flex-direction:column;gap:var(--g1)}
 .mk+.mk{margin-top:var(--g3)}
 .mk>div{display:flex;justify-content:space-between;gap:var(--g2);font:var(--t-label);font-variant-numeric:lining-nums tabular-nums}
@@ -126,10 +133,16 @@
 .also{border-top:1px solid var(--line)}
 .also li{padding-block:12px;border-bottom:1px solid var(--line)}
 
-/* ---------- /cv-score: Aneal's line, large, with the paragraph beside it ---------- */
-.said .note{max-width:none}
-.said .note blockquote p{font:var(--t-title);max-width:none;text-wrap:balance}
+/* ---------- /cv-score: Aneal's line, large, one sentence to a line, with its paragraph under it ---------- */
+.said .note{max-width:none;gap:var(--g3)}
+.said .note blockquote p{font:var(--t-title);max-width:none}
+.said .note blockquote span,.thanks h1 span{display:block}
+.said .note .stack>p{max-width:65ch}
 .said .note img{width:64px;height:64px}
+@media (max-width:640px){.said .note{flex-direction:column;gap:var(--g2)}}
+
+/* ---------- The bar on a phone: the same two ways as the two cards at the top ---------- */
+.bar .btn{flex:1 1 0;min-width:0;padding-inline:var(--g1)}
 
 /* ---------- Steps that are named in words (First, Then, After that) carry no number ---------- */
 .nsteps.named li::before{content:none}
@@ -137,16 +150,17 @@
 
 /* ---------- /cv-score-introduction: the page after sending a CV ---------- */
 /* The opening: the words at the left and Aneal's film at the right, both on the first screen */
-.thanks-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g4);align-items:center}
+.thanks-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:var(--g4);align-items:center}
 .thanks .open-t{max-width:none}
 .thanks-v{display:flex;flex-direction:column;gap:var(--g1);min-width:0}
 .cvs-video{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--raised)}
-.cvs-video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.cvs-video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .cvs-video video,.cvs-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--night);z-index:2}
 .cvs-play{position:absolute;right:var(--g3);bottom:var(--g3);width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:var(--night);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease-out}
 .cvs-play:active{transform:scale(.97)}
 /* The offer: one card, no wider than a column of reading */
 .offer{max-width:720px;align-items:flex-start}
+.offer .row,.close .row{align-self:stretch}
 /* The lines in the closing card keep to a column of reading */
 .close .card>p:not(.lead){max-width:65ch}
 /* If the offer between them is taken out, the two white sections close up to one section's gap */
@@ -156,6 +170,7 @@
   .thanks-in{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media (max-width:640px){
+  .cvs-video>img{object-position:50% 20%}
   .cvs-video{aspect-ratio:4/3;border-radius:16px}
   .cvs-play{right:var(--g2);bottom:var(--g2)}
 }

@@ -49,7 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { slug: 'set-future', items: ['c3', 'ai'], best: true, note: 'Three months, one to one with me, with the AI training.' }
   ];
   // A single session, chosen from its own card. The card is a proposal, in the page between its two marks; without it this is never used.
-  const SESSION = { slug: 'own', title: O.items['single-session'].name, items: ['session'], left: [], note: 'One to one with me.' };
+  // Its line already says it is one to one, so nothing is said under it.
+  const SESSION = { slug: 'own', title: O.items['single-session'].name, items: ['session'], left: [], note: '' };
   const S = { level: 'm', budget: 500, clarity: 'options', pos: [], find: [] };
   const price = k => O.price(ITEMS[k].slug, LEVELS[S.level]);
   const total = items => items.reduce((a, k) => a + price(k), 0);
@@ -65,8 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const top = b === R.length - 1;
     const mk = (tag, title, r, extra, best) => { const items = [...R[r].items, ...extra]; return { slug: 'own', tag, title, items, t: total(items), best, left: needs.filter(n => !R[r].covers.includes(n)) }; };
     const out = [mk('Your amount', 'What you get today', b, [], false)];
-    if (!top) out.push(mk('A step further', 'More support for your search', m, [], false));
-    out.push(mk('What I’d recommend', 'Ready for the future of work', top ? b : m, ['ai'], true));
+    // The two names that speak of a search and of the future of work go only on what holds them: three months of coaching.
+    const full = R[m].id === 'c3';
+    if (!top) out.push(mk('A step further', full ? 'More support for your search' : 'What you get with more', m, [], false));
+    out.push(mk('What I’d recommend', full ? 'Ready for the future of work' : 'What you get with the AI training', m, ['ai'], true));
     return out;
   }
   // What is in a chosen programme, line by line. With one thing in it the price above is that thing's price, so the line does not say it again.
@@ -75,7 +78,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let PK = [], FX = [], shown = [0, 0, 0], way = 'sets';
   const box = () => $(way === 'sets' ? '#sets' : '#pkgs');
-  function bar() { const L = way === 'sets' ? FX : PK; if (!L.length) return; $('#barP').textContent = gbp(L[0].t) + ' to ' + gbp(L[L.length - 1].t); $('#barS').textContent = 'From ' + gbp(L[0].t); }
+  // The fixed bar's price: the lowest and the highest a visitor can read among the programmes, whichever way is open.
+  function bar() {
+    const seen = [...$$('#sets [data-price]').map(el => O.price(el.dataset.price, LEVELS[S.level])), ...FX.map(p => p.t)].filter(n => n > 0); if (!seen.length) return;
+    const low = gbp(Math.min(...seen)); $('#barP').textContent = low + ' to ' + gbp(Math.max(...seen)); $('#barS').textContent = 'From ' + low;
+  }
   function tween(el, from, to) { if (RM || from === to) { el.textContent = gbp(to); return; } const t0 = performance.now();
     (function f(t) { const k = clamp((t - t0) / 280), e = 1 - Math.pow(1 - k, 3); el.textContent = gbp(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0); }
   // A card of "Build my own". With one thing in it, that thing's price is the card's price, said once.
@@ -139,9 +146,11 @@ document.addEventListener('DOMContentLoaded', () => {
   [$('#pkgs'), $('#sets')].forEach(c => c.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return; const fixed = c.id === 'sets';
     const p = b.dataset.go === 'session' ? { ...SESSION, t: total(SESSION.items) } : (fixed ? FX : PK)[+b.dataset.go];
-    const msg = `Hi Aneal, I’d like to go ahead with this programme.\n\n${p.mt || p.title}: ${gbp(p.t)}\n${p.items.map(k => '- ' + (ITEMS[k].m || ITEMS[k].n) + ' (' + gbp(price(k)) + ')').join('\n')}\n\nThe role I’m going for pays: ${S.level === 'm' ? 'up to £100k' : '£100k or more'}${fixed ? '' : '\nAmount I entered: ' + gbp(S.budget)}`;
+    // The salary question stands beside the coaching programmes, so its answer goes in the message only with one of those, or with Build my own.
+    const asked = !fixed || p.items.some(k => k === 'm1' || k === 'c3');
+    const msg = `Hi Aneal, I’d like to go ahead with this programme.\n\n${p.mt || p.title}: ${gbp(p.t)}\n${p.items.map(k => '- ' + (ITEMS[k].m || ITEMS[k].n) + ' (' + gbp(price(k)) + ')').join('\n')}${asked ? `\n\nThe role I’m going for pays: ${S.level === 'm' ? 'up to £100k' : '£100k or more'}` : ''}${fixed ? '' : '\nAmount I entered: ' + gbp(S.budget)}`;
     chosen = { choice: p.slug, level: LEVELS[S.level], amount: p.t, budget: fixed ? '' : S.budget, options: p.items.map(k => ITEMS[k].slug).join(',') };
-    $('#goT').textContent = p.title; $('#goP').textContent = gbp(p.t); $('#goList').innerHTML = itemRows(p); $('#goLeft').textContent = p.note || leftNote(p); $('#goMsg').textContent = msg;
+    $('#goT').textContent = p.title; $('#goP').textContent = gbp(p.t); $('#goList').innerHTML = itemRows(p); const said = p.note === undefined ? leftNote(p) : p.note; $('#goLeft').textContent = said; $('#goLeft').hidden = !said; $('#goMsg').textContent = msg;
     wa.href = 'https://wa.me/447568916666?text=' + encodeURIComponent(msg);
     stepAt(1); $('#goDone').hidden = true; $('#goSent').hidden = true; $('#goFail').hidden = true; copy.textContent = 'Copy the message'; $('#goMsg').classList.add('sr');
     // With enquiries on, the form is the main way and WhatsApp the second. With them off, WhatsApp is the main way.

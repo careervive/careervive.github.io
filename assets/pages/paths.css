@@ -4,11 +4,17 @@
 /* His path line sits directly under the title. It is the standfirst, and on these pages it is one short line, so it
    keeps the standfirst's size on a phone as well. */
 main>section.open .lead.pathline{font:var(--t-head);font-family:var(--body);line-height:1.45}
-/* The part of the opening's paragraph that a phone's first screen can do without */
-@media (max-width:860px){.open-t .lap{display:none}}
+/* From a small laptop up the title takes the width its words need, so it holds to two lines over the photograph */
+@media (min-width:861px){#top h1{width:max-content;max-width:680px}}
+/* On a short phone the photograph's band is shorter, so the main button stands clear of the cookie choice */
+@media (max-width:860px) and (max-height:700px){.open.city .open-bg,.open.city::after{height:14svh}}
+/* The method's title on a laptop runs to two lines at most */
+@media (min-width:861px){#how h2{max-width:30ch}}
 
 /* The moves beside their heading: one column, however few there are */
 #proof .moveslist{grid-template-columns:minmax(0,1fr)}
+/* One move alone: the title, the move and the link in one column, not a half-empty pair */
+.one{max-width:640px}.one h2{max-width:none}
 /* The other two paths: one line and two links, under a hairline */
 .also{padding-top:var(--g3);border-top:1px solid var(--line)}
 
