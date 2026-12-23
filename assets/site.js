@@ -102,6 +102,9 @@
     $$('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
     const here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
     $$('.nav a[href^="/"], .sheet a[href^="/"]').forEach(a => { const p = a.getAttribute('href').replace(/[?#].*$/, '').replace(/(.)\/$/, '$1'); if (p === here) a.setAttribute('aria-current', 'page'); });
+    // On the CV score page itself, the free-score links in the menu and the footer go to the form. The full address would
+    // load the page again and lose a CV already added.
+    if (ENTRY === 'cv-score') $$('.hd a[href^="/cv-score"], .ft a[href^="/cv-score"]').forEach(a => { a.dataset.count = 'press-score'; a.setAttribute('href', '#send'); });
     const hd = $('#hd'), what = $('.nav-what'), menu = $('.menu'); if (!hd) return;
     const shut = (d, focus) => { if (d && d.open) { d.open = false; if (focus) $('summary', d).focus(); } };
     doc.addEventListener('click', e => { if (what && what.open && !what.contains(e.target)) shut(what); });

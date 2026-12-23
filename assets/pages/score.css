@@ -47,6 +47,7 @@
 }
 
 /* ---------- /cv-score: "or", then the second way, the free score and its form ---------- */
+.cvs-file{scroll-margin-block:120px}
 .free-s{padding-top:var(--g4)}
 .fk-or{display:flex;align-items:center;gap:var(--g2);font:var(--t-label);color:var(--muted)}
 .fk-or::before,.fk-or::after{content:"";flex:1;height:1px;background:var(--line)}
