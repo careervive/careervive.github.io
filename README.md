@@ -229,6 +229,38 @@ higher potential that will land best in the market".
   screen there are "Then you speak to Aneal." and "Aneal built this conversation to mirror him."; every other second of
   the film is as it was.
 
+## The promise is what the person gets (23 December 2026)
+
+Aneal, 23 December 2026, on the home page's line "We work out who you are and what you solve, so employers can see
+it.": "So employers can see it?? They're not bothered that employers can see their application. People want careers.
+People want to get their lives on track. People want to be purposeful, have purpose in the future, and actually have
+growing careers that don't mean they have to sit behind a desk forever. And I don't know, like, there's just so much to
+work that's changed, and the outcomes are different. So, where's the bag?", and "Maybe there's research out there that
+you can align with my work. Maybe you can look at the World Economic Forum." His Voice Guide says the same: "The
+byproduct of it is a job. We talk about the moment far more than the process."
+
+- **The promise** under the home page's headline says what the person gets, then what we do: "You want a career that
+  has purpose and keeps growing. We work out who you are and what you solve, then how you get there." The page's
+  description, which a search result and a shared link show, says the same. A page's opening promise is the person's
+  outcome (purpose, a career that keeps growing, their life on track), never the step before it (an employer seeing
+  their CV). A line lower down that says how a step works may still name an employer.
+- **The proof of the money** is beside it: "250+ people into new jobs, with a 30% average pay rise", from the Voice
+  Guide's "Proof we can use", which says to keep the records. The site never promises a job, a salary or a timescale;
+  what people were paid afterwards is shown as proof (this line, and the moves on the home page and `/results`).
+- **"More jobs are coming, and they're different jobs"** (`#work`, straight after the opening) is the heading of his
+  own article over three of its figures: 89 million more jobs expected to be created than displaced by 2032, 44% of the
+  jobs most similar to the ones in decline in decline too, and seven of the report's top ten skills not technical.
+  Every figure there is one his article already uses, checked against the World Economic Forum's own press release for
+  its Future of Jobs Report 2027 when the article was published; the line under them names the report as the article
+  does and links to the article. Add a figure there only once it has been read on its source's own page, and name the
+  source. Nothing on the site says or suggests the World Economic Forum works with CareerVive or backs it.
+- **Left as they were**, on purpose: Rise's opening ("You're already working at the next level. Our work is getting
+  employers to see you at that level.") is his own line from the Voice Guide ("The work is getting the market to read
+  you that way."), and the Coaching page's Positioning step says what that step is for.
+- **The research behind it** (what people now want from work, read on 23 December 2026) is not on the site: it was read
+  through web search of each source's own website, not on the pages themselves, so none of its figures is published
+  here. Aneal has the note.
+
 ## The films, and the two ways to start (22 December 2026)
 
 Aneal, 22 December 2026: "can we embed them into my website and launch the new site? ... on the cv-score page, I think

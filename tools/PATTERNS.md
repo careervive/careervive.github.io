@@ -287,6 +287,22 @@ Still fine to use from the old sheet, with the markup the page has today: `.card
 small round photograph beside a line), `.prose`, the film block. They follow the tone now. Questions people ask are
 always `.faq`; `.qa` (`<dl>`) is only for a short list of terms and what each means, never for questions.
 
+### Figures from a report (`.figs.three`)
+
+Three figures across, each a large number over one short line, on the cream sheet (`data-z="5"`), with the report they
+come from named in a `<p class="small">` under them. The home page has the one use (`#work`, "More jobs are coming, and
+they're different jobs"). Every figure must already be in one of Aneal's own articles, where it was checked against its
+source, and the line under them names that source in the words the article uses and links to the article. A number
+counts up once as it comes on screen (`data-countup`, with `data-suf` for what follows it); with motion switched off it
+is simply there.
+
+```html
+<ul class="figs three" role="list">
+  <li class="fig"><b data-countup="44" data-suf="%">44%</b><span>of the jobs most similar to the ones in decline are in decline too</span></li>
+</ul>
+<p class="small">Every figure here comes from the World Economic Forum, Future of Jobs Report 2027. <a class="tl" href="/articles/human-intelligence-is-about-to-evolve">Read my article on what it means for you</a></p>
+```
+
 ## 7. The fixed bar on a phone
 
 Straight after `</main>`, before the footer. Keep `id="bar"`, `hide` and `inert` exactly:

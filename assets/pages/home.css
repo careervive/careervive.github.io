@@ -9,6 +9,8 @@
 #top .open-pic picture{display:block}
 #top .open-pic img{aspect-ratio:760/1404;border-radius:16px}
 #top .open-pic figcaption{margin:0;padding:var(--g1) var(--g1) 4px;text-wrap:pretty}
+/* The line of proof under the buttons breaks evenly on a phone, so no word is left alone on its second line */
+#top .trust li{text-wrap:balance}
 /* The chat box is as tall as a phone's screen, so on a laptop its width follows the height of the window: the whole
    of it and its caption fit the first screen, from 297px wide on a 720px-tall window to 400px on a tall one */
 @media (min-width:861px){#top .open-pic{max-width:clamp(290px,calc((100svh - 200px)*.5414 + 16px),400px);justify-self:end}}
@@ -24,6 +26,14 @@
 @media (min-width:700px) and (max-width:860px){#top .open-in{grid-template-columns:minmax(0,1fr) 300px;align-items:center}}
 /* No single word left alone on a last line, in the short lines of the example CV, the moves and the six cards */
 #before-after .paper b,#proof .moveslist li,.sgrid a.rw>b,.sgrid a.rw>span{text-wrap:balance}
+
+/* ---- More jobs are coming: the heading of his own article over three of its figures, on the cream sheet, with the
+   report they come from named under them. The heading runs wider than a section title usually does, so it sets in
+   two lines on a laptop. ---- */
+#work h2{max-width:30ch}
+#work .fig b{color:var(--title)}
+/* A tablet held upright has room for the three across */
+@media (min-width:620px) and (max-width:860px){#work .figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---- What we solve: the title stands over six cards, three across on a laptop (the page that is not found uses it too).
    Each card is one link: what the person would say, then where it leads, with a chevron to say it can be pressed. ---- */

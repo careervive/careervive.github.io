@@ -1,6 +1,6 @@
 # CareerVive
 
-> CareerVive is career coaching with its founder, Aneal Birdi, and the Job Search OS, the platform built on his method, with single sessions and training. He founded it in Birmingham, United Kingdom, in 2019. The tagline is "We make your career fly."
+> CareerVive is career coaching with its founder, Aneal Birdi, and the Job Search OS, the platform built on his method, with single sessions and training. It works out who a person is and what they solve, so their career has purpose and keeps growing. He founded it in Birmingham, United Kingdom, in 2019. The tagline is "We make your career fly."
 
 ## Key facts
 
