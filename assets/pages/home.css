@@ -53,6 +53,7 @@
 .sgrid a.rw{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:var(--g3);padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--lift)}
 .sgrid a.rw>b{font:var(--t-head);color:var(--title)}
 .sgrid a.rw>span{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);font:var(--t-body);font-weight:700;text-decoration:none}
+.sgrid a.rw[data-path]>span::before{align-self:flex-start;margin:.55em -6px 0 0}
 .sgrid a.rw>span::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 .sgrid a.rw:hover{border-color:var(--fg)}
 /* When you want a person: one sentence, and the way to the programmes */

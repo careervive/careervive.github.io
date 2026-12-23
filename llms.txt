@@ -1,16 +1,16 @@
 # CareerVive
 
-> CareerVive is the career app built by a coach, with coaching, single sessions and training from its founder, Aneal Birdi. He founded it in Birmingham, United Kingdom, in 2019. The tagline is "We make your career fly."
+> CareerVive is career coaching with its founder, Aneal Birdi, and the Job Search OS, the platform built on his method, with single sessions and training. He founded it in Birmingham, United Kingdom, in 2019. The tagline is "We make your career fly."
 
 ## Key facts
 
-- The CareerVive app is at app.careervive.io. You talk your career through with the Coach, choose your direction, have your CV written from your own stories, search for jobs across multiple job sites, agencies and employers' own pages, and write cover letters and application answers from your own evidence. The Coach is built on AI and on how Aneal coaches. Aneal checks every CV himself before it reaches the person who bought it.
+- The Job Search OS is at app.careervive.io. OS stands for operating system: it is the full operating system of finding a job in this market. You talk your career through with the Coach, choose your direction, have your CV written from your own stories, search for jobs across multiple job sites, agencies and employers' own pages, and write cover letters and application answers from your own evidence. The Coach is built on AI and on how Aneal coaches. It helps extract your full potential, so that you can represent it in the market. Aneal checks every CV himself before it reaches the person who bought it.
 - Free CV score: the first step. A score out of 100 for today's job market and the future one, across Clarity, Positioning, Future desirability and Strategy, with the three changes to make first. One per person.
-- Four ways to work with CareerVive: the app, coaching with Aneal for one month or three, single one-to-one sessions, and training in leadership and AI.
+- Four ways to work with CareerVive: the Job Search OS, coaching with Aneal for one month or three, single one-to-one sessions, and training in leadership and AI.
 - Coaching paths: Rise (go higher where you already are), Reposition (change direction without starting over), Build (turn what you know into something that earns).
 - The STORY method: Situation, Task, Obstacles, Results and why it mattered, captured in the person's own words.
 - Founder: Aneal Birdi. 13 years in investment banking and consulting, including Goldman Sachs. More than 2,000 career conversations since 2019.
-- App plans: Membership £49 a month or £119 for three months; Premium £69 or £149; Premium+ £99 or £249. Cancel at any time.
+- Job Search OS plans: Membership £49 a month or £119 for three months; Premium £69 or £149; Premium+ £99 or £249. Cancel at any time.
 - Reviews: rated Excellent on Trustpilot (https://uk.trustpilot.com/review/careervive.co.uk).
 - Contact: aneal@careervive.io
 
@@ -18,7 +18,7 @@
 
 - [Home](https://www.careervive.io/): what CareerVive is, and where to start
 - [Free CV score](https://www.careervive.io/cv-score): send a CV and get a score out of 100, or have your CV written for the job you want
-- [The CareerVive app](https://www.careervive.io/job-search-os): what it does and its prices
+- [Job Search OS](https://www.careervive.io/job-search-os): what it does and its prices
 - [Programmes](https://www.careervive.io/programmes): every programme and its price, or build your own around your budget
 - [Coaching](https://www.careervive.io/coaching): working with Aneal for one month or three
 - [Rise](https://www.careervive.io/rise): coaching for a more senior role in your field

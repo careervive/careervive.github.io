@@ -38,7 +38,8 @@
 .opts li{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);padding:var(--g1) var(--g2);border:1px solid var(--line);border-radius:16px;background:var(--inv)}
 .opts li span{font:var(--t-small);color:var(--muted);white-space:nowrap}
 .opts li.pick{border-color:var(--navy);background:var(--navy);color:var(--cream);font-weight:700}
-.opts li.pick span{color:var(--accent)}
+.opts li.pick span{color:var(--cream)}
+.opts li.pick span::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgb(var(--accent-rgb) / .6);margin-right:.5em;vertical-align:.08em}
 
 /* What the app does after your CV: six things, a title and one line each */
 .does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g4) var(--g3)}

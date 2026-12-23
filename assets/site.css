@@ -42,14 +42,15 @@
 
 :root{color-scheme:dark;
 /* The site's own colours: the night, cream, navy for words on cream, his blues, and pale blue for small marks and for
-   light. Gold is for review stars only. */
+   light. Gold is for review stars only. Yellow is the accent; pink and deep red are the other two paths' colours. */
 --night:#05080D;--navy:#14304E;--blue:#2D5380;--lit:#3B6CA2;--deep:#1F3F63;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#EAF4FA;--white:#FFFFFF;
---cream:#F5F3EE;--accent:var(--sky);--gold:#E0BE78;--slate:#0A1626;--dawn:#12283E;
+--cream:#F5F3EE;--yellow:#F5B841;--pink:#EC5C9A;--red:#C8102E;
+--accent:var(--yellow);--accent-rgb:245 184 65;--on-accent:var(--night);--accent-edge:#C28A14;--gold:#E0BE78;--slate:#0A1626;--dawn:#12283E;
 --ink:#14304E;--ink2:#3D556E;--rule:rgb(20 48 78 / .16);--sheet:var(--cream);
 --glass:linear-gradient(160deg,rgb(45 83 128 / .3),rgb(18 40 62 / .36) 55%,rgb(10 20 32 / .42));
 --mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--corner:36px;
 --lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);
---btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);
+--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);
 --foot:var(--night);--band1:var(--night);--band2:var(--night);/* the lowest edge of an opening; the top and the foot of the band */
 --bg:var(--night);--card:var(--glass);--next:var(--dawn);
 --fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);
@@ -62,9 +63,14 @@
 --t-label:700 .9375rem/1.3 var(--body);
 --t-small:400 .9375rem/1.5 var(--body);
 --t-head:600 clamp(1.0625rem,.98rem + .3vw,1.1875rem)/1.3 var(--display)}
-/* The main button is the blue pill with a soft light under it, as it was on the site before: navy on a cream sheet,
-   cream on the blue card. Pale blue (--accent) means "this is where you are": the page you are on in the menu, the
-   option you chose. Borders and rings are the tone's own colours.
+/* The accent (Aneal, 23 December 2026: "Please introduce the yellow accent to this brand"). Yellow is the one colour
+   on the site that is not a blue, and it is kept to four things: the main button, the lights that travel the flight
+   lines, the light at the head of the thread, and "this is where you are" (the page you are on in the menu, the
+   option you chose). It is never the colour of words. Borders and rings are the tone's own colours.
+   Each coaching path has its own (his words that day: Rise "the yellow accent", Reposition "a pink", Build "a deep
+   red"): a path's page (data-entry on the body) and a card or a link that stands for one path (data-path) name the
+   path, and everything inside takes its colour. The yellow and the pink are the two highlighters his CV scoring
+   marks a CV with (beside its green), deepened so they hold on the night. The deep red is his own choice for Build.
    The ground: --bg is the tone a block stands on. A card stands on --card, and tells what is inside it so. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
@@ -72,17 +78,27 @@ body{color:var(--fg);font:var(--t-body);margin:0;overflow-x:clip}
 /* The lights behind every page: two soft blue glows that stay where they are while the page moves over them. Every
    dark block is clear, so they show through it. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 15% 20%,rgb(45 83 128 / .24),transparent 60%),radial-gradient(ellipse 55% 45% at 85% 65%,rgb(74 143 178 / .16),transparent 60%),linear-gradient(180deg,#05080D 0%,#070B12 55%,#05070A 100%)}
-[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);color:var(--fg)}
+[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);color:var(--fg)}
 [data-z="1"]{--bg:var(--night);--card:var(--glass);--muted:#C6D0DA}
 [data-z="2"]{--bg:var(--night);--card:var(--glass)}
 [data-z="3"],[data-z="6"]{--bg:var(--night);--card:var(--glass)}
 [data-z="4"],[data-z="5"]{--bg:var(--night);--card:var(--glass)}
 /* The cream sheet, and a sheet of paper and the white card, which are light wherever they stand */
-:root[data-look="day"] [data-z="5"],.paper,.is-white{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--cream);--field:var(--white);--btn-line:transparent;--ghost:var(--petrol);--ring:var(--petrol);--muted:var(--ink2);--line:var(--rule);--edge:rgb(20 48 78 / .42);--next:var(--rule);--mark:var(--petrol);--title:var(--ink);--dot:var(--petrol);--on-dot:var(--white);--uline:var(--petrol);--star:#8A6514;--btn:var(--navy);--on-btn:var(--cream);--glow:0 10px 24px rgb(20 48 78 / .22);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .35)}
+:root[data-look="day"] [data-z="5"],.paper,.is-white{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--cream);--field:var(--white);--btn-line:var(--accent-edge);--ghost:var(--petrol);--ring:var(--petrol);--muted:var(--ink2);--line:var(--rule);--edge:rgb(20 48 78 / .42);--next:var(--rule);--mark:var(--petrol);--title:var(--ink);--dot:var(--petrol);--on-dot:var(--white);--uline:var(--petrol);--star:#8A6514;--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 8px 20px rgb(var(--accent-rgb) / .3);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .35)}
 :root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white);background:var(--bg)}
 /* The closing section of a page is the night, whatever tone it was given: a page ends as the site before did, on a
    blue card over the City, and then the footer. */
-:root[data-look="day"] main>.close[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);--bg:var(--night);--card:var(--glass);background:none}
+:root[data-look="day"] main>.close[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);--bg:var(--night);--card:var(--glass);background:none}
+/* The three paths' colours. --on-accent is the colour of words written on the accent; --accent-edge is its darker
+   edge, for a shape that stands on cream. */
+[data-path="rise"]{--accent:var(--yellow);--accent-rgb:245 184 65;--on-accent:var(--night);--accent-edge:#C28A14}
+[data-entry="reposition"],[data-path="reposition"]{--accent:var(--pink);--accent-rgb:236 92 154;--on-accent:var(--night);--accent-edge:#C2387A}
+[data-entry="build"],[data-path="build"]{--accent:var(--red);--accent-rgb:200 16 46;--on-accent:var(--cream);--accent-edge:#9E0C24}
+/* Whatever names a path, and the page itself (the bar fixed to the foot of a phone stands outside every block),
+   works its button out again from its own accent */
+body,[data-path]{--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26)}
+/* On a path's own page the numbered steps on the night carry its colour */
+:is([data-entry="rise"],[data-entry="reposition"],[data-entry="build"]) [data-z="6"]{--dot:var(--accent);--on-dot:var(--on-accent)}
 /* The band: one to a page, for the proof (the moves people have made and what they say). Its photograph is further down */
 /* A cream sheet is set in from the sides of the screen and its corners are round, so the night shows round it, as
    the panels of the site before did. Two sheets in a row are one sheet. */
@@ -112,7 +128,7 @@ h3{text-wrap:balance}
 .s3{gap:var(--g3)}.s4{gap:var(--g4)}
 .row{display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center}
 .btn{font:var(--t-body);font-weight:700;background:var(--btn);color:var(--on-btn);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:var(--glow);transition:transform .2s ease-out,filter .2s ease-out}
-.btn:not(.ghost):hover{transform:translateY(-1px);filter:brightness(1.12)}
+.btn:not(.ghost):hover{transform:translateY(-1px);filter:brightness(1.07)}
 .btn:active,.chip:active,.chipr:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--ghost);box-shadow:none}
 .btn.ghost:hover{background:rgb(var(--fgc) / .07)}
@@ -638,7 +654,7 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
   body .cv-cookie button{width:66px}
 }
 @media (max-width:480px){.row>.btn,.bar .btn{flex:1 1 100%}.bar>div>div{display:none}.enq .btn{width:100%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 /* Reviews under a heading each: what they are about, in the clients' own words, never counted */
 .groups{display:flex;flex-direction:column;gap:var(--g4)}
 .groups h3{font:var(--t-head);margin-bottom:var(--g2)}
@@ -884,8 +900,8 @@ section[data-z="6"]+.close,section[data-z="3"]+.close{padding-top:0}
    Each brings its own tokens, so everything in it reads on any ground.
    Blue is the one to look at first: the CV written for you, the programme he would recommend, the closing card.
    Night is a piece of the app itself (its film, the example score), or the third of three. */
-.is-blue,.card.best,.is-night,:root[data-look="day"] [data-z="5"] .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#EDF3F8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--star:var(--gold);--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);color:var(--fg)}
-.is-blue,.card.best{--card:linear-gradient(160deg,var(--lit),var(--blue) 52%,var(--deep));--bg:var(--card);background:var(--card);border-color:rgb(201 226 242 / .5);box-shadow:0 18px 44px rgb(0 0 0 / .3);--star:#F8ECCB;--btn:var(--cream);--on-btn:var(--night);--glow:0 10px 28px rgb(0 0 0 / .35)}
+.is-blue,.card.best,.is-night,:root[data-look="day"] [data-z="5"] .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#EDF3F8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--star:var(--gold);--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);color:var(--fg)}
+.is-blue,.card.best{--card:linear-gradient(160deg,var(--lit),var(--blue) 52%,var(--deep));--bg:var(--card);background:var(--card);border-color:rgb(201 226 242 / .5);box-shadow:0 18px 44px rgb(0 0 0 / .3);--star:#F8ECCB;--glow:0 10px 28px rgb(0 0 0 / .32)}
 .is-night,:root[data-look="day"] [data-z="5"] .shot{--card:linear-gradient(160deg,#10151C,#000 60%);--bg:var(--card);background:var(--card);border-color:rgb(245 243 238 / .42);--muted:#C9D3DC;box-shadow:0 18px 44px rgb(0 0 0 / .3)}
 .is-white{--card:linear-gradient(160deg,#FFFFFF,#F5F3EE 60%,#ECE8E0);--bg:var(--card);background:var(--card);color:var(--fg);border-color:var(--white);box-shadow:0 18px 44px rgb(0 0 0 / .3)}
 :root[data-look="day"] [data-z="5"] .is-white{--card:var(--white);border-color:var(--rule);box-shadow:var(--lift)}
@@ -915,6 +931,14 @@ blockquote p{font-family:var(--serif);font-style:italic;font-weight:400}
 /* On a phone and a tablet the standfirst is the body size everywhere, as it already was in an opening */
 @media (max-width:860px){.lead{font:var(--t-body)}}
 
+/* ----- A path wherever it is named: its own small light before its name in a link, and on its card a line of its
+   colour where the photograph ends, with the card's link underlined in it. ----- */
+a.link[data-path]::before,a.tl[data-path]::before,a.rw[data-path]>span::before{content:"";display:inline-block;flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent-edge),0 0 9px rgb(var(--accent-rgb) / .55);margin-right:.5em;vertical-align:.1em}
+a.tl[data-path]::before{margin:0 .35em 0 .2em}
+.card[data-path]>.city-ph>.card-top{border-bottom:4px solid var(--accent)}
+.card[data-path] .link{text-decoration-color:var(--accent)}
+:root[data-look="day"] [data-z="5"] .card.is-white[data-path] .link{text-decoration-color:var(--accent-edge)}
+
 /* ----- What moves. All of it needs <html class="mv">, which the head of a page sets only when the visitor has not
    asked their device for less movement; site.js draws the lines and the thread and marks the blocks. ----- */
 
@@ -922,7 +946,10 @@ blockquote p{font-family:var(--serif);font-style:italic;font-weight:400}
    size, behind its words. With less movement asked for, the lines are simply there and no light is drawn. */
 .flight{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.75}
 .flight path{fill:none;stroke:rgb(158 199 224 / .45);stroke-width:1.2}
-.flight circle{fill:var(--mist);filter:drop-shadow(0 0 5px rgb(201 226 242 / .95))}
+.flight circle{fill:var(--accent);filter:drop-shadow(0 0 2px rgb(255 255 255 / .55)) drop-shadow(0 0 7px rgb(var(--accent-rgb) / .95))}
+/* The page that shows all three paths has a light of each */
+[data-entry="coaching"] .flight circle:nth-of-type(2){--accent:var(--pink);--accent-rgb:236 92 154}
+[data-entry="coaching"] .flight circle:nth-of-type(3){--accent:var(--red);--accent-rgb:200 16 46}
 .mv .flight path{stroke-dasharray:3200;stroke-dashoffset:3200;animation:cvdraw 2.8s ease-out forwards}
 .mv .flight path:nth-of-type(2){animation-delay:.2s}
 .mv .flight path:nth-of-type(3){animation-delay:.45s}
@@ -932,10 +959,11 @@ blockquote p{font-family:var(--serif);font-style:italic;font-weight:400}
 @media (min-width:861px){.open.me .flight{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 64%);mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 64%)}}
 @media (max-width:860px){.open.me .flight{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 260px);mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 260px)}}
 
-/* The thread: a hairline down the left edge that fills as the page is read, with a small light at its end */
+/* The thread: a hairline down the left edge that fills as the page is read, with a small light at its end. The line
+   is pale blue; the light is the accent. */
 .thread{position:fixed;left:12px;top:0;bottom:0;width:2px;background:rgb(245 243 238 / .07);z-index:45;pointer-events:none}
 .thread i{position:absolute;top:0;left:0;width:100%;height:var(--p,0%);background:linear-gradient(180deg,rgb(158 199 224 / .15),var(--sky));box-shadow:0 0 12px rgb(158 199 224 / .55)}
-.thread b{position:absolute;left:50%;top:var(--p,0%);width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:var(--sky2);box-shadow:0 0 10px 2px rgb(201 226 242 / .75)}
+.thread b{position:absolute;left:50%;top:var(--p,0%);width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);box-shadow:0 0 3px rgb(255 255 255 / .5),0 0 11px 2px rgb(var(--accent-rgb) / .8)}
 @media (max-width:860px){.thread{left:4px}}
 
 /* The opening comes in line by line, as the first screen of the site before did */

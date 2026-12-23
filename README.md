@@ -28,8 +28,14 @@ and one free first step.
 **On 23 December 2026 every page was rebuilt again**, so that a stranger can tell in a few seconds what CareerVive is,
 and has far less to read. What that means for anyone working on the site:
 
-- **The app leads.** Home says "The career app built by a coach". Coaching, single sessions and training with Aneal are
-  there for anyone who wants a person, and the free CV score is the first step everywhere.
+- **The product is called the Job Search OS** (Aneal, 23 December 2026: "it's called the Job Search OS, which is
+  standing for Operating System, because it is the full operating system of finding a job in this market"). No page
+  calls it "the app". Home says "Career coaching and the Job Search OS": the free CV score is the first step everywhere,
+  the Job Search OS is where you do the work yourself, and coaching with Aneal (Rise, Reposition, Build) is for anyone
+  who wants a person. Write "the Job Search OS" in a sentence and "Job Search OS" as a label. In a heading keep the
+  three words on one line (`Job&nbsp;Search&nbsp;OS`), and in a sentence keep "OS" with "Search" (`Job Search&nbsp;OS`).
+  The Coach is the guided conversation inside it: in his words, it helps extract your full potential, so that you can
+  represent it in the market.
 - **One job and one main button to a page.** Before adding a section, take one away. Nothing is said twice on a page.
 - **The look is the one the site wore before the rebuild** (Aneal, 23 December 2026, after seeing the rebuilt pages in a
   dark blue with a yellow button: "I actually prefer the branding that I've got already on my existing ... website. I
@@ -38,8 +44,18 @@ and has far less to read. What that means for anyone working on the site:
   are the rebuilt site's, and the look is the earlier one: a page opens on a photograph of the City at night
   (`#05080D`) with the flight lines over it, then cream sheets with round corners (`#F5F3EE`) take turns with the night,
   with one band over a photograph for the proof and a card in his blue (`#2D5380`) to close on. Titles are Cinzel, words
-  are Lato, the main button is blue and there is no yellow. Three cards side by side are blue, white and night, as Rise,
-  Reposition and Build were, and "Vive" in the name is pale blue.
+  are Lato, and "Vive" in the name is pale blue. Three cards side by side are blue, white and night, as Rise, Reposition
+  and Build were.
+- **One accent, yellow, and a colour for each coaching path** (Aneal, 23 December 2026: "Please introduce the yellow
+  accent to this brand", and of the paths: Build "a deep red", Reposition "a pink", and "the normal rise is going to be
+  the yellow accent"). The yellow (`#F5B841`) is the main button, the lights that travel the flight lines, the light at
+  the head of the thread and the mark for where you are. It is never the colour of words. On Reposition's own page all
+  of that is pink (`#EC5C9A`), and on Build's it is deep red (`#C8102E`). Wherever a path is named in a link it has a
+  small light of its colour before its name, and its card has a line of its colour where the photograph ends. A page says
+  which path it is with `data-entry` on `<body>`; a card or a link that stands for a path says so with
+  `data-path="rise"`, `"reposition"` or `"build"`. The yellow and the pink are the two highlighters his CV scoring marks
+  a CV with, made deeper for the night; the score report's own four colours (blue, orange, violet, teal) are not used
+  on the site.
   `tools/PATTERNS.md` says which colour does which job and shows every piece a page is built from, with its markup. A page
   file only places those pieces: it never sets a colour or a text size.
 - **Four things move, as they did before the rebuild**: the flight lines and the four lights that travel along them in
@@ -53,8 +69,8 @@ and has far less to read. What that means for anyone working on the site:
 
 | Address | File | What it is | Entry key |
 | --- | --- | --- | --- |
-| `/` | `index.html` | What CareerVive is (the career app built by a coach), and where to start | `home` |
-| `/job-search-os` | `job-search-os.html` | Way in 1, the app: what it does, the two CV packages and the three plans | `app` |
+| `/` | `index.html` | What CareerVive is (career coaching and the Job Search OS), and where to start | `home` |
+| `/job-search-os` | `job-search-os.html` | Way in 1, the Job Search OS: what it is, what it does, the two CV packages and the three plans | `app` |
 | `/coaching` | `coaching.html` | Way in 2, coaching with Aneal for one month or three | `coaching` |
 | `/rise`, `/reposition`, `/build` | | The three coaching paths | `rise`, `reposition`, `build` |
 | `/one-to-one` | `one-to-one.html` | Way in 3, single sessions with Aneal | `one-to-one` |
@@ -90,8 +106,9 @@ address it names in four places.
   packages and the three plans are sold in the app, whose own price list is the truth for them; read the top of
   `offers.js` before changing a price.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
-- **`img/`** holds the photographs. There is no accent colour apart from his blues: the main button is blue, and the
-  pale blue marks where you are.
+- **`img/`** holds the photographs. `img/og.jpg` is the picture shown when a page is shared (1200 by 630): the City at
+  night, the name, "Career coaching and the Job Search OS", the home page's headline and the tagline. The colours are in
+  `assets/site.css` alone: his blues, the yellow accent, and pink and deep red for two of the paths (see above).
 - **`tools/PATTERNS.md`** is the pattern sheet for the pages.
 
 ### What must not change without Aneal's yes

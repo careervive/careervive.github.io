@@ -32,21 +32,37 @@ Never type a colour. Use the tokens, which every tone sets: `--bg` ground, `--ca
 stars (gold on the night, a darker gold on cream, pale gold on a blue card), `--dot` small solid shapes with `--on-dot`
 written in them, `--line` hairlines, `--edge` a control's border, `--inv` words on a fill of `--fg`, `--field` a form
 field, `--ring` focus outline, `--lift` a card's shadow, and for the main button `--btn`, `--on-btn` and `--glow`.
-The main button is blue: the blue of the site before (`#2D5380`) on the night, navy on a cream sheet, and cream on a
-blue card. `--accent` is the pale blue and means "you are here". There is no yellow. A card on the night is glass
+The main button is the accent: yellow (`#F5B841`) with night words on every ground, with a thin darker edge
+(`--accent-edge`) on a cream sheet and a white card. `--accent` also means "you are here" (the current page in the
+menu, the step you have reached), and it is the colour of the lights on the flight lines and of the light at the head
+of the thread. **It is never the colour of words.** A label that needs it gets a small light before it.
+
+**Each coaching path has its own accent:** Rise is yellow, Reposition is pink (`#EC5C9A`, night words on it) and Build
+is deep red (`#C8102E`, cream words on it). Aneal, 23 December 2026: "I think maybe the rise, reposition and build
+should have a different color accent." There are two ways a page says so, and neither is a colour typed in a page:
+
+- `<body data-entry="reposition">` (or `"build"`) turns that whole page's accent to the path's colour: the main button,
+  the lights, the light on the thread and the numbered discs on the night. Rise's page is yellow, like every other page.
+- `data-path="rise"`, `"reposition"` or `"build"` on a `.card` gives it a line of the path's colour where its photograph
+  ends and underlines its link in it; on a link (`a.link`, `a.tl`, `a.rw`) it puts the path's small light before the
+  words. Use it wherever a path is named as something to go to.
+
+The page that shows all three paths (`/coaching`) has a light of each colour on its flight lines. The yellow and the
+pink are the two highlighters his CV scoring marks a CV with, made deeper for the night; the deep red is his own choice
+for Build. A card on the night is glass
 (`--glass`): a see-through blue with a thin pale edge.
 
 **Cards that say something by their colour** (add the class to the card; each one brings its own words' colours):
 
 | Class | Looks | Use it for |
 | --- | --- | --- |
-| `is-blue` | the blue card of the site before (lighter at one corner, `#2D5380` in the middle), cream words, a cream button | the one to look at first in its group, and the closing card. One to a group |
-| `is-white` | white to cream, navy words, a navy button | a card that must be white wherever it stands (the price card on the opening of `/cv-score`) |
-| `is-night` | near black, cream words, a pale edge | a piece of the app itself (the example score), or the third of three |
+| `is-blue` | the blue card of the site before (lighter at one corner, `#2D5380` in the middle), cream words, the accent button | the one to look at first in its group, and the closing card. One to a group |
+| `is-white` | white to cream, navy words, the accent button with its darker edge | a card that must be white wherever it stands (the price card on the opening of `/cv-score`) |
+| `is-night` | near black, cream words, a pale edge | a piece of the Job Search OS itself (the example score), or the third of three |
 | `tint2`, `tint3` | pale blue-grey, a deeper one (on a cream sheet) | a row that builds: each card comes later, or holds more, than the last (the four steps, the plans) |
 
 Three things to choose between are blue, white and night, in that order (Rise, Reposition, Build), as they were on the
-site before. `.card.best` is blue by itself, a film or a screen of the app in a `.shot` is near black by itself on a
+site before. `.card.best` is blue by itself, a film or a screen of the Job Search OS in a `.shot` is near black by itself on a
 cream sheet, and a review on the band is glass.
 
 **The switch.** The head partial sets `<html data-look="day">`. Without it (`?look=night` on any address) the cream
@@ -54,11 +70,11 @@ sheets are the night too. It is there to compare, and no visitor sees it.
 
 **What moves (the movement of the site before, brought back).** Four things, all in `site.js` and `site.css`, none in a
 page file:
-- The flight lines draw themselves across every opening once, and four small lights travel along them (`lights()`
-  draws them to the opening's own size, so a light stays round on a phone). On a page where Aneal stands in the
+- The flight lines draw themselves across every opening once, and four small lights in the accent travel along them
+  (`lights()` draws them to the opening's own size, so a light stays round on a phone). On a page where Aneal stands in the
   opening they stop short of him.
-- The thread: a thin line down the left edge that fills as the page is scrolled, with a glowing dot at its head
-  (`thread()`).
+- The thread: a thin pale blue line down the left edge that fills as the page is scrolled, with a glowing dot in the
+  accent at its head (`thread()`).
 - A block rises a little and fades in as it is reached (`reveal()`). Only a block that is below the screen when the
   page loads is held back, it is let go as soon as it is reached by scrolling or by the keyboard, and the marks (`rz`,
   `up`) are then taken off again, so nothing can stay hidden. Never write those two classes, or `sw` and `lit`, in a
@@ -90,7 +106,7 @@ Five sizes, no more (check 5.2); there is no `--t-lead`. A bare `<h3>` is still 
 ## 3. Buttons and links
 
 ```html
-<div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="#app">See what the app does</a></div>
+<div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="#app">See what the Job Search&nbsp;OS does</a></div>
 <a class="btn ghost" href="/programmes">See the programmes and prices</a>
 ```
 - `.btn` is the filled blue button with a soft glow under it: ONE per screen (check 8.3 fails on two; the fixed bar
@@ -115,10 +131,10 @@ Home (a real picture beside the words; `.byline` is the phone's small photograph
   <div class="in open-in">
     <div class="open-t">
       <p class="byline"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240"><span><b>Aneal Birdi</b>Career coach, founder of CareerVive</span></p>
-      <p class="eyebrow">The career app built by a coach</p>
+      <p class="eyebrow">Career coaching and the Job Search&nbsp;OS</p>
       <h1>Your job title has boxed you in</h1>
       <p class="lead">One or two sentences that say what this is.</p>
-      <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="#app">See what the app does</a></div>
+      <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="#app">See what the Job Search&nbsp;OS does</a></div>
       <p class="small">One small line under the buttons.</p>
       <ul class="trust"><li><span class="stars" aria-hidden="true">★★★★★</span>Rated Excellent on Trustpilot</li><li>2,000+ career conversations since 2019, every one of them with me.</li></ul>
     </div>
@@ -126,7 +142,7 @@ Home (a real picture beside the words; `.byline` is the phone's small photograph
   </div>
 </section>
 ```
-An inner page about the app or the first step (`/cv-score`, `/job-search-os`, `/programmes`, `/results`, `/about`,
+An inner page about the Job Search OS or the first step (`/cv-score`, `/job-search-os`, `/programmes`, `/results`, `/about`,
 articles): the same, with a real picture in `.open-pic` (a `.shot`, a `.paper`, his photograph) or with no
 `.open-pic` at all, in which case use `<div class="in">` in place of `<div class="in open-in">`.
 
@@ -169,11 +185,11 @@ file: `@media (max-width:860px){#top .trust{order:1}#top .small{order:2}}`. In a
 <div class="shot">
   <figure class="film" data-film>
     <div class="film-box">
-      <video controls preload="none" playsinline poster="/img/film-app.webp" width="1280" height="720" aria-label="The CareerVive app in 60 seconds">
+      <video controls preload="none" playsinline poster="/img/film-app.webp" width="1280" height="720" aria-label="The Job Search OS in 60 seconds">
         <source src="/media/careervive-app-film-720.mp4" type="video/mp4" media="(max-width: 700px)">
         <source src="/media/careervive-app-film-1080.mp4" type="video/mp4">
       </video>
-      <button type="button" class="film-play" aria-label="Play the film of the app" hidden><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></button>
+      <button type="button" class="film-play" aria-label="Play the film of the Job Search OS" hidden><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></button>
     </div>
     <figcaption>The app in 60 seconds, with music and no speech. Maya is an invented person, and every figure in the film is an example.</figcaption>
   </figure>
@@ -259,7 +275,7 @@ The summary is not a heading, so it may be a question. It is the body size in bo
   <div class="in"><div class="card is-blue">
     <h2>Start with your free CV score</h2>
     <p class="lead">One or two sentences.</p>
-    <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="/job-search-os">See the app</a></div>
+    <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="/job-search-os">See the Job Search&nbsp;OS</a></div>
   </div></div>
 </section>
 ```
@@ -307,9 +323,9 @@ page's own main action. On phones under 480px only its button shows.
 after; one line; a link. `.card.best` only for the one card the page recommends, and at most one a page.
 ```html
 <div class="cols3">
-  <div class="card is-blue"><h3>Rise: a more senior role in your field</h3><p>Go higher where you already are.</p><a class="link" href="/rise">See Rise</a></div>
-  <div class="card is-white"><h3>Reposition: a change of direction</h3><p>Change direction without starting over.</p><a class="link" href="/reposition">See Reposition</a></div>
-  <div class="card is-night"><h3>Build: a business of your own</h3><p>Turn what you know into something that earns.</p><a class="link" href="/build">See Build</a></div>
+  <div class="card is-blue" data-path="rise"><h3>Rise: a more senior role in your field</h3><p>Go higher where you already are.</p><a class="link" href="/rise">See Rise</a></div>
+  <div class="card is-white" data-path="reposition"><h3>Reposition: a change of direction</h3><p>Change direction without starting over.</p><a class="link" href="/reposition">See Reposition</a></div>
+  <div class="card is-night" data-path="build"><h3>Build: a business of your own</h3><p>Turn what you know into something that earns.</p><a class="link" href="/build">See Build</a></div>
 </div>
 ```
 (Use the page's own words for each card; the words above only show the shape.)

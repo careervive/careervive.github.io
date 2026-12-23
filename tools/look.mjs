@@ -292,6 +292,8 @@ async function still(url, [w, h]) {
   async function look(y) {
     if (y < 0) { await over.evaluate(e => e.remove()); await page.evaluate(v => scrollTo(0, v), Math.round(ys2[ys2.length - 1] / 2)); await page.waitForTimeout(300); }
     else { await page.evaluate(v => scrollTo(0, v), y); await page.waitForTimeout(120); }
+    // Contrast is measured at rest: anything still on its way in (the bar at the foot of the screen) has arrived first.
+    await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => 0))));
     const p = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, items: __look.texts() }));
     if (p.wide > 1) fail(url, w, '14.1 the still page scrolls sideways', 'by ' + p.wide + 'px');
     if (!p.items.length) return;

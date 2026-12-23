@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- What can go in a programme ---------- */
   const LEVELS = { m: 'up-to-100k', d: '100k-plus' };
   const ITEMS = {
-    cv:      { slug: 'your-cv', app: true, n: 'Your CV, written on the CareerVive app' },
-    cvdir:   { slug: 'cv-career-pack', app: true, n: 'Your CV and Career Pack, on the CareerVive app', s: 'Your CV, and your career options for the future job market.' },
+    cv:      { slug: 'your-cv', app: true, n: 'Your CV, written on the Job Search OS' },
+    cvdir:   { slug: 'cv-career-pack', app: true, n: 'Your CV and Career Pack, on the Job Search OS', s: 'Your CV, and your career options for the future job market.' },
     session: { slug: 'single-session', n: 'One hour with me, on what matters most to you', m: 'One hour with Aneal, on what matters most to you' },
     cvli:    { slug: 'cv-linkedin', n: 'Your CV and LinkedIn, written with me', m: 'Your CV and LinkedIn, written with Aneal' },
     deep:    { slug: 'deep-dive', n: 'The Deep Dive with me', m: 'The Deep Dive with Aneal', s: 'Your direction and your stories, drawn out in conversation.' },
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // the page itself (programmes.html, inside #sets), in this order, so the page does not jump as it loads; this list
   // says what is in each, and this file fills in the prices. "note" is the line under "Your programme" once one is chosen.
   const SETS = [
-    { slug: 'set-first-step', items: ['cvdir'], note: 'You do this yourself on the CareerVive app, in your own time.' },
+    { slug: 'set-first-step', items: ['cvdir'], note: 'You do this yourself on the Job Search OS, in your own time.' },
     { slug: 'set-written-with-aneal', mt: 'Your CV and LinkedIn, written with Aneal', items: ['cvli'], note: 'I write both with you.' },
     { slug: 'set-deep-dive', items: ['deep'], note: 'One to one with me.' },
     { slug: 'set-one-month', items: ['m1'], note: 'Four weeks, one to one with me.' },
