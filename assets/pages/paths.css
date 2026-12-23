@@ -3,7 +3,7 @@
 
 /* His path line sits directly under the title. It is the standfirst, and on these pages it is one short line, so it
    keeps the standfirst's size on a phone as well. */
-main>section.open .lead.pathline{font:var(--t-head);font-family:var(--body);line-height:1.45}
+main>section.open .lead.pathline{font:var(--t-head);font-family:var(--body);font-weight:400;line-height:1.45}
 /* From a small laptop up the title takes the width its words need, so it holds to two lines over the photograph */
 @media (min-width:861px){#top h1{width:max-content;max-width:680px}}
 /* The method's title on a laptop runs to two lines at most */

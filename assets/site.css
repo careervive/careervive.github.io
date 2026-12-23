@@ -1,30 +1,36 @@
 /*
  * CareerVive: the shared look of every page (December 2026; the launch build of 23 December 2026).
  *
- * The colours (Aneal, 23 Dec 2026: "the old blue and the colours felt more SaaS", then "where's all the images gone?
- * And the dark blue"). A page opens on the City in his dark blue, then it is daylight, white and pale sky, with one dark
- * blue band over the Thames for the proof, and a card in the old blue over the City to close on. Each block names
- * the ground it stands on with data-z, and everything inside it takes its colours from that tone's tokens, never from
- * a colour typed into a component:
+ * The look is the site's own, as it stood live in December 2026 (Aneal, 23 Dec 2026: "I actually prefer the branding
+ * that I've got already on my existing website. I don't think we should change it", and "reshape the site to that
+ * branding with the lights, with the moving orb, with the nice scroll"). The layout and the words are the launch
+ * build's. A page is the night, with two soft blue lights that stay still behind it. It opens on a City photograph
+ * with the flight lines across it; cream sheets with navy words are set into the night; the proof stands in a band
+ * over the Thames; and it closes on a blue card over the City. Each block names the ground it stands on with data-z,
+ * and everything inside it takes its colours from that tone's tokens, never from a colour typed into a component:
  *   --bg the ground, --card a card on it, --fg words, --title the title of a card or a step, --muted captions and
- *   dates, --mark small labels and stars, --dot small solid shapes (step circles, ticks, the dial) and --on-dot what
- *   is written in them, --line hairlines, --edge the border of a control, --uline the line under a link, --inv words
- *   on a fill of --fg, --field a form field, --ring the keyboard's outline, --lift a card's shadow.
- *   data-z 1 the opening of every page, a City photograph under the dark blue, and the footer.
- *   data-z 3 the band: the dark blue over a photograph, one to a page, for the moves people have made and what they say.
- *   data-z 5 pale sky with white cards, 6 white with pale sky cards: the daylight panels, navy words. Their corners are
- *   round where they meet the opening, the band or the footer. They are light only while <html data-look="day">, which
- *   every page sets; ?look=night on an address shows the same page dark. (2 navy and 4 slate: old pages only.)
+ *   dates, --mark small labels, --star review stars, --dot small solid shapes (step circles, ticks, the dial) and
+ *   --on-dot what is written in them, --line hairlines, --edge the border of a control, --uline the line under a
+ *   link, --inv words on a fill of --fg, --field a form field, --ring the keyboard's outline, --lift a card's shadow,
+ *   --btn the main button, --on-btn its words and --glow the light under it.
+ *   data-z 1 the opening of every page, a City photograph under the night, and the footer.
+ *   data-z 3 the band: the night over a photograph, one to a page, for the moves people have made and what they say.
+ *   data-z 5 a cream sheet with white cards and navy words, set in from the sides of the screen with round corners.
+ *   It is cream only while <html data-look="day">, which every page sets; ?look=night shows the same page dark.
+ *   data-z 6 the night with glass cards. (2 and 4: old pages only.) The closing section (.close) is always the night.
  * Three cards say something by their colour, whatever they stand on: .is-blue, the one to look at first (the CV
  * written for you, the programme he would recommend, the closing card); .is-white; and .is-night, a piece of the app
- * itself, or the third of three. .tint2 and .tint3 are for a row that builds.
- * One accent, yellow, for the main button and for "this is where you are". A 12-column grid, five gaps (8, 16, 24,
- * 48, 96) and the five text sizes: display, title, head (a card or step title; the standfirst is this size in the
- * body font), body, and the 15px pair label and small.
+ * itself, or the third of three. They are the cards Rise, Reposition and Build had on the site before.
+ * The main button is the blue pill with its glow (navy on a cream sheet, cream on the blue card). Pale blue marks
+ * "this is where you are". Titles are Cinzel, words are Lato, and PT Serif italic is for people's own words. A
+ * 12-column grid, five gaps (8, 16, 24, 48, 96) and the five text sizes: display, title, head (a card or step title;
+ * the standfirst is this size in the body font), body, and the 15px pair label and small.
  *
- * Nothing pins, slides or counts: <html> always has "js rm" when scripts run and never "fx". The rules written
- * under ".fx" below are the old moving version and no longer apply to anyone; pages not yet rebuilt still use the
- * still version of those scenes. Do not build on them (see PATTERNS.md).
+ * What moves is at the end of this file: the lights on the flight lines, the thread down the left edge with the
+ * light that follows the scroll, a light that runs once round a glass card, and blocks that rise into place as they
+ * are reached. All of it needs <html class="mv">, which the head of a page sets only when the visitor has not asked
+ * for less movement. The rules written under ".fx" are an older moving version (held scenes, sliding strips, numbers
+ * that count) that applies to no one: <html> never has "fx". Do not build on them (see PATTERNS.md).
  */
 @font-face{font-family:"PT Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"PT Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin-400-italic.woff2) format("woff2")}
@@ -35,54 +41,54 @@
 @font-face{font-family:Cinzel;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cinzel-latin-600-normal.woff2) format("woff2")}
 
 :root{color-scheme:dark;
-/* His blues, darkest first, each with one job (23 Dec 2026: "the old blue and the colours felt more SaaS") */
---night:#0B1D33;--navy:#17324F;--blue:#2D5380;--lit:#3A6A9E;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#E2EEF8;--white:#FFFFFF;
---cream:#F5F3EE;--accent:#F5B841;--slate:#465D7E;--dawn:#5B7397;
---ink:#14304E;--ink2:#46617C;--rule:#C6DAE9;--sheet:var(--mist);
---mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--lift:none;--corner:40px;
---foot:var(--navy);--band1:var(--navy);--band2:var(--navy);/* the lowest edge of an opening; the top and the foot of the band */
---bg:var(--slate);--card:var(--navy);--next:var(--dawn);
---fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(245 243 238 / .6);--ring:var(--white);
---muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5);--raised:var(--night);
+/* The site's own colours: the night, cream, navy for words on cream, his blues, and pale blue for small marks and for
+   light. Gold is for review stars only. */
+--night:#05080D;--navy:#14304E;--blue:#2D5380;--lit:#3B6CA2;--deep:#1F3F63;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#EAF4FA;--white:#FFFFFF;
+--cream:#F5F3EE;--accent:var(--sky);--gold:#E0BE78;--slate:#0A1626;--dawn:#12283E;
+--ink:#14304E;--ink2:#3D556E;--rule:rgb(20 48 78 / .16);--sheet:var(--cream);
+--glass:linear-gradient(160deg,rgb(45 83 128 / .3),rgb(18 40 62 / .36) 55%,rgb(10 20 32 / .42));
+--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--corner:36px;
+--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);
+--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);
+--foot:var(--night);--band1:var(--night);--band2:var(--night);/* the lowest edge of an opening; the top and the foot of the band */
+--bg:var(--night);--card:var(--glass);--next:var(--dawn);
+--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);
+--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--raised:var(--night);
 --g1:8px;--g2:16px;--g3:24px;--g4:48px;--g5:96px;--hd:64px;
 --display:Cinzel,"PT Serif",Georgia,serif;--serif:"PT Serif",Georgia,serif;--body:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
---t-display:400 clamp(2.25rem,1.1rem + 5vw,4rem)/1.06 var(--serif);
---t-title:400 clamp(1.625rem,1.2rem + 1.9vw,2.5rem)/1.12 var(--serif);
+--t-display:600 clamp(1.75rem,1.02rem + 3.1vw,3.25rem)/1.14 var(--display);
+--t-title:600 clamp(1.5rem,1.2rem + 1.25vw,2.125rem)/1.22 var(--display);
 --t-body:400 1.0625rem/1.5 var(--body);
 --t-label:700 .9375rem/1.3 var(--body);
 --t-small:400 .9375rem/1.5 var(--body);
---t-head:400 clamp(1.25rem,1.05rem + .62vw,1.5rem)/1.25 var(--serif)}
-/* The one accent is yellow (Aneal, 22 Dec 2026). It means two things only: this is the action (a main button), and
-   this is where you are (the stage you are on, the option you chose). Borders and rings are the tone's own colours,
-   so the button is the only yellow shape on a screen (in the menu, a yellow line marks the page you are on). On a light
-   tone the button gains a thin amber edge (--btn-line), so its shape is clear on white.
+--t-head:600 clamp(1.0625rem,.98rem + .3vw,1.1875rem)/1.3 var(--display)}
+/* The main button is the blue pill with a soft light under it, as it was on the site before: navy on a cream sheet,
+   cream on the blue card. Pale blue (--accent) means "this is where you are": the page you are on in the menu, the
+   option you chose. Borders and rings are the tone's own colours.
    The ground: --bg is the tone a block stands on. A card stands on --card, and tells what is inside it so. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
-body{background:var(--night);color:var(--fg);font:var(--t-body);margin:0;overflow-x:clip}
-[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .72);--ring:var(--white);background:var(--bg);color:var(--fg)}
-[data-z="1"]{--bg:var(--night);--card:rgb(201 226 242 / .1);--next:var(--navy);--muted:#D7E5F1;--line:rgb(158 199 224 / .28);--edge:rgb(158 199 224 / .62)}
-[data-z="2"]{--bg:var(--navy);--card:var(--night);--next:var(--blue);--muted:rgb(245 243 238 / .78);--line:rgb(245 243 238 / .18);--edge:rgb(245 243 238 / .45)}
-[data-z="3"],[data-z="6"]{--bg:var(--blue);--card:rgb(201 226 242 / .07);--next:var(--slate);--muted:#E3EFF8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:#E3EFF8}
-[data-z="4"],[data-z="5"]{--bg:var(--slate);--card:var(--navy);--next:var(--dawn);--muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5)}
-/* The light tones, and a sheet of paper, which is light in both looks */
-:root[data-look="day"] [data-z="5"],:root[data-look="day"] [data-z="6"],.paper,.is-white,[data-z="3"] .rev{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--white);--field:var(--white);--btn-line:#BC7C08;--ghost:var(--blue);--ring:var(--blue);--muted:var(--ink2);--line:var(--rule);--edge:#5C86A9;--next:var(--rule);--mark:var(--petrol);--title:var(--blue);--dot:var(--blue);--on-dot:var(--white);--uline:var(--steel);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .4)}
-:root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white)}
-:root[data-look="day"] [data-z="6"]{--bg:var(--white);--card:#EAF3FA}
+body{color:var(--fg);font:var(--t-body);margin:0;overflow-x:clip}
+/* The lights behind every page: two soft blue glows that stay where they are while the page moves over them. Every
+   dark block is clear, so they show through it. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 15% 20%,rgb(45 83 128 / .24),transparent 60%),radial-gradient(ellipse 55% 45% at 85% 65%,rgb(74 143 178 / .16),transparent 60%),linear-gradient(180deg,#05080D 0%,#070B12 55%,#05070A 100%)}
+[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);color:var(--fg)}
+[data-z="1"]{--bg:var(--night);--card:var(--glass);--muted:#C6D0DA}
+[data-z="2"]{--bg:var(--night);--card:var(--glass)}
+[data-z="3"],[data-z="6"]{--bg:var(--night);--card:var(--glass)}
+[data-z="4"],[data-z="5"]{--bg:var(--night);--card:var(--glass)}
+/* The cream sheet, and a sheet of paper and the white card, which are light wherever they stand */
+:root[data-look="day"] [data-z="5"],.paper,.is-white{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--cream);--field:var(--white);--btn-line:transparent;--ghost:var(--petrol);--ring:var(--petrol);--muted:var(--ink2);--line:var(--rule);--edge:rgb(20 48 78 / .42);--next:var(--rule);--mark:var(--petrol);--title:var(--ink);--dot:var(--petrol);--on-dot:var(--white);--uline:var(--petrol);--star:#8A6514;--btn:var(--navy);--on-btn:var(--cream);--glow:0 10px 24px rgb(20 48 78 / .22);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .35)}
+:root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white);background:var(--bg)}
+/* The closing section of a page is the night, whatever tone it was given: a page ends as the site before did, on a
+   blue card over the City, and then the footer. */
+:root[data-look="day"] main>.close[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);--bg:var(--night);--card:var(--glass);background:none}
 /* The band: one to a page, for the proof (the moves people have made and what they say). Its photograph is further down */
-section[data-z="3"]{background:var(--navy)}
-/* Where a light panel meets the opening, the band or the footer, its corners are round, as the panels on the site before
-   were. Behind the panel lies a strip of the dark neighbour's own colour (--ct above, --cb below) that reaches 2px into
-   the neighbour, and the round panel lies on it (two light panels overlap by 1px in the same way). So nothing on the
-   page moves, and no line shows between two blocks at any zoom. The panel's own ground is taken away, because a browser
-   fills a part-covered edge with it. A browser too old for :has() shows the lower corners square. */
-:root[data-look="day"] main>:is([data-z="5"],[data-z="6"]){position:relative;z-index:1;background:none;--ct:transparent;--cb:transparent;--rt:0px;--rb:0px;--over:-1px}
-:root[data-look="day"] main>[data-z="1"]+:is([data-z="5"],[data-z="6"]){--ct:var(--foot);--rt:var(--corner);--over:0px}
-:root[data-look="day"] main>[data-z="3"]+:is([data-z="5"],[data-z="6"]){--ct:var(--band2);--rt:var(--corner);--over:0px}
-:root[data-look="day"] main>section:is([data-z="5"],[data-z="6"]):last-of-type{--cb:var(--night);--rb:var(--corner)}
-:root[data-look="day"] main>:is([data-z="5"],[data-z="6"]):has(+[data-z="3"]){--cb:var(--band1);--rb:var(--corner)}
-:root[data-look="day"] main>:is([data-z="5"],[data-z="6"])::before{content:"";position:absolute;inset:-2px 0;z-index:-1;pointer-events:none;background:linear-gradient(var(--ct),var(--ct)) top/100% calc(var(--corner) + 2px) no-repeat,linear-gradient(var(--cb),var(--cb)) bottom/100% calc(var(--corner) + 2px) no-repeat}
-:root[data-look="day"] main>:is([data-z="5"],[data-z="6"])::after{content:"";position:absolute;inset:var(--over) 0 0;z-index:-1;pointer-events:none;background:var(--bg);border-radius:var(--rt) var(--rt) var(--rb) var(--rb)}
+/* A cream sheet is set in from the sides of the screen and its corners are round, so the night shows round it, as
+   the panels of the site before did. Two sheets in a row are one sheet. */
+:root[data-look="day"] main>[data-z="5"]:not(.close){margin-inline:clamp(10px,2vw,28px);border-radius:var(--corner)}
+:root[data-look="day"] main>[data-z="5"]:not(.close)+[data-z="5"]:not(.close){border-top-left-radius:0;border-top-right-radius:0}
+:root[data-look="day"] main>[data-z="5"]:not(.close):has(+[data-z="5"]:not(.close)){border-bottom-left-radius:0;border-bottom-right-radius:0}
 p,h1,h2,h3,figure,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 p{text-wrap:pretty}
@@ -105,9 +111,10 @@ h3{text-wrap:balance}
 .stack{display:flex;flex-direction:column;gap:var(--g2)}
 .s3{gap:var(--g3)}.s4{gap:var(--g4)}
 .row{display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center}
-.btn{font:var(--t-body);font-weight:700;background:var(--accent);color:var(--night);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
+.btn{font:var(--t-body);font-weight:700;background:var(--btn);color:var(--on-btn);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:var(--glow);transition:transform .2s ease-out,filter .2s ease-out}
+.btn:not(.ghost):hover{transform:translateY(-1px);filter:brightness(1.12)}
 .btn:active,.chip:active,.chipr:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--ghost)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--ghost);box-shadow:none}
 .btn.ghost:hover{background:rgb(var(--fgc) / .07)}
 .btn[disabled]{opacity:.6;cursor:default}
 .link{font:var(--t-label);color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--uline);text-decoration-thickness:2px;text-underline-offset:.28em;min-height:44px;display:inline-flex;align-items:center}
@@ -115,13 +122,13 @@ h3{text-wrap:balance}
 .link:hover,.tl:hover{text-decoration-color:currentColor}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 /* a blue card that is itself a link: its outline is drawn on the pale ground around it */
-:is([data-z="5"],[data-z="6"]) a.is-blue:focus-visible{outline-color:var(--blue)}
+[data-z="5"] a.is-blue:focus-visible{outline-color:var(--navy)}
 h2:focus,h3:focus{outline:none}
 blockquote{margin:0;display:flex;flex-direction:column;gap:var(--g1)}
 blockquote p{max-width:65ch;text-indent:-.42em}
 @supports (hanging-punctuation:first){blockquote p{text-indent:0;hanging-punctuation:first}}
 blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
-.stars{letter-spacing:.2em;color:var(--mark)}
+.stars{letter-spacing:.2em;color:var(--star)}
 .sr{border:0!important;padding:0!important;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
 .num{font-variant-numeric:lining-nums tabular-nums}
@@ -138,7 +145,7 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
   @media (max-width:860px){.hd{animation-range:0 24px}}
   .hd:has(details[open]){animation:none}
 }}
-@keyframes hd-fill{from{background-color:rgb(11 29 51 / 0)}to{background-color:var(--night)}}
+@keyframes hd-fill{from{background-color:rgb(5 8 13 / 0)}to{background-color:var(--night)}}
 .hd-in{max-width:1080px;margin:0 auto;height:var(--hd);display:flex;align-items:center;gap:var(--g2);padding-left:max(var(--g2),env(safe-area-inset-left,0px));padding-right:max(var(--g2),env(safe-area-inset-right,0px))}
 .logo{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;min-height:44px;font:600 1.3rem/1 var(--display);letter-spacing:.03em;flex:none}
 .logo img{display:block;width:36px;height:36px}
@@ -152,13 +159,17 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
 .nav summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:8px;transition:transform .15s ease-out}
 .nav-what[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .nav-what{position:relative}
-.nav-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(440px,92vw);background:#1A3A5C;border:1px solid var(--edge);border-radius:16px;padding:var(--g1);display:flex;flex-direction:column;transform-origin:24px 0}
+/* The menu that drops from "What we do" is the cream panel the site before had, with navy words */
+.nav-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(440px,92vw);background:var(--cream);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;transform-origin:24px 0;box-shadow:0 12px 32px rgb(0 0 0 / .5)}
 .fx .nav-what[open] .nav-panel{animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.95)}}
-.nav-panel a,.sheet a.way{display:flex;flex-direction:column;gap:2px;padding:12px var(--g2);border-radius:8px;text-decoration:none;color:var(--cream)}
-.nav-panel a:hover{background:rgb(245 243 238 / .08)}
+.nav-panel a,.sheet a.way{display:flex;flex-direction:column;gap:2px;padding:12px var(--g2);border-radius:10px;text-decoration:none;color:var(--cream)}
+.nav-panel a{color:var(--ink);background:#E9EDF0}
+.nav-panel a:hover{background:#DCE3E9}
 .nav-panel b,.sheet a.way b{font:var(--t-label)}
 .nav-panel span,.sheet a.way span{font:var(--t-small);color:var(--muted)}
+.nav-panel span{color:#4D6379}
+.nav-panel a[aria-current="page"]>b{text-decoration-color:var(--petrol)}
 .hd-r{display:flex;align-items:center;gap:var(--g1);flex:none}
 .btn.sm{font:var(--t-label);min-height:44px;padding:8.5px 18.5px}
 .menu{display:none}
@@ -167,7 +178,7 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
 .menu[open] .mc{display:inline}
 .sheet{position:fixed;left:0;right:0;top:var(--hd);bottom:0;z-index:49;background:var(--night);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--g1);padding:var(--g2) max(var(--g2),env(safe-area-inset-right,0px)) calc(var(--g4) + env(safe-area-inset-bottom,0px)) max(var(--g2),env(safe-area-inset-left,0px))}
 .sheet .eyebrow{padding:var(--g1) var(--g2) 0}
-.sheet a.way{border:1px solid var(--line);background:#1A3A5C}
+.sheet a.way{border:1px solid var(--line);background:var(--glass)}
 .sheet a.pl{font:var(--t-label);min-height:48px;display:flex;align-items:center;padding:0 var(--g2);text-decoration:none;border-top:1px solid var(--line)}
 .sheet .btn{margin-block:var(--g1)}
 /* While the cookie choice is up, the menu scrolls far enough for its last line to clear it */
@@ -186,14 +197,15 @@ body:has(.cv-cookie) .sheet{padding-bottom:150px}
 html.menu-open{overflow:hidden}
 
 /* The foot of every page */
-.ft{padding-block:var(--g4) calc(var(--g4) + env(safe-area-inset-bottom,0px))}
+.ft{padding-block:var(--g4) calc(var(--g4) + env(safe-area-inset-bottom,0px));border-top:1px solid rgb(245 243 238 / .12)}
 .ft .in{display:flex;flex-direction:column;gap:var(--g4)}
 .ft-top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g4) var(--g3)}
 .ft-brand{display:flex;flex-direction:column;gap:var(--g1);align-items:flex-start}
 .ft-brand p{color:var(--muted)}
+.ft-brand>p:not(.small){font:var(--t-head);font-family:var(--serif);font-weight:400;font-style:italic;color:var(--sky2)}
 .ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g3)}
 .ft-cols>div,.cv-flegal{display:flex;flex-direction:column;align-items:flex-start}
-.ft-h{font:var(--t-label);color:var(--sky);max-width:none;margin-bottom:var(--g1);display:flex;align-items:flex-end}
+.ft-h{font:var(--t-label);font-family:var(--display);font-weight:600;letter-spacing:.02em;color:var(--sky);max-width:none;margin-bottom:var(--g1);display:flex;align-items:flex-end}
 /* On a laptop each column is as wide as its longest line, so no heading or link wraps. Where a heading still wraps
    (a narrow laptop, or a phone's two columns) every heading in its row keeps two lines' height, so the links line up. */
 @media (min-width:861px){.ft-cols{grid-template-columns:repeat(4,auto);justify-content:space-between}}
@@ -616,7 +628,7 @@ html:not(.js) .bar{display:none}
 /* The cookie choice: one compact row at the foot of the screen, its words beside its two equal buttons, so it never
    covers a first screen's main button or proof. On a laptop it sits in the right-hand corner. The words and what
    the buttons do are consent.js's own, untouched; this only places and sizes the box and gives it the header's navy. */
-body .cv-cookie{background:var(--night);left:auto;right:16px;bottom:16px;width:min(520px,calc(100% - 32px));max-width:none;margin:0;padding:12px 16px;display:flex;align-items:center;gap:var(--g2);border-radius:16px;box-shadow:none}
+body .cv-cookie{background:var(--slate);border:1px solid rgb(168 200 216 / .28);left:auto;right:16px;bottom:16px;width:min(520px,calc(100% - 32px));max-width:none;margin:0;padding:12px 16px;display:flex;align-items:center;gap:var(--g2);border-radius:16px;box-shadow:none}
 body .cv-cookie p{margin:0;flex:1;font:var(--t-small);line-height:1.3}
 body .cv-cookie-row{flex:none;flex-wrap:nowrap;gap:8px}
 body .cv-cookie button{flex:none;width:80px;min-height:44px;padding:0;color:var(--night)}
@@ -632,12 +644,12 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
 .groups h3{font:var(--t-head);margin-bottom:var(--g2)}
 /* A film (22 Dec 2026): a poster with one play button over it. Nothing of the film is fetched until it is played,
    and a phone is given the smaller copy. With scripts off the browser's own controls sit on the poster instead.
-   The play button is cream, never the accent: on a card the main button stays the only yellow shape. */
+   The play button is cream, so on a card it is never taken for the main button, which is blue. */
 .film{margin:0;display:flex;flex-direction:column;gap:var(--g1);min-width:0}
 .film-box{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--raised)}
 .film video{position:absolute;inset:0;width:100%;height:calc(100% + 1px);display:block;object-fit:cover;background:var(--night)}
 .film video:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.film-play{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:24px;padding:0;margin:0;background:rgb(11 21 34 / .04);color:var(--night);cursor:pointer;display:grid;place-items:center}
+.film-play{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:24px;padding:0;margin:0;background:rgb(5 8 13 / .04);color:var(--night);cursor:pointer;display:grid;place-items:center}
 .film-play span{width:72px;height:72px;border-radius:50%;background:var(--cream);border:2px solid var(--night);display:grid;place-items:center;transition:transform .15s ease-out}
 .film-play:active span{transform:scale(.97)}
 .film-play:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
@@ -659,11 +671,15 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
    words are, so the buildings stay clear beside them, and the picture always ends in the ground's own dark blue. */
 .city-ph{display:contents}
 .city-ph>source{display:none}
-.open-bg,.band-bg,.card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:saturate(1.2)}
-.open-bg[src*="cv-river"],.open-bg[src*="cv-bridge"]{filter:saturate(1.55)}
-section.open[data-z="1"]{background:var(--foot)}
+.open-bg,.band-bg,.card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* A photograph fades away at its foot, into the night and the lights behind the page, so no edge shows where the next
+   block begins */
+.open-bg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%)}
+section.open[data-z="1"]{background:none}
 main>.open:first-child{margin-top:calc(-1*var(--hd));padding-top:calc(var(--hd) + var(--g4))}
-.open::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 36%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .88) 36%,rgb(18 42 70 / .58) 60%,rgb(23 50 79 / .3) 82%,rgb(23 50 79 / .22) 100%)}
+/* Over the photograph, as on the site before: a blue light from above, and the night laid from the left, where the
+   words are, thinning to the right, where the buildings show */
+.open::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .8) 45%,rgb(5 8 13 / .5) 100%);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%)}
 .open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g4);align-items:center}
 .open-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2);max-width:680px}
 .open-t .row{margin-top:var(--g1)}
@@ -680,12 +696,12 @@ main>.open:first-child{margin-top:calc(-1*var(--hd));padding-top:calc(var(--hd) 
 .trust .stars{font:inherit;letter-spacing:.12em;margin-right:var(--g1)}
 /* A page about working with Aneal has no picture beside its words, so its photograph is the picture */
 .open.city{display:flex;align-items:center;min-height:min(82svh,724px)}
-.open.city::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 34%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .9) 34%,rgb(20 46 76 / .62) 52%,rgb(23 50 79 / .14) 78%,rgb(23 50 79 / .04) 100%)}
+.open.city::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .86) 36%,rgb(5 8 13 / .52) 60%,rgb(5 8 13 / .3) 82%,rgb(5 8 13 / .26) 100%)}
 .open.city .open-t{max-width:min(560px,48%)}
 /* Between a tablet and a laptop the words reach further across, so the dark blue does too */
 @media (min-width:861px) and (max-width:1199px){
-  .open::after,.open.city::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 34%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .9) 46%,rgb(18 42 70 / .76) 78%,rgb(23 50 79 / .16) 100%)}
-  .open.me::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 34%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .9) 40%,rgb(20 46 76 / .6) 58%,rgb(23 50 79 / .14) 82%,rgb(23 50 79 / .04) 100%)}
+  .open::after,.open.city::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .88) 46%,rgb(5 8 13 / .74) 78%,rgb(5 8 13 / .34) 100%)}
+  .open.me::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .88) 40%,rgb(5 8 13 / .56) 58%,rgb(5 8 13 / .3) 82%,rgb(5 8 13 / .26) 100%)}
 }
 @media (min-width:861px){
   .open-bg[src*="cv-city"]{object-position:50% 10%}
@@ -693,7 +709,7 @@ main>.open:first-child{margin-top:calc(-1*var(--hd));padding-top:calc(var(--hd) 
 }
 /* Aneal in front of the City, as he stood on the site before (.open.me): the pages where he is what you choose. His
    small round picture steps aside, so he is there once. */
-.open-me{position:absolute;bottom:0;right:max(calc(50% - 560px),0px);height:min(calc(100% - var(--hd) - 8px),620px);width:auto;max-width:none;pointer-events:none;filter:saturate(1.1) contrast(1.02)}
+.open-me{position:absolute;bottom:0;right:max(calc(50% - 560px),0px);height:min(calc(100% - var(--hd) - 8px),620px);width:auto;max-width:none;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
 @media (min-width:861px){.open.me .byline img{display:none}.open.me:not(.city) .open-bg{object-position:50% 10%}}
 @media (min-width:861px) and (max-width:1120px){.open.me .open-t{max-width:min(520px,52%)}.open-me{height:min(calc(100% - var(--hd) - 8px),520px)}}
 /* On a wide screen the round tower would lean out of the back of his head, so the picture steps to the right */
@@ -711,11 +727,13 @@ main>.open:first-child{margin-top:calc(-1*var(--hd));padding-top:calc(var(--hd) 
 /* The band's photograph: the Thames at dusk, behind the moves and the reviews */
 section[data-z="3"]{overflow:hidden}
 [data-z="3"]>.in{position:relative;z-index:1}
-section[data-z="3"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--band1) 0,rgb(23 50 79 / 0) 34%,rgb(23 50 79 / 0) 58%,var(--band2) 100%),linear-gradient(90deg,rgb(13 34 58 / .82) 0,rgb(16 39 66 / .74) 60%,rgb(18 42 70 / .66) 100%)}
+/* The photograph is clear across the middle of the band and fades into the night above and below it */
+.band-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+section[data-z="3"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgb(5 8 13 / .76)}
 /* The closing card's photograph: the City at the right on a laptop, across the top on a phone */
 .close .card.is-blue{position:relative;overflow:hidden;isolation:isolate}
 .close .card.is-blue>:not(.city-ph){position:relative;z-index:1}
-.close .card.is-blue::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--blue) 0,var(--blue) 44%,rgb(45 83 128 / .74) 63%,rgb(45 83 128 / .1) 96%)}
+.close .card.is-blue::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--blue) 0,var(--blue) 44%,rgb(45 83 128 / .74) 63%,rgb(45 83 128 / .16) 96%)}
 @media (min-width:861px){.close .card.is-blue>:not(.city-ph){max-width:min(600px,60%)}}
 /* A card that opens another page about working with him carries that page's photograph */
 .card>.city-ph>.card-top{display:block;width:calc(100% + 2*var(--g3));max-width:none;height:168px;object-fit:cover;margin:calc(-1*var(--g3)) calc(-1*var(--g3)) var(--g1);border-radius:23px 23px 0 0}
@@ -728,7 +746,7 @@ section[data-z="3"]::after{content:"";position:absolute;inset:0;pointer-events:n
 /* The moves people have made, as a plain list */
 .moveslist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g4);border-top:1px solid var(--line)}
 .moveslist li{padding-block:var(--g2);border-bottom:1px solid var(--line)}
-.lead{font:var(--t-head);font-family:var(--body);line-height:1.45}
+.lead{font:var(--t-head);font-family:var(--body);font-weight:400;line-height:1.45}
 .moveslist li,.rw>b,.paper b{font:var(--t-body);font-family:var(--serif)}
 
 /* A sheet of white paper for a CV example: the old line struck through, the new line under it. White in both looks. */
@@ -739,9 +757,9 @@ section[data-z="3"]::after{content:"";position:absolute;inset:0;pointer-events:n
 .paper s{color:var(--muted)}
 
 /* A real screen of the app in a card: a picture, or the film block */
-.shot{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g1);margin:0;min-width:0;box-shadow:0 40px 80px -44px rgb(8 20 36 / .75)}
+.shot{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g1);margin:0;min-width:0;box-shadow:0 40px 80px -44px rgb(5 8 13 / .75)}
 /* In an opening the light sits behind it, so its glass is navy: the caption reads, and it stands out as a screen */
-.open .shot{--card:rgb(17 42 70 / .5);border-color:rgb(201 226 242 / .42)}
+.open .shot{--card:rgb(10 20 34 / .62);border-color:rgb(168 200 216 / .36)}
 .shot>img{display:block;width:100%;height:auto;border-radius:16px}
 .shot .film-box,.shot .film-play{border-radius:16px}
 .shot .film-box{border:0}
@@ -775,7 +793,10 @@ a.rw>span{font:var(--t-label);text-decoration:underline;text-underline-offset:.2
 .close .card{padding:var(--g4);gap:var(--g3);align-items:flex-start}
 .close h2{max-width:24ch}
 /* A close that follows a section on the same ground brings no top padding of its own, so the gap is one section's */
-section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{padding-top:0}
+/* The close is on the night. After a block that is on the night too, the gap is that block's own; after a cream sheet
+   it brings half a gap of its own */
+.close{padding-top:var(--g4)}
+section[data-z="6"]+.close,section[data-z="3"]+.close{padding-top:0}
 
 @media (max-width:860px){
   .btn:not(.ghost):not(.sm){min-height:52px}
@@ -804,8 +825,8 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   }
   main>.open:first-child{padding-top:calc(var(--hd) + var(--g2) + var(--room))}
   .open.city{display:block;min-height:0}
-  .open-bg{height:calc(var(--hd) + var(--room) + 330px)}
-  .open::after,.open.city::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 72px),linear-gradient(180deg,rgb(11 29 51 / .88) 0,rgb(11 29 51 / .76) calc(var(--hd) - 16px),rgb(11 29 51 / .46) calc(var(--hd) + 14px),rgb(11 29 51 / .3) calc(var(--hd) + var(--room)*.5),rgb(12 31 54 / .48) calc(var(--hd) + var(--room)*.85),rgb(13 34 58 / .75) calc(var(--hd) + var(--room) + 14px),rgb(18 42 70 / .86) calc(var(--hd) + var(--room) + 130px),var(--foot) calc(var(--hd) + var(--room) + 330px))}
+  .open-bg{height:calc(var(--hd) + var(--room) + 330px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 92%);mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 92%)}
+  .open::after,.open.city::after{-webkit-mask-image:none;mask-image:none;background:linear-gradient(0deg,rgb(5 8 13) 0,rgb(5 8 13 / 0) 72px),radial-gradient(ellipse 130% 300px at 50% 0%,rgb(45 83 128 / .5),transparent 70%),linear-gradient(180deg,rgb(5 8 13 / .82) 0,rgb(5 8 13 / .66) calc(var(--hd) - 16px),rgb(5 8 13 / .4) calc(var(--hd) + 14px),rgb(5 8 13 / .28) calc(var(--hd) + var(--room)*.5),rgb(5 8 13 / .46) calc(var(--hd) + var(--room)*.85),rgb(5 8 13 / .74) calc(var(--hd) + var(--room) + 14px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 130px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 290px),rgb(5 8 13 / 0) calc(var(--hd) + var(--room) + 400px))}
   .open.city .open-t{max-width:none}
   .open.me .open-bg{object-position:100% 60%}
   .open.me:not(.city) .open-bg{object-position:20% 50%}
@@ -828,16 +849,17 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   /* a clear strip of the photograph first, then the dark blue comes up under the words */
   section[data-z="3"]{padding-top:calc(var(--g4) + 92px)}
   .band-bg{height:500px}
-  section[data-z="3"]::after{background:linear-gradient(0deg,var(--band2) 0,rgb(23 50 79 / 0) 72px),linear-gradient(180deg,var(--band1) 0,rgb(16 39 66 / .34) 58px,rgb(16 39 66 / .3) 92px,rgb(18 42 70 / .76) 144px,rgb(18 42 70 / .85) 320px,var(--navy) 500px)}
+  .band-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%)}
+  section[data-z="3"]::after{background:linear-gradient(180deg,rgb(5 8 13 / .4) 0,rgb(5 8 13 / .32) 92px,rgb(5 8 13 / .78) 150px,rgb(5 8 13 / .86) 320px,rgb(5 8 13 / .86) 100%)}
   .close .card.is-blue{padding-top:148px}
   .card-bg{height:240px;object-position:50% 10%}
   .card>.city-ph>.card-top{object-position:50% 8%}
-  .close .card.is-blue::after{background:linear-gradient(180deg,rgb(45 83 128 / .08) 0,rgb(45 83 128 / .5) 120px,var(--blue) 240px)}
+  .close .card.is-blue::after{background:linear-gradient(180deg,rgb(31 63 99 / .12) 0,rgb(31 63 99 / .66) 112px,var(--blue) 236px)}
 }
 /* On a phone cards stand close together, so their shadows are short: no grey between them */
 @media (max-width:860px){
   :root[data-look="day"]{--short:0 1px 2px rgb(20 48 78 / .06),0 8px 16px -12px rgb(20 48 78 / .3)}
-  :root[data-look="day"] :is([data-z="5"],[data-z="6"]){--lift:var(--short)}
+  :root[data-look="day"] [data-z="5"]{--lift:var(--short)}
 }
 /* Two doors on a phone: the cards stay side by side, so everything in them is smaller and the button fills the card */
 @media (max-width:640px){
@@ -856,22 +878,84 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
 @media (max-width:480px){.open-t .row>.link{justify-content:center;flex:1 1 100%}}
 /* On a short phone there is no room for him above the words, so the City stands alone and his small picture comes back */
 @media (max-width:860px) and (max-height:570px){.open-me{display:none}.open.me .byline img{display:block}}
-@media (max-width:860px) and (max-height:610px){.open::after,.open.city::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 72px),linear-gradient(180deg,rgb(11 29 51 / .86) 0,rgb(11 29 51 / .72) var(--hd),rgb(18 42 70 / .84) calc(var(--hd) + 130px),var(--foot) calc(var(--hd) + var(--room) + 330px))}}
+@media (max-width:860px) and (max-height:610px){.open::after,.open.city::after{background:linear-gradient(0deg,rgb(5 8 13) 0,rgb(5 8 13 / 0) 72px),radial-gradient(ellipse 130% 300px at 50% 0%,rgb(45 83 128 / .5),transparent 70%),linear-gradient(180deg,rgb(5 8 13 / .84) 0,rgb(5 8 13 / .7) var(--hd),rgb(5 8 13 / .86) calc(var(--hd) + 130px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 290px),rgb(5 8 13 / 0) calc(var(--hd) + var(--room) + 400px))}}
 
-/* ================= The three cards: the old blue, white and night, as Rise, Reposition and Build were on the site before. =================
+/* ================= The three cards: blue, white and night, as Rise, Reposition and Build were on the site before. =================
    Each brings its own tokens, so everything in it reads on any ground.
    Blue is the one to look at first: the CV written for you, the programme he would recommend, the closing card.
    Night is a piece of the app itself (its film, the example score), or the third of three. */
-.is-blue,.card.best,.is-night,:root[data-look="day"] :is([data-z="5"],[data-z="6"]) .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--navy);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#DCEAF5;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);color:var(--fg)}
-.is-blue,.card.best{--card:linear-gradient(250deg,var(--lit),var(--blue) 66%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .5);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(20 48 78 / .7)}
-.is-night,:root[data-look="day"] :is([data-z="5"],[data-z="6"]) .shot{--card:linear-gradient(250deg,#24507F,var(--navy) 70%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .3);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(14 32 54 / .7)}
-.is-white,[data-z="3"] .rev{--bg:var(--white);background:var(--white);color:var(--fg);border-color:var(--white);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 26px 54px -30px rgb(8 20 36 / .7)}
+.is-blue,.card.best,.is-night,:root[data-look="day"] [data-z="5"] .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#EDF3F8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--star:var(--gold);--btn:var(--blue);--on-btn:var(--white);--glow:0 10px 28px rgb(45 83 128 / .4);color:var(--fg)}
+.is-blue,.card.best{--card:linear-gradient(160deg,var(--lit),var(--blue) 52%,var(--deep));--bg:var(--card);background:var(--card);border-color:rgb(201 226 242 / .5);box-shadow:0 18px 44px rgb(0 0 0 / .3);--star:#F8ECCB;--btn:var(--cream);--on-btn:var(--night);--glow:0 10px 28px rgb(0 0 0 / .35)}
+.is-night,:root[data-look="day"] [data-z="5"] .shot{--card:linear-gradient(160deg,#10151C,#000 60%);--bg:var(--card);background:var(--card);border-color:rgb(245 243 238 / .42);--muted:#C9D3DC;box-shadow:0 18px 44px rgb(0 0 0 / .3)}
+.is-white{--card:linear-gradient(160deg,#FFFFFF,#F5F3EE 60%,#ECE8E0);--bg:var(--card);background:var(--card);color:var(--fg);border-color:var(--white);box-shadow:0 18px 44px rgb(0 0 0 / .3)}
+:root[data-look="day"] [data-z="5"] .is-white{--card:var(--white);border-color:var(--rule);box-shadow:var(--lift)}
 @media (max-width:860px){
-  .is-blue,.card.best,.is-night,:root[data-look="day"] :is([data-z="5"],[data-z="6"]) .shot,.paper{box-shadow:0 1px 2px rgb(20 48 78 / .08),0 12px 22px -16px rgb(14 32 54 / .5)}
+  .is-blue,.card.best,.is-night,:root[data-look="day"] [data-z="5"] .shot,.paper{box-shadow:0 12px 22px -12px rgb(0 0 0 / .45)}
 }
 /* A form on the blue keeps white fields with navy words */
 .is-blue .field{--fg:var(--ink);--field:var(--white)}
 .is-blue .enq{background:none;box-shadow:none}
 /* A row that builds: each card a deeper blue than the last, because it comes later or holds more (light look only) */
-:root[data-look="day"] .tint2{--card:#D6E7F4;--line:#B0CFE4}
-:root[data-look="day"] .tint3{--card:#C3DCEE;--line:#9AC1DB;--muted:#36506B}
+:root[data-look="day"] [data-z="5"] .tint2{--card:#EDF2F6;--line:#C7D6E2}
+:root[data-look="day"] [data-z="5"] .tint3{--card:#DEE8F0;--line:#B2C6D6;--muted:#36506B}
+
+/* ================= The site's own look, kept from the site before (23 Dec 2026). =================
+   Aneal: "I actually prefer the branding that I've got already on my existing website. I don't think we should change
+   it ... reshape the site to that branding with the lights, with the moving orb, with the nice scroll". */
+
+/* Cinzel's own spacing in a title. People's own words are PT Serif italic, as reviews were on the site before. */
+h1,h2,.t2{letter-spacing:.005em}
+blockquote p{font-family:var(--serif);font-style:italic;font-weight:400}
+/* A review in the band is glass over the photograph */
+[data-z="3"] .rev{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* On a phone a cream sheet stands 10px in from each side, so what is inside it gives a little of its own margin back */
+@media (max-width:860px){:root[data-look="day"] main>[data-z="5"]:not(.close)>.in{padding-inline:14px}}
+/* Two doors side by side on a phone are narrow, so their titles are the small bold size */
+@media (max-width:640px){.door h3{font:var(--t-label)}}
+/* On a phone and a tablet the standfirst is the body size everywhere, as it already was in an opening */
+@media (max-width:860px){.lead{font:var(--t-body)}}
+
+/* ----- What moves. All of it needs <html class="mv">, which the head of a page sets only when the visitor has not
+   asked their device for less movement; site.js draws the lines and the thread and marks the blocks. ----- */
+
+/* The flight lines across an opening, and the lights that travel along them. site.js draws them to the opening's own
+   size, behind its words. With less movement asked for, the lines are simply there and no light is drawn. */
+.flight{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.75}
+.flight path{fill:none;stroke:rgb(158 199 224 / .45);stroke-width:1.2}
+.flight circle{fill:var(--mist);filter:drop-shadow(0 0 5px rgb(201 226 242 / .95))}
+.mv .flight path{stroke-dasharray:3200;stroke-dashoffset:3200;animation:cvdraw 2.8s ease-out forwards}
+.mv .flight path:nth-of-type(2){animation-delay:.2s}
+.mv .flight path:nth-of-type(3){animation-delay:.45s}
+.mv .flight path:nth-of-type(4){animation-delay:.65s}
+@keyframes cvdraw{to{stroke-dashoffset:0}}
+/* Where Aneal stands in the opening, the lines stop short of him */
+@media (min-width:861px){.open.me .flight{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 64%);mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 64%)}}
+@media (max-width:860px){.open.me .flight{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 260px);mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 260px)}}
+
+/* The thread: a hairline down the left edge that fills as the page is read, with a small light at its end */
+.thread{position:fixed;left:12px;top:0;bottom:0;width:2px;background:rgb(245 243 238 / .07);z-index:45;pointer-events:none}
+.thread i{position:absolute;top:0;left:0;width:100%;height:var(--p,0%);background:linear-gradient(180deg,rgb(158 199 224 / .15),var(--sky));box-shadow:0 0 12px rgb(158 199 224 / .55)}
+.thread b{position:absolute;left:50%;top:var(--p,0%);width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:var(--sky2);box-shadow:0 0 10px 2px rgb(201 226 242 / .75)}
+@media (max-width:860px){.thread{left:4px}}
+
+/* The opening comes in line by line, as the first screen of the site before did */
+.mv main>.open:first-child .open-t>*{animation:cvword .7s ease both}
+.mv main>.open:first-child .open-t>:nth-child(2){animation-delay:.1s}
+.mv main>.open:first-child .open-t>:nth-child(3){animation-delay:.2s}
+.mv main>.open:first-child .open-t>:nth-child(4){animation-delay:.3s}
+.mv main>.open:first-child .open-t>:nth-child(5){animation-delay:.4s}
+.mv main>.open:first-child .open-t>:nth-child(n+6){animation-delay:.5s}
+.mv main>.open:first-child .open-pic{animation:cvword .8s ease .35s both}
+@keyframes cvword{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:translateY(0)}}
+
+/* A block rises into place as it is reached. site.js marks a block "rz" while it is still below the screen and "up"
+   when it arrives, then takes both marks off, so nothing is ever held back from someone who cannot scroll to it. */
+.mv .rz{opacity:0;transform:translateY(18px)}
+.mv .rz.up{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .1s)}
+
+/* A light runs once round a glass card as it comes into view */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sw{position:relative}
+.sw::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.7px;background:conic-gradient(from var(--sweep),transparent 0deg,transparent 295deg,rgb(168 200 216 / .18) 318deg,#A8C8D8 342deg,#EAF4FA 352deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none}
+.mv .sw.lit::after{animation:cvsweep 3s cubic-bezier(.4,.08,.2,1) .35s forwards}
+@keyframes cvsweep{0%{--sweep:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--sweep:360deg;opacity:0}}

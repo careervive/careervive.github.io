@@ -52,6 +52,9 @@ const install = () => {
   const onTop = (e, x, y) => { const r = e.getBoundingClientRect(), t = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, x === undefined ? r.left + r.width / 2 : x)), Math.min(innerHeight - 1, Math.max(0, y === undefined ? r.top + r.height / 2 : y))); return !!t && (t === e || e.contains(t) || t.contains(e)); };
   const label = e => (e.getAttribute('aria-label') || e.textContent || e.value || e.tagName).replace(/\s+/g, ' ').trim().slice(0, 48);
   const lines = e => { const cs = getComputedStyle(e), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2, r = e.getBoundingClientRect(); return Math.round((r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh); };
+  // The lines the words themselves run to. A title's box can be taller than its words (a card that lines its rows up with
+  // its neighbour's stretches it), so the words are counted, not the box.
+  const textLines = e => { const rg = document.createRange(); rg.selectNodeContents(e); const tops = [...rg.getClientRects()].filter(r => r.width > 1).map(r => r.top).sort((a, b) => a - b); let n = 0, last = -1e9; for (const t of tops) if (t - last > 8) { n++; last = t; } return n; };
   const CONTROLS = 'a[href],button,summary,select,textarea,input:not([type=hidden]),label.chip,label.chipr,[role=button]';
   const colour = s => { let m = /^rgba?\(([^)]+)\)/.exec(s); if (m) { const c = m[1].split(/[ ,/]+/).map(Number); return [c[0], c[1], c[2], c.length > 3 ? c[3] : 1]; } m = /^color\(srgb ([^)]+)\)/.exec(s); if (m) { const c = m[1].split(/[ /]+/).map(Number); return [c[0] * 255, c[1] * 255, c[2] * 255, c.length > 3 ? c[3] : 1]; } return [0, 0, 0, 1]; };
   window.__look = {
@@ -75,7 +78,7 @@ const install = () => {
         if (shown(e) < .5 || !inView(e.getBoundingClientRect(), .3)) continue;
         if (lines(e) >= 3 && getComputedStyle(e).textAlign === 'center') out.centred.push(label(e));
       }
-      for (const e of document.querySelectorAll('.card h3')) if (shown(e) > .5 && lines(e) > 2) out.cards.push(label(e));
+      for (const e of document.querySelectorAll('.card h3')) if (shown(e) > .5 && textLines(e) > 2) out.cards.push(label(e));
       return out;
     },
     // Words on the page that cannot be seen as it stands (for the still version and the version with scripts off).
@@ -204,7 +207,7 @@ async function moving(url, [w, h]) {
   const { ctx, page } = await open(url, w, h, { hasTouch: w < 800 });
   await settle(page);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, (url === '/' ? 'home' : url.replace(/^\/|\/$/g, '').replace(/\//g, '-')) + '-' + w + '.png') });
-  const top = await page.evaluate(() => ({ reads: document.body.dataset.entry === 'legal', cls: window.__cls, fonts: ['PT Serif', 'Lato'].filter(f => !document.fonts.check('16px "' + f + '"')), main: [...document.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost),.cvs-drop,.cvs-play')].some(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert],[hidden]'); }) }));
+  const top = await page.evaluate(() => ({ reads: document.body.dataset.entry === 'legal', cls: window.__cls, fonts: ['600 16px "Cinzel"', '16px "Lato"'].filter(f => !document.fonts.check(f)).map(f => f.replace(/^.*"(.+)"$/, '$1')), main: [...document.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost),.cvs-drop,.cvs-play')].some(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert],[hidden]'); }) }));
   if (top.cls > .05) fail(url, w, '11.4 the page jumps as it loads', 'a shift of ' + top.cls.toFixed(3));
   if (top.fonts.length) fail(url, w, '16.1 a font did not load', top.fonts.join(', '));
   if (w < 500 && !top.main && !top.reads) fail(url, w, '1.2 on a phone the main button is not on the first screen');

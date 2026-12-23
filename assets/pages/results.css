@@ -7,5 +7,5 @@
 .rgroup .rev footer{margin-top:auto}
 /* On a phone the cards of a group sit close together and the groups further apart, so each heading starts its own group */
 @media (max-width:860px){.rgroup,.rgroup .cols2{gap:var(--g2)}}
-/* The middle group stands in his dark blue, as the reviews did on the site before, so eight cards are not one tone */
-:root[data-look="day"] .rgroup:nth-child(2) .rev{color-scheme:dark;--fg:var(--cream);--muted:#DCEAF5;--mark:var(--sky2);--line:rgb(158 199 224 / .3);--card:linear-gradient(250deg,#24507F,var(--navy) 70%);--bg:var(--card);background:var(--card);color:var(--fg);border-color:rgb(158 199 224 / .3)}
+/* The middle group stands in his blue, as the reviews did on the site before, so eight cards are not one tone */
+:root[data-look="day"] .rgroup:nth-child(2) .rev{color-scheme:dark;--fg:var(--cream);--muted:#EDF3F8;--mark:var(--sky2);--star:#F8ECCB;--line:rgb(158 199 224 / .3);--card:linear-gradient(160deg,var(--lit),var(--blue) 52%,var(--deep));--bg:var(--card);background:var(--card);color:var(--fg);border-color:rgb(158 199 224 / .3)}

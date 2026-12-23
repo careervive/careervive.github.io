@@ -99,7 +99,7 @@ for (const f of FILMS) {
   ok(existsSync(poster) && statSync(poster).size <= POSTER_MOST, f.poster + ' is there and light', existsSync(poster) ? statSync(poster).size : 'missing');
 }
 { const css = readFileSync(join(root, 'assets/site.css'), 'utf8');
-  ok(/\.film-play span\{[^}]*background:var\(--cream\)/.test(css), 'the play button is cream, so the main button stays the only yellow shape on a card');
+  ok(/\.film-play span\{[^}]*background:var\(--cream\)/.test(css), 'the play button is cream, so on a card it is never taken for the main button');
   ok(/\.film-play:focus-visible\{[^}]*outline:2px solid/.test(css) && /\.film video:focus-visible\{[^}]*outline:2px solid/.test(css), 'the play button and the film each show an outline for the keyboard'); }
 
 /* ---------- 2. In a browser ---------- */

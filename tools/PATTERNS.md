@@ -10,52 +10,79 @@ Every block names its ground with `data-z` and everything inside takes its colou
 
 | `data-z` | Ground | Use it for |
 | --- | --- | --- |
-| `1` | his dark blue `#17324F` under a City photograph (the footer and the header are its deepest tone, `#0B1D33`) | the opening of every page, and the footer (already set) |
-| `3` | the band: the dark blue over a photograph, cream words, white review cards | the proof, ONE to a page: the moves people have made and what they say |
-| `5` | pale sky `#E2EEF8`, white cards, navy words | reading sections; the closing section |
-| `6` | white, pale sky cards, navy words | reading sections, alternating with 5 |
+| `1` | the night `#05080D` under a City photograph that fades out at its foot, with the flight lines and their lights over it | the opening of every page, and the footer (already set) |
+| `3` | the band: the night over a photograph, cream words, glass review cards, gold stars | the proof, ONE to a page: the moves people have made and what they say |
+| `5` | a cream sheet `#F5F3EE` with round corners, set in from the edges of the screen; white cards, navy words | reading sections |
+| `6` | the night, glass cards, cream words | reading sections, alternating with 5 |
 | `2`, `4` | navy, slate | old pages only. Do not use on a rebuilt page |
 
 Order on a page: `1`, then `5` and `6` alternating to the end, with one `3` where the proof is. Two neighbours on the
 same tone are fine when the second is the `.close` card (it then brings no top padding of its own, so the gap is one
-section's). A light panel's corners are round where it meets the opening, the band or the footer; `site.css` paints
-them, so a page does nothing for it.
+section's). A cream sheet's corners are round all the way round, and two sheets one after the other join into one;
+`site.css` paints that, so a page does nothing for it. The closing section is always on the night, whatever tone its
+tag names, so its blue card stands on the dark as it does on the site before.
 
-**The colours (Aneal, 23 December 2026: "I love the yellow tint ... but the old blue and the colours felt more SaaS", and later that
-day "where's all the images gone? And the dark blue").**
+**The colours (Aneal, 23 December 2026, after he had seen the site in a dark blue with a yellow button: "I actually
+prefer the branding that I've got already on my existing ... website. I don't think we should change it ... reshape the
+site to that branding with the lights, with the moving orb, with the nice scroll, all the things that are in my current
+site I love. I think that the new design in terms of the way it's laid out is better.").** So the layout and the words
+are the rebuilt site's and the look is the one the site wore before: the night, cream, his blues, Cinzel titles.
 Never type a colour. Use the tokens, which every tone sets: `--bg` ground, `--card` a card on it, `--fg` words,
-`--title` the title of a card or a step, `--muted` captions/dates/sources only, `--mark` small labels and stars, `--dot`
-small solid shapes with `--on-dot` written in them, `--line` hairlines, `--edge` a control's border, `--inv` words on a
-fill of `--fg`, `--field` a form field, `--ring` focus outline, `--lift` a card's shadow.
-Yellow (`--accent`) is only the filled button and "you are here". Never cream as a background.
+`--title` the title of a card or a step, `--muted` captions/dates/sources only, `--mark` small labels, `--star` review
+stars (gold on the night, a darker gold on cream, pale gold on a blue card), `--dot` small solid shapes with `--on-dot`
+written in them, `--line` hairlines, `--edge` a control's border, `--inv` words on a fill of `--fg`, `--field` a form
+field, `--ring` focus outline, `--lift` a card's shadow, and for the main button `--btn`, `--on-btn` and `--glow`.
+The main button is blue: the blue of the site before (`#2D5380`) on the night, navy on a cream sheet, and cream on a
+blue card. `--accent` is the pale blue and means "you are here". There is no yellow. A card on the night is glass
+(`--glass`): a see-through blue with a thin pale edge.
 
 **Cards that say something by their colour** (add the class to the card; each one brings its own words' colours):
 
 | Class | Looks | Use it for |
 | --- | --- | --- |
-| `is-blue` | the old blue `#2D5380`, cream words | the one to look at first in its group, and the closing card. One to a group |
-| `is-white` | white, navy words | a card that must be white wherever it stands (the £99 card on the opening of `/cv-score`) |
-| `is-night` | navy, cream words | a piece of the app itself (the example score), or the third of three |
-| `tint2`, `tint3` | sky, deeper sky | a row that builds: each card comes later, or holds more, than the last (the four steps, the plans) |
+| `is-blue` | the blue card of the site before (lighter at one corner, `#2D5380` in the middle), cream words, a cream button | the one to look at first in its group, and the closing card. One to a group |
+| `is-white` | white to cream, navy words, a navy button | a card that must be white wherever it stands (the price card on the opening of `/cv-score`) |
+| `is-night` | near black, cream words, a pale edge | a piece of the app itself (the example score), or the third of three |
+| `tint2`, `tint3` | pale blue-grey, a deeper one (on a cream sheet) | a row that builds: each card comes later, or holds more, than the last (the four steps, the plans) |
 
-Three things to choose between are blue, white and night, in that order (Rise, Reposition, Build). `.card.best` is blue by
-itself, a film or a screen of the app in a `.shot` is navy by itself on a light panel, and a review on the band is white.
+Three things to choose between are blue, white and night, in that order (Rise, Reposition, Build), as they were on the
+site before. `.card.best` is blue by itself, a film or a screen of the app in a `.shot` is near black by itself on a
+cream sheet, and a review on the band is glass.
 
-**The switch.** The head partial sets `<html data-look="day">`. Without it (`?look=night` on any address) the light panels
-are slate and blue with cream words. It is there to compare, and no visitor sees it.
+**The switch.** The head partial sets `<html data-look="day">`. Without it (`?look=night` on any address) the cream
+sheets are the night too. It is there to compare, and no visitor sees it.
+
+**What moves (the movement of the site before, brought back).** Four things, all in `site.js` and `site.css`, none in a
+page file:
+- The flight lines draw themselves across every opening once, and four small lights travel along them (`lights()`
+  draws them to the opening's own size, so a light stays round on a phone). On a page where Aneal stands in the
+  opening they stop short of him.
+- The thread: a thin line down the left edge that fills as the page is scrolled, with a glowing dot at its head
+  (`thread()`).
+- A block rises a little and fades in as it is reached (`reveal()`). Only a block that is below the screen when the
+  page loads is held back, it is let go as soon as it is reached by scrolling or by the keyboard, and the marks (`rz`,
+  `up`) are then taken off again, so nothing can stay hidden. Never write those two classes, or `sw` and `lit`, in a
+  page file.
+- A light runs once round the edge of a glass card when it is first seen (`sw`, `lit`).
+
+Someone who has asked their device for less movement gets none of it: the head adds `mv` to `<html>` only when movement
+is welcome, and every rule above sits behind `.mv`. The lines are still drawn for them, without the lights. With no
+scripts at all the page is whole and still. `look.mjs` holds all three (its passes "moving", "still" and "plain").
 
 ## 2. Type
 
 | What | How | Size |
 | --- | --- | --- |
-| Page title | `<h1>` | 36px phone to 64px, at most 20ch wide, two lines on a laptop |
-| Section title | `<h2>` (or `.t2`) | 26px to 40px |
-| Card or step title | `<h3 class="t3">` (`.card h3`, `.door h3`, `.nsteps h3`, `.rw>h3` have it already) | 20px to 24px, serif |
-| Standfirst | `<p class="lead">` one sentence under a title | the card-title size in Lato, full strength; body size in a phone's opening |
+| Page title | `<h1>` | 28px phone to 52px, Cinzel, at most 20ch wide, two lines on a laptop |
+| Section title | `<h2>` (or `.t2`) | 24px to 34px, Cinzel |
+| Card or step title | `<h3 class="t3">` (`.card h3`, `.door h3`, `.nsteps h3`, `.rw>h3` have it already) | 17px to 19px, Cinzel |
+| Standfirst | `<p class="lead">` one sentence under a title | the card-title size in Lato, regular weight; body size on a phone and a tablet |
 | Body | `<p>` | 17px, full strength, never dimmed |
 | Small label above a title | `<p class="eyebrow">` | 15px bold, secondary colour (full strength in the opening) |
 | Caption, source, date | `<p class="small">` | 15px, secondary colour |
 
+Titles are Cinzel, in small capitals by the font's own design, so they are wider than they look: keep a card title
+short enough to hold to two lines in a narrow card (check 4.9). Words to read are Lato. A quotation is PT Serif italic.
 Five sizes, no more (check 5.2); there is no `--t-lead`. A bare `<h3>` is still the old 15px label: give a title
 `class="t3"`. Headings are plain statements, never questions, 8 words or fewer; no `<em>`, `<b>` or colour in one
 (check 2.10). Where a title breaks badly, join two words with `&nbsp;` ("with&nbsp;me, Aneal&nbsp;Birdi").
@@ -66,8 +93,8 @@ Five sizes, no more (check 5.2); there is no `--t-lead`. A bare `<h3>` is still 
 <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="#app">See what the app does</a></div>
 <a class="btn ghost" href="/programmes">See the programmes and prices</a>
 ```
-- `.btn` is the filled yellow button: ONE per screen (check 8.3 fails on two; the fixed bar already steps aside).
-  On a light tone it gets a thin amber edge by itself.
+- `.btn` is the filled blue button with a soft glow under it: ONE per screen (check 8.3 fails on two; the fixed bar
+  already steps aside). On a cream sheet it is navy by itself, and on a blue card it is cream.
 - `.btn ghost` is the outlined button (cream on dark, ink on light). `.link` is a bold underlined text link, 44px
   tall. `.tl` is a link inside a sentence.
 - A button's words never wrap (check 9.3). On a phone a `.row` puts the button full width and the link under it.
@@ -226,7 +253,7 @@ characters there (a price written by `data-price` counts), a title about 30. Lon
 ```
 The summary is not a heading, so it may be a question. It is the body size in bold, the size of its answer.
 
-**The closing section: `.close`** (a blue card on the pale sky; the page's last section. Leave out `is-blue` when the card holds the form to Aneal)
+**The closing section: `.close`** (a blue card on the night; the page's last section. Leave out `is-blue` when the card holds the form to Aneal)
 ```html
 <section class="close" data-z="5">
   <div class="in"><div class="card is-blue">

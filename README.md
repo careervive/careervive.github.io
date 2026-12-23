@@ -31,15 +31,23 @@ and has far less to read. What that means for anyone working on the site:
 - **The app leads.** Home says "The career app built by a coach". Coaching, single sessions and training with Aneal are
   there for anyone who wants a person, and the free CV score is the first step everywhere.
 - **One job and one main button to a page.** Before adding a section, take one away. Nothing is said twice on a page.
-- **The colours are his blues and one yellow** (Aneal, 23 December 2026: "I love the yellow tint ... but the old blue and
-  the colours felt more SaaS", then "where's all the images gone? And the dark blue"). A page opens on a photograph of the
-  City under his dark blue (`#17324F`), then it is white and pale sky, with one dark blue band over the Thames for the proof
-  and a card in the old blue (`#2D5380`) over the City to close on. Three cards side by side can be blue, white and night,
-  as Rise, Reposition and Build were on the site before, and "Vive" in the name is sky blue again.
+- **The look is the one the site wore before the rebuild** (Aneal, 23 December 2026, after seeing the rebuilt pages in a
+  dark blue with a yellow button: "I actually prefer the branding that I've got already on my existing ... website. I
+  don't think we should change it ... reshape the site to that branding with the lights, with the moving orb, with the
+  nice scroll ... I think that the new design in terms of the way it's laid out is better."). So the layout and the words
+  are the rebuilt site's, and the look is the earlier one: a page opens on a photograph of the City at night
+  (`#05080D`) with the flight lines over it, then cream sheets with round corners (`#F5F3EE`) take turns with the night,
+  with one band over a photograph for the proof and a card in his blue (`#2D5380`) to close on. Titles are Cinzel, words
+  are Lato, the main button is blue and there is no yellow. Three cards side by side are blue, white and night, as Rise,
+  Reposition and Build were, and "Vive" in the name is pale blue.
   `tools/PATTERNS.md` says which colour does which job and shows every piece a page is built from, with its markup. A page
   file only places those pieces: it never sets a colour or a text size.
-- **Nothing moves as you scroll.** The held scenes, the sliding strips and the dots are gone from the pages. Their old
-  styles are still in `assets/site.css`, unused, and can be taken out in a clean-up of their own.
+- **Four things move, as they did before the rebuild**: the flight lines and the four lights that travel along them in
+  every opening, the thread down the left edge that fills as you scroll, each block rising into place as it is reached,
+  and a light that runs once round a glass card. They are in `assets/site.js` and `assets/site.css` for every page at
+  once, and none of them moves for someone who has asked their device for less movement. The held scenes, the sliding
+  strips and the dots of the first rebuild are still gone from the pages. Their old styles are still in
+  `assets/site.css`, unused, and can be taken out in a clean-up of their own.
 - **Three offers are proposals** until Aneal says yes, each between its own markers so that it comes off in one piece:
   `proposal:cv-offer` on `/cv-score-introduction`, and `proposal:your-cv` and `proposal:single-session` on `/programmes`.
 
@@ -82,8 +90,8 @@ address it names in four places.
   packages and the three plans are sold in the app, whose own price list is the truth for them; read the top of
   `offers.js` before changing a price.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
-- **`img/`** holds the photographs. The yellow (`#F5B841`) is the one accent colour. It means two things only: this is
-  the action, and this is where you are.
+- **`img/`** holds the photographs. There is no accent colour apart from his blues: the main button is blue, and the
+  pale blue marks where you are.
 - **`tools/PATTERNS.md`** is the pattern sheet for the pages.
 
 ### What must not change without Aneal's yes

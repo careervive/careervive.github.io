@@ -7,7 +7,7 @@
 /* The opening, the reading column and the closing card share one column, so the title sits over the words */
 .ar-top{padding-bottom:var(--g4)}
 /* Its words stand in the middle of the page, so the dark blue of the opening reaches across to them */
-@media (min-width:861px){.open.ar-top::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 36%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .9) 56%,rgb(18 42 70 / .76) 76%,rgb(23 50 79 / .4) 100%)}}
+@media (min-width:861px){.open.ar-top::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .74) 0,rgb(5 8 13 / .5) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .95) 0,rgb(5 8 13 / .9) 56%,rgb(5 8 13 / .76) 76%,rgb(5 8 13 / .4) 100%)}}
 .ar-top>.in,.ar-sheet+.close>.in{max-width:712px}
 .ar-kick a{color:inherit;text-underline-offset:.2em}
 .ar-meta{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g2);align-items:center;font:var(--t-small);color:var(--muted)}
@@ -21,7 +21,7 @@
 .ar-sheet+.close{padding-top:0}
 .ar-col{max-width:680px;margin-inline:auto;display:flex;flex-direction:column;gap:var(--g3)}
 .ar-col p{font:var(--t-body);line-height:1.7;color:var(--fg);text-wrap:pretty;max-width:none}
-.ar-col p.ar-lead{font:var(--t-head);font-family:var(--body);line-height:1.45}
+.ar-col p.ar-lead{font:var(--t-head);font-family:var(--body);font-weight:400;line-height:1.45}
 .ar-col h2{font:var(--t-head);color:var(--fg);margin-top:var(--g3);max-width:none;text-wrap:balance}
 .ar-col a{color:var(--fg);font-weight:700;text-underline-offset:.2em}
 /* The article's figures are cards on the sheet */
@@ -40,7 +40,7 @@
    article carries the outlined one, so no screen shows two filled buttons. */
 .ar-cta{padding:var(--g3);display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center;justify-content:space-between}
 .ar-cta p{flex:1 1 280px}
-.ar-cta .cv-btn{font:var(--t-body);font-weight:700;background:var(--accent);color:var(--night);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
+.ar-cta .cv-btn{font:var(--t-body);font-weight:700;background:var(--btn);color:var(--on-btn);box-shadow:var(--glow);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
 .ar-cta .cv-btn:active{transform:scale(.97)}
 .ar-col p.ar-end{font:var(--t-title);line-height:1.2;margin-top:var(--g3);text-wrap:balance}
 .ar-by{display:flex;gap:var(--g2);align-items:center}

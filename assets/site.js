@@ -9,6 +9,11 @@
  * never "fx", so FX below is always false and the scroll scenes (pins, story, paths, drift, who, opening) do
  * nothing. They stay only until every page that still carries their markup has been rebuilt.
  *
+ * What does move is what moved on the site before (Aneal, 23 Dec 2026: "with the lights, with the moving orb, with
+ * the nice scroll, all the things that are in my current site I love"): the lights on the flight lines of an opening,
+ * the thread down the left edge, a light that runs once round a glass card, and blocks that rise into place as they
+ * are reached. The head sets "mv" on <html> only when the visitor has not asked for less movement (MV below).
+ *
  * What reaches the CRM, and when:
  *   - a count (POST /public/site-count: the page's entry key and one event name, nothing about the person) only
  *     when <meta name="cv-counts"> says "on";
@@ -22,6 +27,7 @@
   'use strict';
   const W = window, doc = document, html = doc.documentElement;
   const FX = html.classList.contains('fx');
+  const MV = html.classList.contains('mv');
   const PREVIEW = html.getAttribute('data-preview') === '1';
   const $ = (s, r = doc) => r.querySelector(s);
   const $$ = (s, r = doc) => [...r.querySelectorAll(s)];
@@ -391,10 +397,71 @@
     });
   }
 
-  W.CV = { $, $$, clamp, FX, PREVIEW, ENTRY, onFrame, req, through, pinned, near, pinHook, count, enquire, enquiriesOn, opening };
+  /* ---------- What moves, as on the site before: the lights, the thread, blocks that rise into place ---------- */
+  // The four flight lines across an opening: where each starts, its two handles and where it ends, on a sheet of 1440
+  // by 700, then how many seconds its light takes to cross and when it sets off. The lines are drawn to the opening's
+  // own size, so a light stays round on a phone. With less movement asked for the lines are there and no light is.
+  const LINES = [[-40, 600, 300, 540, 720, 190, 1480, 110, 9, 2.6], [-40, 650, 380, 630, 840, 310, 1480, 215, 12, 4], [-40, 545, 260, 450, 640, 95, 1480, 35, 10, 3.2], [-40, 690, 480, 700, 960, 440, 1480, 335, 14, 5.5]];
+  function lights() {
+    $$('main>.open').forEach(box => {
+      const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'flight'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); svg.setAttribute('preserveAspectRatio', 'none');
+      let size = '';
+      const draw = () => {
+        const w = box.clientWidth, h = box.clientHeight; if (!w || !h || size === w + ' ' + h) return;
+        size = w + ' ' + h; svg.setAttribute('viewBox', '0 0 ' + size);
+        const x = v => Math.round(v * w / 1440), y = v => Math.round(v * h / 700);
+        const ds = LINES.map(l => 'M' + x(l[0]) + ' ' + y(l[1]) + ' C ' + x(l[2]) + ' ' + y(l[3]) + ' ' + x(l[4]) + ' ' + y(l[5]) + ' ' + x(l[6]) + ' ' + y(l[7]));
+        svg.innerHTML = ds.map(d => '<path d="' + d + '"></path>').join('') + (MV ? ds.map((d, k) => '<circle r="3" opacity="0"><animateMotion dur="' + LINES[k][8] + 's" begin="' + LINES[k][9] + 's" repeatCount="indefinite" path="' + d + '"></animateMotion><set attributeName="opacity" to="1" begin="' + LINES[k][9] + 's" fill="freeze"></set></circle>').join('') : '');
+      };
+      draw(); box.insertBefore(svg, $('.in', box));
+      let wait = 0; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(draw, 200); });
+    });
+  }
+
+  // The thread: a hairline down the left edge that fills as the page is read, with a small light at its end.
+  function thread() {
+    const t = doc.createElement('div'); t.className = 'thread'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><b></b>'; doc.body.appendChild(t);
+    onFrame(() => { const m = html.scrollHeight - innerHeight; t.style.setProperty('--p', (m > 0 ? clamp(scrollY / m) * 100 : 0).toFixed(2) + '%'); });
+  }
+
+  // Blocks rise into place as they are reached, and a light runs once round a glass card. Only blocks that are still
+  // below the screen when the page opens are held back, and each is let go for good once it has arrived, so nothing
+  // is ever kept from someone who jumps to it, tabs to it or prints the page.
+  function reveal() {
+    if (!MV || !('IntersectionObserver' in W)) return;
+    const WHOLE = '.card,.rev,.door,.paper,.shot,.film,.enq,.start,.person>img,form,details,blockquote,figure,table,p,h2,h3,li>a,a.rw';
+    const SKIP = 'script,style,template,picture,svg,[hidden],.sr,.hp';
+    const vh = innerHeight, held = [];
+    const inRow = el => { if (!/grid|flex/.test(getComputedStyle(el).display)) return 0; const k = [...el.children].filter(c => c.getBoundingClientRect().height > 1); if (k.length < 2) return 0; const top = k[0].getBoundingClientRect().top; return k.filter(c => Math.abs(c.getBoundingClientRect().top - top) < 4).length; };
+    const walk = (el, depth) => {
+      const cols = depth < 4 ? inRow(el) : 0;
+      [...el.children].forEach((c, k) => {
+        if (c.matches(SKIP)) return;
+        const r = c.getBoundingClientRect(); if (r.height < 2 || r.width < 2) return;
+        if (depth < 4 && c.children.length && !c.matches(WHOLE) && (r.height > vh * .6 || inRow(c) > 1)) { walk(c, depth + 1); return; }
+        if (r.top > vh * .94) { if (cols > 1) c.style.setProperty('--i', String(Math.min(2, k % cols))); held.push(c); }
+      });
+    };
+    $$('main>[data-z]').forEach((sec, n) => { if (n || !sec.classList.contains('open')) walk($('.in', sec) || sec, 0); });
+    const letGo = el => { el.classList.remove('rz', 'up'); el.style.removeProperty('--i'); };
+    const show = el => { if (!el.classList.contains('rz') || el.classList.contains('up')) return; el.classList.add('up'); setTimeout(() => letGo(el), 1200); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .06 || e.boundingClientRect.height > innerHeight)) { io.unobserve(e.target); show(e.target); } }), { rootMargin: '0px 0px -4% 0px', threshold: [0, .06] });
+    held.forEach(el => { el.classList.add('rz'); io.observe(el); });
+    doc.addEventListener('focusin', e => { for (let n = e.target; n && n.nodeType === 1; n = n.parentElement) if (n.classList.contains('rz')) { io.unobserve(n); show(n); } });
+    addEventListener('beforeprint', () => held.forEach(letGo));
+    // The light round a glass card: cards that stand on the night, outside an opening.
+    const lit = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lit.unobserve(e.target); e.target.classList.add('lit'); } }), { threshold: .35 });
+    $$('main>[data-z]:not(.open) :is(.card,.rev,.door,.start,.enq)').forEach(c => {
+      if (c.closest('.is-blue,.is-white,.is-night,.paper,[hidden]') || getComputedStyle(c).colorScheme !== 'dark') return;
+      c.classList.add('sw'); lit.observe(c);
+    });
+  }
+
+  W.CV = { $, $$, clamp, FX, MV, PREVIEW, ENTRY, onFrame, req, through, pinned, near, pinHook, count, enquire, enquiriesOn, opening };
 
   doc.addEventListener('DOMContentLoaded', () => {
-    header(); fixedBar(); pins(); story(); paths(); drift(); who(); start(); forms(); films();
+    header(); fixedBar(); pins(); story(); paths(); drift(); who(); start(); forms(); films(); lights(); thread(); reveal();
     if (W.CV_OFFERS && W.CV_OFFERS.fill) W.CV_OFFERS.fill(doc);
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
     req(); count('view');
