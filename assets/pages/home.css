@@ -5,18 +5,20 @@
 /* ---- The opening ---- */
 /* Small words on the night are full strength, never the dim caption colour */
 #top .byline span,#top .small,#top .open-pic figcaption{color:var(--fg)}
-/* The app itself beside the words: the whole screen, uncropped, in its card */
-#top .open-pic img{aspect-ratio:788/924}
+/* The app itself beside the words: its chat box, headed "Speak to Aneal", whole and uncropped, in its card */
+#top .open-pic picture{display:block}
+#top .open-pic img{aspect-ratio:760/1404;border-radius:16px}
 #top .open-pic figcaption{margin:0;padding:var(--g1) var(--g1) 4px;text-wrap:pretty}
-/* On a laptop the picture is 400px wide at the right edge, so the whole of it and its caption fit a 768px-tall screen */
-@media (min-width:861px){#top .open-pic{max-width:400px;justify-self:end}}
+/* The chat box is as tall as a phone's screen, so on a laptop its width follows the height of the window: the whole
+   of it and its caption fit the first screen, from 297px wide on a 720px-tall window to 400px on a tall one */
+@media (min-width:861px){#top .open-pic{max-width:clamp(290px,calc((100svh - 200px)*.5414 + 16px),400px);justify-self:end}}
 @media (max-width:860px){
   /* On a phone the picture follows the small line, so its top shows at the foot of the first screen */
   #top .open-in{gap:var(--g3)}
   #top .open-pic{display:block;max-width:400px}
-  /* A phone leaves out the first bubble of the same picture: one question from the Coach, and the answer being
-     typed. It is the same file, so nothing is loaded twice; a laptop shows the whole screen. */
-  #top .open-pic img{aspect-ratio:788/814;object-position:50% 100%}
+  /* A phone is given the shorter cut of the same chat box (coach-aneal-top.webp): his name and picture, the line
+     under them and the conversation, without the orb and the answer box below. Each screen loads one file. */
+  #top .open-pic img{aspect-ratio:760/842}
 }
 /* On a tablet held upright the picture stands beside the words */
 @media (min-width:700px) and (max-width:860px){#top .open-in{grid-template-columns:minmax(0,1fr) 300px;align-items:center}}

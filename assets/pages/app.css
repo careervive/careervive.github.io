@@ -13,10 +13,10 @@
 #top .shot figcaption{color:var(--fg)}
 @media (max-width:480px){.now{flex:1 1 100%;justify-content:center}#top .open-t>.link{align-self:center}}
 
-/* What the app is: his words, and the Coach as it looks. It shows the lower part of the picture (as the home page
-   does on a phone): one question from the Coach, and the answer being typed. */
+/* What the app is: his words, and its chat box as it looks, headed "Speak to Aneal": his name and picture, the line
+   under them and two of his questions (the shorter cut of the chat box, as the home page shows on a phone). */
 #what .shot{width:100%;max-width:400px;justify-self:end}
-#what .shot>img{aspect-ratio:788/802;object-fit:cover;object-position:50% 100%}
+#what .shot>img{aspect-ratio:760/934}
 @media (max-width:860px){#what .shot{justify-self:start}}
 
 /* The four steps, the last two with a small example under them: a number beside a title and one line, as the shared numbered

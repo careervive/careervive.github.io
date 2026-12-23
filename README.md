@@ -35,7 +35,8 @@ and has far less to read. What that means for anyone working on the site:
   who wants a person. Write "the Job Search OS" in a sentence and "Job Search OS" as a label. In a heading keep the
   three words on one line (`Job&nbsp;Search&nbsp;OS`), and in a sentence keep "OS" with "Search" (`Job Search&nbsp;OS`).
   The Coach is the guided conversation inside it: in his words, it helps extract your full potential, so that you can
-  represent it in the market.
+  represent it in the market. Its chat box is headed "Speak to Aneal", and the site sells the Coach as his mirror (see
+  "The Coach is sold as his mirror").
 - **One job and one main button to a page.** Before adding a section, take one away. Nothing is said twice on a page.
 - **The look is the one the site wore before the rebuild** (Aneal, 23 December 2026, after seeing the rebuilt pages in a
   dark blue with a yellow button: "I actually prefer the branding that I've got already on my existing ... website. I
@@ -107,7 +108,8 @@ address it names in four places.
   `offers.js` before changing a price.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
 - **`img/`** holds the photographs. `img/og.jpg` is the picture shown when a page is shared (1200 by 630): the City at
-  night, the name, "Career coaching and the Job Search OS", the home page's headline and the tagline. The colours are in
+  night, the name, "Career coaching and the Job Search OS", the home page's headline, the tagline and a small example
+  of the chat, headed "Speak to Aneal" (see "The Coach is sold as his mirror"). The colours are in
   `assets/site.css` alone: his blues, the yellow accent, and pink and deep red for two of the paths (see above).
 - **`tools/PATTERNS.md`** is the pattern sheet for the pages.
 
@@ -188,6 +190,43 @@ solve" is six situations in a visitor's words, each a card that leads to the ser
 the Job Search OS, coaching, and the three paths in their own colours. `404.html` shows the same six cards under "Find
 where to start". The words a visitor reads fell from 746 to about 530 on the home page (its opening from 138 to 58).
 Every new line is a draft until Aneal says yes.
+
+## The Coach is sold as his mirror (23 December 2026)
+
+Aneal, 23 December 2026: "Read the other chat in the coach, it's Aneal, me, mirror image. That's how we sell it.", and
+"the questions asked on our marketing needs to be a bit more profound and a bit more unique... not just can we add
+metics". The other chat is the one in which the app's own chat box was changed: since 22 December 2026 it is headed
+"Speak to Aneal", with his drawn picture, his name over each reply and one line under the heading, "Aneal built this
+conversation to mirror him. His questions draw out your higher potential." His words for it there: "more like Aneal has
+built this conversatin to reflect him like a mirror, giving you access to the best process and questonsto exctract your
+higher potential that will land best in the market".
+
+- **The words.** Where the site says what the Coach is, it says his sentence, in the first person: "I built this
+  conversation to reflect me like a mirror, giving you access to the best process and questions to extract your higher
+  potential that will land best in the market." (`/job-search-os`, "What the Job Search OS is"). The home page's line
+  under the chat is "An example. I built this conversation, with AI, to reflect me like a mirror.", and `/cv-score`
+  answers "Who is the Coach?" the same way. In a sentence the name is still "the Coach", as it is in the app everywhere
+  outside its chat box; "Speak to Aneal" is the name of its chat. A page that shows the chat says once that it is built
+  with AI (rule 6 of "Fewer words, and what we solve first"), because the picture carries his name and his face.
+- **The pictures of the chat** are the app's own chat box, photographed from the app as it stands on its `main`, with an
+  invented client: `img/coach-aneal.webp` (the whole chat box, 760 by 1404: the home page's opening on a laptop),
+  `img/coach-aneal-top.webp` (the same picture ending after the conversation, 760 by 842: a phone and a tablet) and
+  `img/coach-aneal-next.webp` (760 by 934: `/job-search-os`). When the app's chat box changes, take them again from the
+  app. Never draw one.
+- **The questions shown** are questions the Coach asks, each a line Aneal approved in the app, word for word: "Was
+  there a moment when it nearly didn't happen, and what was behind that?", "Why did this one matter to you?", "Looking
+  back across all the roles we've talked about, what did you love most, and what would you have changed?" and "What
+  have you taken from those roles that you'd want to bring into your next one?". Show questions like these: never one
+  the Coach does not ask, never a draft line of the app's, and never the question about adding numbers as the example.
+  The client's answers are examples written for an invented person, and the line under each picture says "example".
+- **The picture shown when a page is shared** (`img/og.jpg`) and **the picture on the film on `/cv-score`**
+  (`img/film-cv.webp`) show the same chat, with "Why did this one matter to you?". Both showed the question about
+  numbers until 23 December 2026.
+- **The film of the app** shows the same chat box. Its scene with the Coach (0:18 to 0:29) was filmed again on 23
+  December 2026 from the app as it stands: "Speak to Aneal", "Why did this one matter to you?", her answer, the STORY
+  read back ("Have I got that right, and is there anything you'd change?"), and the STORY saved. Its two lines on
+  screen there are "Then you speak to Aneal." and "Aneal built this conversation to mirror him."; every other second of
+  the film is as it was.
 
 ## The films, and the two ways to start (22 December 2026)
 

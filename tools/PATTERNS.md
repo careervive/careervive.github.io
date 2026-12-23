@@ -354,7 +354,9 @@ another page links to (`tools/check.mjs` fails on a link that points nowhere, an
 
 **Pictures** carry their real `width` and `height` (the City pictures are 1600 by 900, except `cv-coach.jpg` and
 `cv-teach.jpg`, which are 1600 by 1075; check with `file img/<name>`), `loading="lazy"` unless they are in the
-opening, and an empty `alt` when they are only atmosphere.
+opening, and an empty `alt` when they are only atmosphere. The pictures of the app's chat (`img/coach-aneal*.webp`,
+760 wide) are the app's own chat box, photographed: the README says how they are kept true ("The Coach is sold as his
+mirror").
 
 **The shared blocks** are edited in `partials/`, then copied into every page by `node tools/shell.mjs`.
 `node tools/shell.mjs --check` only reports.
