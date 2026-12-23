@@ -103,7 +103,7 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
 .nav{display:flex;align-items:center;gap:4px;margin-left:auto}
 .nav>a,.nav summary,.hd-sign{font:var(--t-label);color:var(--cream);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .nav>a:hover,.nav summary:hover,.hd-sign:hover{background:rgb(245 243 238 / .08)}
-.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+.nav a[aria-current="page"]:not(:has(>b)),.nav a[aria-current="page"]>b{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
 .hd summary{list-style:none}
 .hd summary::-webkit-details-marker{display:none}
 .nav summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:8px;transition:transform .15s ease-out}
@@ -589,9 +589,9 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
    The play button is cream, never the accent: on a card the main button stays the only yellow shape. */
 .film{margin:0;display:flex;flex-direction:column;gap:var(--g1);min-width:0}
 .film-box{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--raised)}
-.film video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:var(--night)}
+.film video{position:absolute;inset:0;width:100%;height:calc(100% + 1px);display:block;object-fit:cover;background:var(--night)}
 .film video:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.film-play{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:24px;padding:0;margin:0;background:rgb(11 21 34 / .14);color:var(--night);cursor:pointer;display:grid;place-items:center}
+.film-play{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:24px;padding:0;margin:0;background:rgb(11 21 34 / .04);color:var(--night);cursor:pointer;display:grid;place-items:center}
 .film-play span{width:72px;height:72px;border-radius:50%;background:var(--cream);border:2px solid var(--night);display:grid;place-items:center;transition:transform .15s ease-out}
 .film-play:active span{transform:scale(.97)}
 .film-play:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
@@ -633,7 +633,7 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
 .nsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g3);counter-reset:n}
 .nsteps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nsteps>li{counter-increment:n;display:flex;flex-direction:column;gap:var(--g1);padding-top:var(--g2);border-top:1px solid var(--line)}
-.nsteps>li::before{content:counter(n);font:var(--t-label);width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;margin-bottom:var(--g1);font-variant-numeric:lining-nums}
+.nsteps>li::before{content:counter(n);font:var(--t-label);width:32px;height:32px;border-radius:50%;background:var(--fg);color:var(--inv);display:flex;align-items:center;justify-content:center;margin-bottom:var(--g1);font-variant-numeric:lining-nums}
 .nsteps h3{font:var(--t-head)}
 
 /* Three whole reviews, standing still */

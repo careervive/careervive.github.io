@@ -22,3 +22,5 @@ main>section.open .lead.pathline{font:var(--t-head);font-family:var(--body);line
 .close .enq{border:0;border-radius:0;padding:0;max-width:none;align-self:stretch}
 /* On the narrowest phones the main button's words need the card's full width */
 @media (max-width:380px){.close .card{padding-inline:var(--g2)}.close .btn{padding-inline:var(--g1)}}
+/* The closing card: its button fills the card on a phone, as on every other page */
+.close .row{align-self:stretch}

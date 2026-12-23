@@ -4,7 +4,7 @@
 
 ## Key facts
 
-- The app, Job Search OS, is at app.careervive.io. You talk your career through with the Coach, choose your direction, have your CV written from your own stories, search for jobs across multiple job sites, agencies and employers' own pages, and write cover letters and application answers from your own evidence. The Coach is built on AI and on how Aneal coaches. Aneal checks every CV himself before it reaches the person who bought it.
+- The CareerVive app is at app.careervive.io. You talk your career through with the Coach, choose your direction, have your CV written from your own stories, search for jobs across multiple job sites, agencies and employers' own pages, and write cover letters and application answers from your own evidence. The Coach is built on AI and on how Aneal coaches. Aneal checks every CV himself before it reaches the person who bought it.
 - Free CV score: the first step. A score out of 100 for today's job market and the future one, across Clarity, Positioning, Future desirability and Strategy, with the three changes to make first. One per person.
 - Four ways to work with CareerVive: the app, coaching with Aneal for one month or three, single one-to-one sessions, and training in leadership and AI.
 - Coaching paths: Rise (go higher where you already are), Reposition (change direction without starting over), Build (turn what you know into something that earns).
@@ -18,7 +18,7 @@
 
 - [Home](https://www.careervive.io/): what CareerVive is, and where to start
 - [Free CV score](https://www.careervive.io/cv-score): send a CV and get a score out of 100, or have your CV written for the job you want
-- [Job Search OS](https://www.careervive.io/job-search-os): the app, what it does and its prices
+- [The CareerVive app](https://www.careervive.io/job-search-os): what it does and its prices
 - [Programmes](https://www.careervive.io/programmes): every programme and its price, or build your own around your budget
 - [Coaching](https://www.careervive.io/coaching): working with Aneal for one month or three
 - [Rise](https://www.careervive.io/rise): coaching for a more senior role in your field

@@ -19,7 +19,6 @@
 }
 @media (max-width:860px){
   .ways>.in{gap:var(--g2)}
-  .ways .trust li+li{display:none}
   .who{gap:12px}
   .who img{width:48px;height:48px}
   /* the two buttons stand side by side, so they are one height */
@@ -41,10 +40,6 @@
 .shot .film figcaption{padding:0 var(--g1) var(--g1)}
 /* The button with its price and the date line, beside the film on a laptop and under it on a phone */
 .buy small,.close .row small{font:var(--t-small);color:var(--muted)}
-/* The example CV: on a laptop each old line stands beside its new one, across the column */
-@media (min-width:861px){
-  #written .paper li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g3);align-items:baseline}
-}
 /* On a phone the date line sits centred straight under its button */
 @media (max-width:480px){
   .buy .row,.close .row{row-gap:var(--g1)}
@@ -133,13 +128,8 @@
 .also{border-top:1px solid var(--line)}
 .also li{padding-block:12px;border-bottom:1px solid var(--line)}
 
-/* ---------- /cv-score: Aneal's line, large, one sentence to a line. It follows the reviews on the same ground ---------- */
-.said{padding-top:0}
-.said .note{max-width:none;gap:var(--g3)}
-.said .note blockquote p{font:var(--t-title);max-width:none}
-.said .note blockquote span,.thanks h1 span{display:block}
-.said .note img{width:64px;height:64px}
-@media (max-width:640px){.said .note{flex-direction:column;gap:var(--g2)}}
+/* ---------- The title of the page after sending a CV: one sentence to a line ---------- */
+.thanks h1 span{display:block}
 
 /* ---------- The bar on a phone: the same two ways as the two cards at the top ---------- */
 .bar .btn{flex:1 1 0;min-width:0;padding-inline:var(--g1)}

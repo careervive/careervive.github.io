@@ -26,10 +26,6 @@ html:not(.js) .ways,html:not(.js) #waySets{display:none}
 .single{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--g2) var(--g4)}
 .single>div{display:flex;flex-direction:column;gap:var(--g1)}
 .after{max-width:720px}
-/* Your CV on its own, and the three paths: words with their links, one under the other on a phone */
-.alone{gap:0 var(--g2)}
-.alone b{font:var(--t-label)}
-.alone small{font:var(--t-small)}
 /* Once a programme is chosen the cards are put away, and the space they stood in goes with them */
 #waySets:has(>#sets[hidden]){display:none}
 
