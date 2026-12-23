@@ -22,8 +22,9 @@
  *   The two ways to start (/cv-score), as the page has stood since 23 December 2026
  *   - the page does not open on two cards side by side: the free score, with the outlined button to the form, and
  *     the written CV, with the price file's price and the one filled button to the app's CV page;
- *   - under them the written CV does not come first, with the film and its button, and then, after "or", the free
- *     score with the form in it (#send);
+ *   - under them the written CV does not come first, with its button, and then, after "or", the free score with the
+ *     form in it, and the film of the app further down (23 December 2026: test readers who came for the free score
+ *     lost interest at a film above the form, so it moved below; it used to stand beside the £99 button);
  *   - a button's address or a price is not the price file's, or the date rule is not kept: the lower price with the
  *     one line beside it before the instant it ends, the regular price and no line from then on;
  *   - a "free CV score" button from elsewhere (/cv-score#score) does not land on the top of the page, where both ways
@@ -152,14 +153,14 @@ const O = box.CV_OFFERS, END = Date.parse(O.ends), item = O.items['your-cv'];
   const shape = await page.evaluate(() => {
     const top = document.getElementById('top'), doors = top ? [...top.querySelectorAll('.doors > .door')] : [], all = [...document.querySelectorAll('main *')], at = e => (e ? all.indexOf(e) : -1);
     const btn = d => d && d.querySelector('a.btn'), href = b => (b ? b.getAttribute('href') : null), filled = b => !!b && !b.classList.contains('ghost');
-    const written = document.getElementById('written'), send = document.getElementById('send'), card = document.getElementById('cvs-card'), or = document.querySelector('.fk-or'), film = written && written.querySelector('.film video'), buy = written && written.querySelector('a.btn');
-    return { doors: doors.length, left: [href(btn(doors[0])), filled(btn(doors[0]))], right: [href(btn(doors[1])), filled(btn(doors[1]))], priceIn: doors.map(d => d.querySelectorAll('[data-price="your-cv"]').length),
-      filledAtTop: top ? [...top.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost)')].length : -1, film: !!film, buy: [href(buy), filled(buy)], or: or && or.textContent.trim(),
+    const written = document.getElementById('written'), send = document.getElementById('send'), card = document.getElementById('cvs-card'), or = document.querySelector('.fk-or'), film = document.querySelector('main .film video'), buy = written && written.querySelector('a.btn');
+    return { film: !!film && at(film) > at(send), doors: doors.length, left: [href(btn(doors[0])), filled(btn(doors[0]))], right: [href(btn(doors[1])), filled(btn(doors[1]))], priceIn: doors.map(d => d.querySelectorAll('[data-price="your-cv"]').length),
+      filledAtTop: top ? [...top.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost)')].length : -1, buy: [href(buy), filled(buy)], or: or && or.textContent.trim(),
       order: !!(written && or && send && card) && at(top) < at(written) && at(written) < at(or) && at(or) < at(send) && send.contains(card), forms: document.querySelectorAll('#cvs-card').length, h1: document.querySelectorAll('h1').length,
       main: !!top && top.hasAttribute('data-main'), formMain: !!(send && send.closest('[data-main]')) };
   });
   same([shape.doors, shape.left, shape.right, shape.priceIn, shape.filledAtTop], [2, ['#send', false], [item.url, true], [0, 1], 1], 'the page opens on two cards: the free score with an outlined button to the form, then the written CV with its price and the one filled button, to the app\'s CV page');
-  same([shape.film, shape.buy, shape.or, shape.order, shape.forms, shape.h1], [true, [item.url, true], 'or', true, 1, 1], 'under them the written CV comes first, with the film and its button, then "or", then the free score with the form in it (#send)');
+  same([shape.film, shape.buy, shape.or, shape.order, shape.forms, shape.h1], [true, [item.url, true], 'or', true, 1, 1], 'under them the written CV comes first, with its button, then "or", then the free score with the form in it (#send), and the film of the app further down');
   ok(shape.main && shape.formMain, 'the fixed bar keeps out of the way while the two cards, or the form, are on screen');
   const inPage = await page.evaluate(() => [...document.querySelectorAll('main a[href^="#"], #bar a[href^="#"]')].filter(a => /CV scored|free score|Send my CV/i.test(a.textContent)).map(a => a.getAttribute('href')));
   ok(inPage.length >= 3 && inPage.every(h => h === '#send'), 'every button on the page that means the form points at #send', inPage.join(' '));

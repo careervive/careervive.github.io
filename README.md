@@ -162,7 +162,8 @@ customer chooses their path on the first screen:
    coaching begins. The page says the Vision Call is by invitation ("If it's a fit, I'll invite you to a Vision Call"),
    as the rest of the site does.
 2. **Your CV, written for the job you want.** The button goes to the app's CV page, with the price from
-   `assets/offers.js`. How the CV is written, the film of the app and a before-and-after example are straight below.
+   `assets/offers.js`. How the CV is written, with a before-and-after example, is straight below. The film of the app is further down: it stood beside the
+   £99 button until the test readers of 23 December 2026 lost interest at a film above the form.
 
 The bar at the foot of a phone carries the same two buttons.
 
