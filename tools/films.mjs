@@ -19,15 +19,17 @@
  *     this browser can play the format, the film does not start;
  *   - with scripts off the film has no controls of its own.
  *
- *   The two ways to start (/cv-score)
- *   - the page does not open on two ways, the first with the film and the button to the app's CV page, the second
- *     with the form;
- *   - the button's address or price is not the price file's, or the date rule is not kept on the page: the lower
- *     price with the one line beside it before the instant it ends, the regular price and no line from then on;
+ *   The two ways to start (/cv-score), as the page has stood since 23 December 2026
+ *   - the page does not open on two cards side by side: the free score, with the outlined button to the form, and
+ *     the written CV, with the price file's price and the one filled button to the app's CV page;
+ *   - under them the written CV does not come first, with the film and its button, and then, after "or", the free
+ *     score with the form in it (#send);
+ *   - a button's address or a price is not the price file's, or the date rule is not kept: the lower price with the
+ *     one line beside it before the instant it ends, the regular price and no line from then on;
  *   - a "free CV score" button from elsewhere (/cv-score#score) does not land on the top of the page, where both ways
  *     can be seen; or a button on this page that means the form does not bring the form on to the screen;
- *   - on a 360 by 640 phone the first way's button is not whole on the first screen, or on a laptop the first
- *     screen does not hold both that button and the "Add your CV" box.
+ *   - on a phone (390 by 844, and 360 by 640) or a laptop (1280 by 720) either card's button is not whole on the
+ *     first screen.
  *
  * It needs Playwright and its Chromium. Nothing is sent anywhere: every address but this machine's is refused.
  */
@@ -50,6 +52,7 @@ const FILMS = [
   { page: 'index.html', url: '/', film: 'careervive-app-film', poster: '/img/film-app.webp' },          // the app's film since 23 Dec 2026: the home page leads with the app
   { page: 'job-search-os.html', url: '/job-search-os', film: 'careervive-app-film', poster: '/img/film-app.webp' },
   { page: 'cv-score.html', url: '/cv-score', film: 'careervive-app-film', poster: '/img/film-cv.webp' },
+  { page: 'about.html', url: '/about', film: 'careervive-story-film', poster: '/img/film-story.webp' },  // the film with the drawn Aneal moved here from the home page on 23 Dec 2026
 ];
 const PHONE_MOST = 10 * 1024 * 1024, LAPTOP_MOST = 16 * 1024 * 1024, POSTER_MOST = 200 * 1024;
 
@@ -147,16 +150,18 @@ const O = box.CV_OFFERS, END = Date.parse(O.ends), item = O.items['your-cv'];
   const { ctx, page, errors } = await open('/cv-score', 1280, 720);
   await page.waitForTimeout(500);
   const shape = await page.evaluate(() => {
-    const ways = [...document.querySelectorAll('#top .fork > .fk')], buy = ways[0] && ways[0].querySelector('a.btn');
-    return { ways: ways.length, or: (document.querySelector('#top .fork > .fk-or') || {}).textContent, firstHasFilm: !!(ways[0] && ways[0].querySelector('.film video')), firstHasForm: !!(ways[0] && ways[0].querySelector('#cvs-card')),
-      secondHasForm: !!(ways[1] && ways[1].querySelector('#cvs-card')), secondId: ways[1] && ways[1].id, buyHref: buy && buy.getAttribute('href'), buyFilled: !!buy && !buy.classList.contains('ghost'),
-      filled: [...document.querySelectorAll('#top a.btn:not(.ghost),#top button.btn:not(.ghost)')].length, h1: document.querySelectorAll('h1').length, main: document.getElementById('top').hasAttribute('data-main') };
+    const top = document.getElementById('top'), doors = top ? [...top.querySelectorAll('.doors > .door')] : [], all = [...document.querySelectorAll('main *')], at = e => (e ? all.indexOf(e) : -1);
+    const btn = d => d && d.querySelector('a.btn'), href = b => (b ? b.getAttribute('href') : null), filled = b => !!b && !b.classList.contains('ghost');
+    const written = document.getElementById('written'), send = document.getElementById('send'), card = document.getElementById('cvs-card'), or = document.querySelector('.fk-or'), film = written && written.querySelector('.film video'), buy = written && written.querySelector('a.btn');
+    return { doors: doors.length, left: [href(btn(doors[0])), filled(btn(doors[0]))], right: [href(btn(doors[1])), filled(btn(doors[1]))], priceIn: doors.map(d => d.querySelectorAll('[data-price="your-cv"]').length),
+      filledAtTop: top ? [...top.querySelectorAll('a.btn:not(.ghost),button.btn:not(.ghost)')].length : -1, film: !!film, buy: [href(buy), filled(buy)], or: or && or.textContent.trim(),
+      order: !!(written && or && send && card) && at(top) < at(written) && at(written) < at(or) && at(or) < at(send) && send.contains(card), forms: document.querySelectorAll('#cvs-card').length, h1: document.querySelectorAll('h1').length,
+      main: !!top && top.hasAttribute('data-main'), formMain: !!(send && send.closest('[data-main]')) };
   });
-  same([shape.ways, shape.or, shape.firstHasFilm, shape.firstHasForm, shape.secondHasForm, shape.secondId], [2, 'or', true, false, true, 'send'], 'the page opens on two ways with "or" between them: the film in the first, the form in the second, which is #send');
-  same([shape.buyHref, shape.buyFilled, shape.filled], [item.url, true, 1], 'the first way\'s button goes to the app\'s CV page, and is the one filled button at the top of the page');
-  ok(shape.main, 'the fixed bar keeps out of the way while the two ways are on screen');
-  ok(await onScreen(page, '#top .fk a.btn') && await onScreen(page, '#cvs-drop'), 'on a laptop (1280 by 720) the first screen holds both the first way\'s button and the "Add your CV" box');
-  const inPage = await page.evaluate(() => [...document.querySelectorAll('main a[href^="#"], #bar a[href^="#"]')].filter(a => /CV scored|free score/i.test(a.textContent)).map(a => a.getAttribute('href')));
+  same([shape.doors, shape.left, shape.right, shape.priceIn, shape.filledAtTop], [2, ['#send', false], [item.url, true], [0, 1], 1], 'the page opens on two cards: the free score with an outlined button to the form, then the written CV with its price and the one filled button, to the app\'s CV page');
+  same([shape.film, shape.buy, shape.or, shape.order, shape.forms, shape.h1], [true, [item.url, true], 'or', true, 1, 1], 'under them the written CV comes first, with the film and its button, then "or", then the free score with the form in it (#send)');
+  ok(shape.main && shape.formMain, 'the fixed bar keeps out of the way while the two cards, or the form, are on screen');
+  const inPage = await page.evaluate(() => [...document.querySelectorAll('main a[href^="#"], #bar a[href^="#"]')].filter(a => /CV scored|free score|Send my CV/i.test(a.textContent)).map(a => a.getAttribute('href')));
   ok(inPage.length >= 3 && inPage.every(h => h === '#send'), 'every button on the page that means the form points at #send', inPage.join(' '));
   same(errors, [], 'the CV score page logs no error');
   await ctx.close();
@@ -164,19 +169,20 @@ const O = box.CV_OFFERS, END = Date.parse(O.ends), item = O.items['your-cv'];
 for (const [when, want, line] of [[new Date(END - 1000).toISOString(), item.gbp.lower, true], [new Date(END).toISOString(), item.gbp.regular, false]]) {
   const { ctx, page } = await open('/cv-score?cvnow=' + encodeURIComponent(when), 1280, 720);
   await page.waitForTimeout(400);
-  const got = await page.evaluate(() => { const w = document.querySelector('#top .fk'), r = w.querySelector('[data-rise]'); return [w.querySelector('a.btn').textContent.replace(/\s+/g, ' ').trim(), r.hidden, r.textContent]; });
-  same(got, ['Get your CV done for ' + O.fmt(want), !line, line ? O.rise('your-cv', when) : ''], (line ? 'a second before the lower price ends' : 'from the instant the lower price ends') + ', the button and the line beside it are the price file\'s');
+  const got = await page.evaluate(() => { const seen = (box) => { const r = box && box.querySelector('[data-rise="your-cv"]'), p = box && box.querySelector('[data-price="your-cv"]'); return [p && p.textContent, r && r.hidden, r && r.textContent]; }; const b = document.querySelector('#written a.btn');
+    return [seen(document.querySelectorAll('#top .door')[1]), seen(document.querySelector('#written .buy')), b && b.textContent.replace(/\s+/g, ' ').trim()]; });
+  const each = [O.fmt(want), !line, line ? O.rise('your-cv', when) : ''];
+  same(got, [each, each, 'Get your CV done for ' + O.fmt(want)], (line ? 'a second before the lower price ends' : 'from the instant the lower price ends') + ', the price on the card, the price on the button and the line beside each are the price file\'s');
   await ctx.close();
 }
-for (const [w, h] of [[1280, 720], [360, 640]]) {
+for (const [w, h] of [[1280, 720], [390, 844], [360, 640]]) {
   const { ctx, page } = await open('/cv-score#score', w, h);
   await page.waitForTimeout(900);
   same(await page.evaluate(() => Math.round(scrollY)), 0, 'a "free CV score" button from elsewhere lands on the top of the page, where both ways can be seen (' + w + ' wide)');
-  ok(await onScreen(page, '#top .fk a.btn'), 'the first way\'s button is whole on the first screen (' + w + ' by ' + h + ')');
-  ok(await onScreen(page, '.fk-h .lead a[href="#send"]'), 'the first screen names the second way, with a link to it (' + w + ' by ' + h + ')');
-  await page.click('.fk-h .lead a[href="#send"]');
-  const there = await page.waitForFunction(() => { const r = document.getElementById('cvs-drop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, null, { timeout: 4000 }).then(() => true, () => false);
-  ok(there, 'that link brings the "Add your CV" box on to the screen (' + w + ' by ' + h + ')');
+  ok(await onScreen(page, '#top .door:nth-child(1) a.btn') && await onScreen(page, '#top .door:nth-child(2) a.btn'), 'both cards\' buttons are whole on the first screen (' + w + ' by ' + h + ')');
+  await page.click('#top .door:nth-child(1) a.btn');
+  const there = await page.waitForFunction(() => { const e = document.getElementById('cvs-drop'); if (!e) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, null, { timeout: 4000 }).then(() => true, () => false);
+  ok(there, 'the free score\'s button brings the "Add your CV" box on to the screen (' + w + ' by ' + h + ')');
   await ctx.close();
 }
 

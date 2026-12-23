@@ -4,8 +4,6 @@
 #top .open-bg{object-position:50% 62%}
 /* The page title on a laptop: wide enough for its two lines ("Career coaching" and "with me, Aneal Birdi") */
 @media (min-width:1100px){#top h1{width:37.5rem;max-width:none}}
-/* Between a tablet and a laptop the words get a little more of the width, so the title holds to three lines */
-@media (min-width:861px) and (max-width:1099px){#top .open-t{max-width:min(560px,56%)}}
 /* The three paths: one column until three cards have room for their titles on two lines */
 @media (min-width:861px) and (max-width:1023px){#paths .cols3{grid-template-columns:minmax(0,1fr)}}
 /* How you start: the sentence above the button reads as one column */
@@ -13,5 +11,3 @@
 /* The two smaller ways to start stand under the enquiry, apart from it */
 .smaller{border-top:1px solid var(--line);padding-top:var(--g4)}
 @media (max-width:860px){.smaller{padding-top:var(--g3)}}
-/* The enquiry form, for when it is switched on: its rows stand apart (a hidden form stays hidden) */
-#talk .enq form:not([hidden]){display:flex;flex-direction:column;gap:var(--g3)}

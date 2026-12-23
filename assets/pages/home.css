@@ -3,8 +3,6 @@
    work, and no text size is set here: only the named sizes (--t-head, --t-body). */
 
 /* ---- The opening ---- */
-/* Who built it: one row above the label, at every width */
-#top .byline{display:flex}
 /* Small words on the night are full strength, never the dim caption colour */
 #top .byline span,#top .small,#top .open-pic figcaption{color:var(--fg)}
 /* The app itself beside the words: the whole screen, uncropped, in its card */

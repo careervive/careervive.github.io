@@ -14,7 +14,5 @@ main>section.open .lead.pathline{font:var(--t-head);font-family:var(--body);line
 
 /* In the closing card the form to Aneal (or WhatsApp and email in its place) is part of the card, not a box inside it */
 .close .enq{border:0;border-radius:0;padding:0;max-width:none;align-self:stretch}
-/* The form's rows, when the form is switched on, stand apart as the card's own rows do */
-.close .enq form{display:flex;flex-direction:column;gap:var(--g3)}
 /* On the narrowest phones the main button's words need the card's full width */
 @media (max-width:380px){.close .card{padding-inline:var(--g2)}.close .btn{padding-inline:var(--g1)}}
