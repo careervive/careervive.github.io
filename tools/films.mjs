@@ -54,6 +54,7 @@ const FILMS = [
   { page: 'job-search-os.html', url: '/job-search-os', film: 'careervive-app-film', poster: '/img/film-app.webp' },
   { page: 'cv-score.html', url: '/cv-score', film: 'careervive-app-film', poster: '/img/film-cv.webp' },
   { page: 'about.html', url: '/about', film: 'careervive-story-film', poster: '/img/film-story.webp' },  // the film with the drawn Aneal moved here from the home page on 23 Dec 2026
+  { page: 'coaching.html', url: '/coaching', film: 'careervive-coaching-film', poster: '/img/film-coaching.webp' },  // the coaching film (Aneal, 23 Dec 2026: "Let's get that last video up for the coaching")
 ];
 const PHONE_MOST = 10 * 1024 * 1024, LAPTOP_MOST = 16 * 1024 * 1024, POSTER_MOST = 200 * 1024;
 

@@ -242,8 +242,9 @@ A longer wall of reviews (Results) can still use `.wall`. Never `.strip`.
   <li><div class="rw"><h3>Single sessions</h3><div><p>Interview training, The Deep Dive, or your CV and LinkedIn written with me.</p><a class="link" href="/one-to-one">See one to one</a></div></div></li>
 </ul>
 ```
-(`data-count` on "Find where to start" keeps the CRM's counts: `start-cv`, `start-direction`, `start-interviews`,
-`start-level`, `start-future`.)
+(`data-count` on the home page's "What we solve" keeps the CRM's counts: `start-cv`, `start-direction` and `start-level`
+on their cards, and `start-interviews` on the link in the sentence under them. `start-future` was the training card,
+which left the home page on 23 December 2026; the name stays in `assets/site.js` so a later card can use it.)
 
 **Aneal beside words: `.person`** (natural colour only: not `aneal-fx.webp`, no tint, no slant, no dots)
 ```html

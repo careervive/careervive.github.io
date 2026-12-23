@@ -69,9 +69,9 @@ and has far less to read. What that means for anyone working on the site:
 
 | Address | File | What it is | Entry key |
 | --- | --- | --- | --- |
-| `/` | `index.html` | What CareerVive is (career coaching and the Job Search OS), and where to start | `home` |
+| `/` | `index.html` | What CareerVive solves, and where to start (see "Fewer words, and what we solve first") | `home` |
 | `/job-search-os` | `job-search-os.html` | Way in 1, the Job Search OS: what it is, what it does, the two CV packages and the three plans | `app` |
-| `/coaching` | `coaching.html` | Way in 2, coaching with Aneal for one month or three | `coaching` |
+| `/coaching` | `coaching.html` | Way in 2, coaching with Aneal for one month or three, with the coaching film | `coaching` |
 | `/rise`, `/reposition`, `/build` | | The three coaching paths | `rise`, `reposition`, `build` |
 | `/one-to-one` | `one-to-one.html` | Way in 3, single sessions with Aneal | `one-to-one` |
 | `/training` | `training.html` | Way in 4, leadership and AI training | `training` |
@@ -164,25 +164,55 @@ It is the same contract as the Kajabi page it first replaced, so the CRM needs n
 
 `node tools/form.mjs` proves all of this in a browser, and the cookie choice with it (82 checks). No CV is ever sent to the real CRM by a check.
 
+## Fewer words, and what we solve first (23 December 2026)
+
+Aneal, 23 December 2026: "I still think the text / language used on this website is too much. It can be simpler first
+principles. And we should be selling what we SOLVE." His Voice and Message Guide says the same of the website:
+"Problems first, with the service as the answer."
+
+The rules every page is now held to, and a new page should follow:
+
+1. A page opens on the person's situation and what we do about it: the headline, one sentence, one filled button. No
+   small line over the headline that names a product.
+2. A block holds one idea: a heading, one sentence at most, then the thing itself (cards, steps, a film, reviews).
+3. His own lines come first. A line that is already approved is kept or cut, and reworded only when it must be.
+4. Nothing is said twice on a page.
+5. A product is explained on its own page. The home page names the Job Search OS in two sentences and shows its film;
+   the four steps and the plans are on `/job-search-os`.
+6. What must be said stays: every price and its terms, every "example" label, that the Coach is built on AI, that
+   names are kept private, the reviews word for word, the CV score form, the Privacy Notice and the Terms.
+
+**The home page** runs: the opening ("Your job title has boxed you in", one sentence, the free CV score button), the
+example CV, **"What we solve"**, the proof, the Job Search OS with its film, Aneal, the questions, the close. "What we
+solve" is six situations in a visitor's words, each a card that leads to the service that answers it: the free CV score,
+the Job Search OS, coaching, and the three paths in their own colours. `404.html` shows the same six cards under "Find
+where to start". The words a visitor reads fell from 746 to about 530 on the home page (its opening from 138 to 58).
+Every new line is a draft until Aneal says yes.
+
 ## The films, and the two ways to start (22 December 2026)
 
 Aneal, 22 December 2026: "can we embed them into my website and launch the new site? ... on the cv-score page, I think
 we should embed the video of the app and try to upsell the £99 deal straight away. Or if they want to talk more coaching
 and direction they can send in their CV to book. A call. This means the customer chooses their path."
 
-**The two films.** Each is 60 seconds, with music and no speech, and each is kept in `media/` as two web copies: one
+**The three films.** Each is 60 seconds, with music and no speech, and each is kept in `media/` as two web copies: one
 for a laptop (`-1080.mp4`) and a smaller one for a phone (`-720.mp4`). The masters are not in this repository.
 
 | Film | Files | Where it is shown | Poster |
 | --- | --- | --- | --- |
 | How CareerVive works, with Aneal's drawn picture | `media/careervive-story-film-*.mp4` | `/about` | `img/film-story.webp` |
 | The app's own screens | `media/careervive-app-film-*.mp4` | `/`, `/job-search-os` and `/cv-score` | `img/film-app.webp`, `img/film-cv.webp` |
+| Coaching with Aneal: the first conversation, the three paths, the stories, the roles | `media/careervive-coaching-film-*.mp4` | `/coaching` | `img/film-coaching.webp` |
 
 A film is the shared block `<figure class="film" data-film>` (styles in `assets/site.css`, the play button in
 `assets/site.js`): a plain `<video controls preload="none" playsinline>` with a poster, the phone copy first. Nothing of
 a film is fetched until it is played. With scripts on there is one cream play button over the poster, and with scripts
 off the browser's own controls. To change a film, replace both copies under the same names, and make the poster again
 from a frame of it. The person and the figures on the app's screens are invented, and the line under each film says so.
+The coaching film went up on 23 December 2026 (Aneal: "Let's get that last video up for the coaching.... it doesss need
+some edits tho"): it is the cut of that morning, and the edited cut replaces both copies under the same names. The
+client in it is an invented, drawn person, the two reviews in it are from Trustpilot, word for word, and it shows no
+price and no promised result.
 
 **The two ways to start.** `/cv-score` opens on two cards, side by side on a phone as well as on a laptop, so that the
 customer chooses their path on the first screen:

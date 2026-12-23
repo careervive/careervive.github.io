@@ -8,7 +8,7 @@
  *   - the cookie script is left out, so no advert tracking can load from a preview;
  *   - the CRM's address is replaced with one that does not exist, so no form in a preview can send a CV or a message;
  *   - links to other sites open in a new tab.
- * The two films of 22 December 2026 are copied (their web copies, about 35 MB together), so they play in a preview.
+ * The three films are copied (their web copies, about 58 MB together), so they play in a preview.
  * Aneal's own film on the thank-you page is not copied (27 MB): there its play button leads to a short note.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from 'node:fs';

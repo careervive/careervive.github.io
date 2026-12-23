@@ -1,5 +1,5 @@
-/* The home page. It places the shared pieces from site.css (PATTERNS.md) and draws the two blocks that are its own:
-   the four steps as cards and the five ways in as cards. Colours come from the tone tokens alone, so both looks
+/* The home page. It places the shared pieces from site.css (PATTERNS.md) and draws the one block that is its own:
+   "What we solve", six situations as cards. Colours come from the tone tokens alone, so both looks
    work, and no text size is set here: only the named sizes (--t-head, --t-body). */
 
 /* ---- The opening ---- */
@@ -20,34 +20,13 @@
 }
 /* On a tablet held upright the picture stands beside the words */
 @media (min-width:700px) and (max-width:860px){#top .open-in{grid-template-columns:minmax(0,1fr) 300px;align-items:center}}
-/* The line about his conversations: in the opening from a tablet up; on a phone beside his photograph instead, so more of
-   the app's picture shows on the first screen */
-#aneal .talks{display:none}
-@media (max-width:699px){#top .talks{display:none}#aneal .talks{display:block}}
-
-/* No single word left alone on a last line, in the short lines of the example CV, the moves and the five cards */
+/* No single word left alone on a last line, in the short lines of the example CV, the moves and the six cards */
 #before-after .paper b,#proof .moveslist li,.sgrid a.rw>b,.sgrid a.rw>span{text-wrap:balance}
 
-/* ---- The app: four steps as four cards, two by two on a laptop: a title each, and a line where the title needs one ---- */
-#app .nsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g2)}
-#app .nsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g1) var(--g2);align-content:start;align-items:center;padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--lift)}
-#app .nsteps li::before{grid-area:1/1;width:40px;height:40px;margin:0;background:var(--dot);color:var(--on-dot)}
-#app .nsteps li>*{grid-column:2}
-#app .nsteps p{max-width:46ch}
-/* What the app does after the CV, and the way to the app's own page */
-.app-after{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g3);max-width:720px}
-@media (max-width:860px){
-  #app .nsteps{grid-template-columns:minmax(0,1fr);gap:12px}
-  #app .nsteps li{grid-template-columns:32px minmax(0,1fr);padding:var(--g2)}
-  #app .nsteps li::before{width:32px;height:32px}
-  #app .nsteps li>p{grid-column:1/-1}
-  .app-after{gap:var(--g2)}
-}
-
-/* ---- Find where to start: the title and the five cards share one grid, three across on a laptop.
+/* ---- What we solve: the title stands over six cards, three across on a laptop (the page that is not found uses it too).
    Each card is one link: what the person would say, then where it leads, with a chevron to say it can be pressed. ---- */
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g2)}
-.sgrid-h{padding:var(--g1) var(--g3) var(--g3) 0}
+.sgrid-h{grid-column:1/-1;padding:0 0 var(--g1)}
 .sgrid .rows{display:contents}
 .sgrid .rows>li{display:flex;border:0}
 .sgrid a.rw{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:var(--g3);padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--lift)}
@@ -56,16 +35,14 @@
 .sgrid a.rw[data-path]>span::before{align-self:flex-start;margin:.55em -6px 0 0}
 .sgrid a.rw>span::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 .sgrid a.rw:hover{border-color:var(--fg)}
-/* When you want a person: one sentence, and the way to the programmes */
+/* One sentence for the single session, and the way to the programmes */
 .sgrid-after{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--g2) var(--g4)}
 .sgrid-after p{flex:1 1 320px;max-width:60ch}
 @media (max-width:860px){
   .sgrid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .sgrid-h{padding:0 0 var(--g1)}
   .sgrid a.rw{gap:var(--g1);padding:var(--g2)}
 }
-/* A tablet held upright: the five cards go two across, the title above them */
+/* A tablet held upright: the six cards go two across */
 @media (min-width:620px) and (max-width:860px){
   .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sgrid-h,.sgrid .rows>li:last-child{grid-column:1/-1}
 }
