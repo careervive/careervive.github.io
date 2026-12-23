@@ -220,8 +220,9 @@ higher potential that will land best in the market".
   the Coach does not ask, never a draft line of the app's, and never the question about adding numbers as the example.
   The client's answers are examples written for an invented person, and the line under each picture says "example".
 - **The picture shown when a page is shared** (`img/og.jpg`) and **the picture on the film on `/cv-score`**
-  (`img/film-cv.webp`) show the same chat, with "Why did this one matter to you?". Both showed the question about
-  numbers until 23 December 2026.
+  (`img/film-cv.webp`) show the same chat, with "Why did this one matter to you?". The first is a small drawn card
+  (the chat's heading, his drawn picture, one question and one answer), as it always was, because a shared picture is
+  seen very small; the second is a frame of the film. Both showed the question about numbers until 23 December 2026.
 - **The film of the app** shows the same chat box. Its scene with the Coach (0:18 to 0:29) was filmed again on 23
   December 2026 from the app as it stands: "Speak to Aneal", "Why did this one matter to you?", her answer, the STORY
   read back ("Have I got that right, and is there anything you'd change?"), and the STORY saved. Its two lines on
