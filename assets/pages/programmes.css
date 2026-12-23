@@ -7,7 +7,7 @@ html:not(.js) .ways,html:not(.js) #waySets{display:none}
 /* The two ways to choose */
 .ways{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:999px;background:transparent;align-self:flex-start;max-width:100%}
 .ways .way{font:var(--t-label);color:var(--fg);background:transparent;border:0;border-radius:999px;min-height:44px;padding:var(--g1) var(--g3);cursor:pointer;white-space:nowrap}
-.ways .way[aria-selected="true"]{background:var(--fg);color:var(--inv)}
+.ways .way[aria-selected="true"]{background:var(--dot);color:var(--on-dot)}
 
 /* A programme card: its name, what you get, its price, its button. The price and the button sit at the foot, so a row of cards lines up. */
 .pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3);align-items:stretch}
@@ -40,7 +40,7 @@ html:not(.js) .ways,html:not(.js) #waySets{display:none}
 details.more{border-top:1px solid var(--line);padding:0}
 details.more summary{font:var(--t-label);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--g2);min-height:56px}
 details.more summary::-webkit-details-marker{display:none}
-details.more summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--muted);transition:transform .15s ease-out}
+details.more summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--mark);transition:transform .15s ease-out}
 details.more[open]>summary::after{transform:rotate(45deg)}
 .morein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3);padding-block:var(--g2) var(--g1)}
 
@@ -51,7 +51,7 @@ details.more[open]>summary::after{transform:rotate(45deg)}
 .hsteps li{display:flex;gap:var(--g2);align-items:center;color:var(--muted)}
 .hsteps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;font:var(--t-label)}
 .hsteps li.cur{color:var(--fg)}.hsteps li.cur::before{border-color:var(--fg)}
-.hsteps li.done::before{content:"✓";background:var(--fg);color:var(--inv);border-color:var(--fg)}
+.hsteps li.done::before{content:"✓";background:var(--dot);color:var(--on-dot);border-color:var(--dot)}
 #goMsg{font:var(--t-small);color:var(--muted);white-space:pre-wrap;border:1px solid var(--line);border-radius:16px;padding:var(--g2);user-select:all;margin:0}
 #goMsg.sr{white-space:pre-wrap}
 #goForm{border:1px solid var(--line);border-radius:16px;padding:var(--g2)}

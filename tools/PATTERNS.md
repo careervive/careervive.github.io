@@ -10,23 +10,38 @@ Every block names its ground with `data-z` and everything inside takes its colou
 
 | `data-z` | Ground | Use it for |
 | --- | --- | --- |
-| `1` | night `#0B1522`, cream words | the opening of every page, and the footer (already set) |
-| `4` | slate `#465D7E`, cream words | the page's ONE mid band, straight after the opening, if it has one |
-| `5` | pale sheet `#EDF2F7`, white cards, ink words | reading sections; the closing section |
-| `6` | white, sheet-coloured cards, ink words | reading sections, alternating with 5 |
-| `2`, `3` | navy, blue | old pages only. Do not use on a rebuilt page |
+| `1` | navy `#112A46`; an opening runs from it into the old blue | the opening of every page, and the footer (already set) |
+| `3` | the band: the old blue `#2D5380`, cream words, white review cards | the proof, ONE to a page: the moves people have made and what they say |
+| `5` | pale sky `#E2EEF8`, white cards, navy words | reading sections; the closing section |
+| `6` | white, pale sky cards, navy words | reading sections, alternating with 5 |
+| `2`, `4` | navy, slate | old pages only. Do not use on a rebuilt page |
 
-Order on a page: `1`, then `4` (optional, once), then `5` and `6` alternating to the end. Never a dark tone below
-a light one. Two neighbours on the same tone are fine when the second is the `.close` card (it then brings no top
-padding of its own, so the gap is one section's).
+Order on a page: `1`, then `5` and `6` alternating to the end, with one `3` where the proof is. Two neighbours on the
+same tone are fine when the second is the `.close` card (it then brings no top padding of its own, so the gap is one
+section's). A light panel's corners are round where it meets the opening, the band or the footer; `site.css` paints
+them, so a page does nothing for it.
 
-**The switch.** The head partial sets `<html data-look="day">`. Tones 5 and 6 are light only while it is there;
-without it tone 5 is slate and tone 6 is blue with cream words, so Aneal can be shown both. Add `?look=night`
-to any address to see that page dark. So: never type a colour. Use the tokens, which every tone sets:
-`--bg` ground, `--card` a card on it, `--fg` words, `--muted` captions/dates/sources only, `--line` hairlines,
-`--edge` a control's border, `--inv` words on a fill of `--fg`, `--field` a form field, `--ring` focus outline.
-`.card`, `.door`, `.shot`, `.rev` set their own `--bg`, so anything inside them still reads.
+**The colours (Aneal, 23 December 2026: "I love the yellow tint ... but the old blue and the colours felt more SaaS").**
+Never type a colour. Use the tokens, which every tone sets: `--bg` ground, `--card` a card on it, `--fg` words,
+`--title` the title of a card or a step, `--muted` captions/dates/sources only, `--mark` small labels and stars, `--dot`
+small solid shapes with `--on-dot` written in them, `--line` hairlines, `--edge` a control's border, `--inv` words on a
+fill of `--fg`, `--field` a form field, `--ring` focus outline, `--lift` a card's shadow.
 Yellow (`--accent`) is only the filled button and "you are here". Never cream as a background.
+
+**Cards that say something by their colour** (add the class to the card; each one brings its own words' colours):
+
+| Class | Looks | Use it for |
+| --- | --- | --- |
+| `is-blue` | the old blue, cream words | the one to look at first in its group, and the closing card. One to a group |
+| `is-white` | white, navy words | a card that must be white wherever it stands (the £99 card on the opening of `/cv-score`) |
+| `is-night` | navy, cream words | a piece of the app itself (the example score), or the third of three |
+| `tint2`, `tint3` | sky, deeper sky | a row that builds: each card comes later, or holds more, than the last (the four steps, the plans) |
+
+Three things to choose between are blue, white and night, in that order (Rise, Reposition, Build). `.card.best` is blue by
+itself, a film or a screen of the app in a `.shot` is navy by itself on a light panel, and a review on the band is white.
+
+**The switch.** The head partial sets `<html data-look="day">`. Without it (`?look=night` on any address) the light panels
+are slate and blue with cream words. It is there to compare, and no visitor sees it.
 
 ## 2. Type
 
@@ -186,11 +201,11 @@ A longer wall of reviews (Results) can still use `.wall`. Never `.strip`.
 **Two doors: `.doors`** (two cards side by side, on a phone too; the title says what you get)
 ```html
 <div class="doors">
-  <div class="door"><h3>Your CV, written for the job you want</h3><p>One or two short lines.</p><a class="btn" href="…">Get my CV done</a></div>
+  <div class="door is-white"><h3>Your CV, written for the job you want</h3><p>One or two short lines.</p><a class="btn" href="…">Get my CV done</a></div>
   <div class="door"><h3>Your CV scored out of 100, free</h3><p>One short line.</p><a class="btn ghost" href="#send">Score my CV</a></div>
 </div>
 ```
-Only one of the two buttons is filled. On a 360 phone each card is about 160px wide: a button holds about 14
+Only one of the two buttons is filled, and that card is the white one. On a 360 phone each card is about 160px wide: a button holds about 14
 characters there (a price written by `data-price` counts), a title about 30. Longer words go in the line above.
 
 **Questions: `.faq`** (closed rows; the page's FAQPage data must say the same words)
@@ -199,10 +214,10 @@ characters there (a price written by `data-price` counts), a title about 30. Lon
 ```
 The summary is not a heading, so it may be a question. It is the body size in bold, the size of its answer.
 
-**The closing section: `.close`** (light: a card on the sheet; the page's last section)
+**The closing section: `.close`** (a blue card on the pale sky; the page's last section. Leave out `is-blue` when the card holds the form to Aneal)
 ```html
 <section class="close" data-z="5">
-  <div class="in"><div class="card">
+  <div class="in"><div class="card is-blue">
     <h2>Start with your free CV score</h2>
     <p class="lead">One or two sentences.</p>
     <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="/job-search-os">See the app</a></div>
@@ -235,7 +250,7 @@ page's own main action. On phones under 480px only its button shows.
 - The dots and the cut-out: `assets/points.js`, `canvas#hc`, `.cutw`, `.stage`, `.hero`, `.jbox`, `aneal-fx.webp`.
 - Slanted pictures and picture closes: `.phero`, `.phero-bg`, `.end`, `.end.pic`, `.end-bg`, `.way-pic`, `.sib`,
   `.way4`, `.ways4`. The tap chooser `data-start` / `.start` (use `.rows`).
-- `.op`, `.o`, `.o2`, `.o3` and the `<span><i>` wrappers inside an `<h1>`. Tones 2 and 3 on a rebuilt page.
+- `.op`, `.o`, `.o2`, `.o3` and the `<span><i>` wrappers inside an `<h1>`. Tones 2 and 4 on a rebuilt page.
   `var(--cream)` or `rgb(245 243 238 / …)` in a page file (use `--fg`, `--line`).
 - Every other old class not named in sections 4 to 7 (`.paths`, `.path`, `.path3`, `.sibs`, `.proof`, `.stages`, `.trio`,
   `.order`, `.colsh`, `.pk` …): build the block from the pieces here. Their rules are still in `site.css`, unused. Three cards and prices: section 10 below.
@@ -253,9 +268,9 @@ page's own main action. On phones under 480px only its button shows.
 after; one line; a link. `.card.best` only for the one card the page recommends, and at most one a page.
 ```html
 <div class="cols3">
-  <div class="card"><h3>Rise: a more senior role in your field</h3><p>Go higher where you already are.</p><a class="link" href="/rise">See Rise</a></div>
-  <div class="card"><h3>Reposition: a change of direction</h3><p>Change direction without starting over.</p><a class="link" href="/reposition">See Reposition</a></div>
-  <div class="card"><h3>Build: a business of your own</h3><p>Turn what you know into something that earns.</p><a class="link" href="/build">See Build</a></div>
+  <div class="card is-blue"><h3>Rise: a more senior role in your field</h3><p>Go higher where you already are.</p><a class="link" href="/rise">See Rise</a></div>
+  <div class="card is-white"><h3>Reposition: a change of direction</h3><p>Change direction without starting over.</p><a class="link" href="/reposition">See Reposition</a></div>
+  <div class="card is-night"><h3>Build: a business of your own</h3><p>Turn what you know into something that earns.</p><a class="link" href="/build">See Build</a></div>
 </div>
 ```
 (Use the page's own words for each card; the words above only show the shape.)

@@ -30,8 +30,8 @@
 
 /* ---- The app: four steps as four cards, two by two on a laptop: a title each, and a line where the title needs one ---- */
 #app .nsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g2)}
-#app .nsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g1) var(--g2);align-content:start;align-items:center;padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card)}
-#app .nsteps li::before{grid-area:1/1;width:40px;height:40px;margin:0;background:var(--fg);border-color:var(--fg);color:var(--inv)}
+#app .nsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g1) var(--g2);align-content:start;align-items:center;padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--lift)}
+#app .nsteps li::before{grid-area:1/1;width:40px;height:40px;margin:0;background:var(--dot);color:var(--on-dot)}
 #app .nsteps li>*{grid-column:2}
 #app .nsteps p{max-width:46ch}
 /* What the app does after the CV, and the way to the app's own page */
@@ -50,8 +50,8 @@
 .sgrid-h{padding:var(--g1) var(--g3) var(--g3) 0}
 .sgrid .rows{display:contents}
 .sgrid .rows>li{display:flex;border:0}
-.sgrid a.rw{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:var(--g3);padding:var(--g3);border:1px solid var(--edge);border-radius:24px;background:var(--card)}
-.sgrid a.rw>b{font:var(--t-head)}
+.sgrid a.rw{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:var(--g3);padding:var(--g3);border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--lift)}
+.sgrid a.rw>b{font:var(--t-head);color:var(--title)}
 .sgrid a.rw>span{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);font:var(--t-body);font-weight:700;text-decoration:none}
 .sgrid a.rw>span::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 .sgrid a.rw:hover{border-color:var(--fg)}

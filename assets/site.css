@@ -1,14 +1,22 @@
 /*
  * CareerVive: the shared look of every page (December 2026; the launch build of 23 December 2026).
  *
- * A page goes from night to day. Each block names the ground it stands on with data-z, and everything inside it
- * takes its colours from that tone's tokens, never from a colour typed into a component:
- *   --bg the ground, --card a card on it, --fg words, --muted captions and dates, --line hairlines, --edge the
- *   border of a control, --inv words on a fill of --fg, --field a form field, --ring the keyboard's outline.
- *   data-z 1 night, 2 navy, 3 blue, 4 slate (the dark tones, cream words; 4 is a page's one mid band).
- *   data-z 5 the pale sheet with white cards, 6 white with sheet cards (the light tones, ink words), but only while
- *   <html data-look="day">, which the head of every page sets. Without it 5 is slate and 6 is blue, so the same
- *   pages can be shown dark. (Add ?look=night to an address to see one that way.)
+ * The colours (Aneal, 23 Dec 2026: "the old blue and the colours felt more SaaS"). A page opens on navy falling into
+ * the old blue, then it is daylight, white and pale sky, with one band of the old blue for the proof. Each block names
+ * the ground it stands on with data-z, and everything inside it takes its colours from that tone's tokens, never from
+ * a colour typed into a component:
+ *   --bg the ground, --card a card on it, --fg words, --title the title of a card or a step, --muted captions and
+ *   dates, --mark small labels and stars, --dot small solid shapes (step circles, ticks, the dial) and --on-dot what
+ *   is written in them, --line hairlines, --edge the border of a control, --uline the line under a link, --inv words
+ *   on a fill of --fg, --field a form field, --ring the keyboard's outline, --lift a card's shadow.
+ *   data-z 1 the opening of every page, and the footer (navy).
+ *   data-z 3 the band: the old blue, one to a page, for the moves people have made and what they say.
+ *   data-z 5 pale sky with white cards, 6 white with pale sky cards: the daylight panels, navy words. Their corners are
+ *   round where they meet the opening, the band or the footer. They are light only while <html data-look="day">, which
+ *   every page sets; ?look=night on an address shows the same page dark. (2 navy and 4 slate: old pages only.)
+ * Three cards say something by their colour, whatever they stand on: .is-blue, the one to look at first (the CV
+ * written for you, the programme he would recommend, the closing card); .is-white; and .is-night, a piece of the app
+ * itself, or the third of three. .tint2 and .tint3 are for a row that builds.
  * One accent, yellow, for the main button and for "this is where you are". A 12-column grid, five gaps (8, 16, 24,
  * 48, 96) and the five text sizes: display, title, head (a card or step title; the standfirst is this size in the
  * body font), body, and the 15px pair label and small.
@@ -25,11 +33,16 @@
 @font-face{font-family:Lato;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lato-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Cinzel;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cinzel-latin-600-normal.woff2) format("woff2")}
 
-:root{color-scheme:dark;--night:#0B1522;--navy:#14304E;--navy2:#20466F;--cream:#F5F3EE;--accent:#F5B841;--blue:#2D5380;--slate:#465D7E;--dawn:#5B7397;--sky:#C9E2F2;--fog:#B7C3CF;
---ink:#0A1626;--ink2:#4F5D6B;--rule:#D3DCE6;--sheet:#EDF2F7;--white:#FFFFFF;
---bg:var(--slate);--card:var(--navy);--best:var(--night);--next:var(--dawn);
---fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(245 243 238 / .5);--ring:var(--accent);
---muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5);--raised:#0B1522;
+:root{color-scheme:dark;
+/* His blues, darkest first, each with one job (23 Dec 2026: "the old blue and the colours felt more SaaS") */
+--night:#112A46;--navy:#14304E;--blue:#2D5380;--lit:#3A6A9E;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#E2EEF8;--white:#FFFFFF;
+--cream:#F5F3EE;--accent:#F5B841;--slate:#465D7E;--dawn:#5B7397;
+--ink:#14304E;--ink2:#46617C;--rule:#C6DAE9;--sheet:var(--mist);
+--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--lift:none;--corner:40px;
+--foot:#315B8D;--band1:#305888;--band2:#294D78;/* the lowest edge of an opening; the top and the foot of the band */
+--bg:var(--slate);--card:var(--navy);--next:var(--dawn);
+--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(245 243 238 / .6);--ring:var(--white);
+--muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5);--raised:var(--night);
 --g1:8px;--g2:16px;--g3:24px;--g4:48px;--g5:96px;--hd:64px;
 --display:Cinzel,"PT Serif",Georgia,serif;--serif:"PT Serif",Georgia,serif;--body:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
 --t-display:400 clamp(2.25rem,1.1rem + 5vw,4rem)/1.06 var(--serif);
@@ -40,20 +53,35 @@
 --t-head:400 clamp(1.25rem,1.05rem + .62vw,1.5rem)/1.25 var(--serif)}
 /* The one accent is yellow (Aneal, 22 Dec 2026). It means two things only: this is the action (a main button), and
    this is where you are (the stage you are on, the option you chose). Borders and rings are the tone's own colours,
-   so the button is the only yellow shape on a screen. On a light tone the button gains a navy outline (--btn-line).
+   so the button is the only yellow shape on a screen (in the menu, a yellow line marks the page you are on). On a light
+   tone the button gains a thin navy outline (--btn-line).
    The ground: --bg is the tone a block stands on. A card stands on --card, and tells what is inside it so. */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:var(--t-body);margin:0;overflow-x:clip}
-[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(245 243 238 / .5);--ring:var(--accent);background:var(--bg);color:var(--fg)}
-[data-z="1"]{--bg:var(--night);--card:var(--navy);--best:var(--blue);--next:var(--navy);--muted:rgb(245 243 238 / .76);--line:rgb(245 243 238 / .16);--edge:rgb(245 243 238 / .42)}
-[data-z="2"]{--bg:var(--navy);--card:var(--night);--best:var(--blue);--next:var(--blue);--muted:rgb(245 243 238 / .78);--line:rgb(245 243 238 / .18);--edge:rgb(245 243 238 / .45)}
-[data-z="3"],[data-z="6"]{--bg:var(--blue);--card:var(--navy);--best:var(--night);--next:var(--slate);--muted:rgb(245 243 238 / .84);--line:rgb(245 243 238 / .2);--edge:rgb(245 243 238 / .5)}
-[data-z="4"],[data-z="5"]{--bg:var(--slate);--card:var(--navy);--best:var(--night);--next:var(--dawn);--muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{background:var(--night);color:var(--fg);font:var(--t-body);margin:0;overflow-x:clip}
+[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .72);--ring:var(--white);background:var(--bg);color:var(--fg)}
+[data-z="1"]{--bg:var(--night);--card:rgb(201 226 242 / .1);--next:var(--navy);--muted:#D7E5F1;--line:rgb(158 199 224 / .28);--edge:rgb(158 199 224 / .62)}
+[data-z="2"]{--bg:var(--navy);--card:var(--night);--next:var(--blue);--muted:rgb(245 243 238 / .78);--line:rgb(245 243 238 / .18);--edge:rgb(245 243 238 / .45)}
+[data-z="3"],[data-z="6"]{--bg:var(--blue);--card:rgb(201 226 242 / .07);--next:var(--slate);--muted:#E3EFF8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:#E3EFF8}
+[data-z="4"],[data-z="5"]{--bg:var(--slate);--card:var(--navy);--next:var(--dawn);--muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5)}
 /* The light tones, and a sheet of paper, which is light in both looks */
-:root[data-look="day"] [data-z="5"],:root[data-look="day"] [data-z="6"],.paper{color-scheme:light;--fg:var(--ink);--fgc:10 22 38;--inv:var(--white);--field:var(--white);--btn-line:var(--navy);--ghost:var(--ink);--ring:var(--navy);--muted:var(--ink2);--line:var(--rule);--edge:#74839A;--next:var(--rule)}
-:root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white);--best:var(--white)}
-:root[data-look="day"] [data-z="6"]{--bg:var(--white);--card:var(--sheet);--best:var(--sheet)}
+:root[data-look="day"] [data-z="5"],:root[data-look="day"] [data-z="6"],.paper,.is-white,[data-z="3"] .rev{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--white);--field:var(--white);--btn-line:rgb(20 48 78 / .62);--ghost:var(--blue);--ring:var(--blue);--muted:var(--ink2);--line:var(--rule);--edge:#5C86A9;--next:var(--rule);--mark:var(--petrol);--title:var(--blue);--dot:var(--blue);--on-dot:var(--white);--uline:var(--steel);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .4)}
+:root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white)}
+:root[data-look="day"] [data-z="6"]{--bg:var(--white);--card:#EAF3FA}
+/* The old blue as a band: one to a page, for the proof (the moves people have made and what they say) */
+section[data-z="3"]{background:linear-gradient(180deg,var(--band1),var(--band2))}
+/* Where a light panel meets the dark or the band, its corners are round, as the panels on the site before were.
+   The corners are painted on the panel's own ground, so nothing on the page moves. */
+:root[data-look="day"] section:is([data-z="5"],[data-z="6"]){--ct:transparent;--cb:transparent;background:
+  radial-gradient(circle at 100% 100%,transparent calc(var(--corner) - .5px),var(--ct) var(--corner)) 0 0/var(--corner) var(--corner) no-repeat,
+  radial-gradient(circle at 0 100%,transparent calc(var(--corner) - .5px),var(--ct) var(--corner)) 100% 0/var(--corner) var(--corner) no-repeat,
+  radial-gradient(circle at 100% 0,transparent calc(var(--corner) - .5px),var(--cb) var(--corner)) 0 100%/var(--corner) var(--corner) no-repeat,
+  radial-gradient(circle at 0 0,transparent calc(var(--corner) - .5px),var(--cb) var(--corner)) 100% 100%/var(--corner) var(--corner) no-repeat,
+  var(--bg)}
+:root[data-look="day"] section:is([data-z="5"],[data-z="6"]):has(+section[data-z="3"]){--cb:var(--band1)}
+:root[data-look="day"] section[data-z="1"]+section:is([data-z="5"],[data-z="6"]){--ct:var(--foot)}
+:root[data-look="day"] section[data-z="3"]+section:is([data-z="5"],[data-z="6"]){--ct:var(--band2)}
+:root[data-look="day"] main>section:is([data-z="5"],[data-z="6"]):last-of-type{--cb:var(--night)}
 p,h1,h2,h3,figure,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 p{text-wrap:pretty}
@@ -69,7 +97,8 @@ h2{font:var(--t-title);text-wrap:balance;max-width:22ch}
 h3,.eyebrow{font:var(--t-label)}
 h3{text-wrap:balance}
 .t3{font:var(--t-head);text-wrap:balance}
-.eyebrow{color:var(--muted)}
+.eyebrow{color:var(--mark)}
+.card h3,.door h3,.nsteps h3,.app-steps h3,.does h3,.rw>h3{color:var(--title)}
 .lead{max-width:56ch}
 .small{font:var(--t-small);color:var(--muted);max-width:65ch}
 .stack{display:flex;flex-direction:column;gap:var(--g2)}
@@ -78,16 +107,18 @@ h3{text-wrap:balance}
 .btn{font:var(--t-body);font-weight:700;background:var(--accent);color:var(--night);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
 .btn:active,.chip:active,.chipr:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--ghost)}
+.btn.ghost:hover{background:rgb(var(--fgc) / .07)}
 .btn[disabled]{opacity:.6;cursor:default}
-.link{font:var(--t-label);color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}
-.tl{color:var(--fg);text-decoration:underline;text-underline-offset:.2em}
+.link{font:var(--t-label);color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--uline);text-decoration-thickness:2px;text-underline-offset:.28em;min-height:44px;display:inline-flex;align-items:center}
+.tl{color:var(--fg);text-decoration:underline;text-decoration-color:var(--uline);text-underline-offset:.2em}
+.link:hover,.tl:hover{text-decoration-color:currentColor}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 h2:focus,h3:focus{outline:none}
 blockquote{margin:0;display:flex;flex-direction:column;gap:var(--g1)}
 blockquote p{max-width:65ch;text-indent:-.42em}
 @supports (hanging-punctuation:first){blockquote p{text-indent:0;hanging-punctuation:first}}
 blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
-.stars{letter-spacing:.2em}
+.stars{letter-spacing:.2em;color:var(--mark)}
 .sr{border:0!important;padding:0!important;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
 .num{font-variant-numeric:lining-nums tabular-nums}
@@ -100,16 +131,17 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
 .hd-in{max-width:1080px;margin:0 auto;height:var(--hd);display:flex;align-items:center;gap:var(--g2);padding-left:max(var(--g2),env(safe-area-inset-left,0px));padding-right:max(var(--g2),env(safe-area-inset-right,0px))}
 .logo{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;min-height:44px;font:600 1.3rem/1 var(--display);letter-spacing:.03em;flex:none}
 .logo img{display:block;width:36px;height:36px}
+.logo i{font-style:normal;color:#A8C8D8}
 .nav{display:flex;align-items:center;gap:4px;margin-left:auto}
 .nav>a,.nav summary,.hd-sign{font:var(--t-label);color:var(--cream);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .nav>a:hover,.nav summary:hover,.hd-sign:hover{background:rgb(245 243 238 / .08)}
-.nav a[aria-current="page"]:not(:has(>b)),.nav a[aria-current="page"]>b{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+.nav a[aria-current="page"]:not(:has(>b)),.nav a[aria-current="page"]>b{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.4em;text-decoration-thickness:2px}
 .hd summary{list-style:none}
 .hd summary::-webkit-details-marker{display:none}
 .nav summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:8px;transition:transform .15s ease-out}
 .nav-what[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .nav-what{position:relative}
-.nav-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(440px,92vw);background:var(--navy);border:1px solid var(--edge);border-radius:16px;padding:var(--g1);display:flex;flex-direction:column;transform-origin:24px 0}
+.nav-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(440px,92vw);background:#1A3A5C;border:1px solid var(--edge);border-radius:16px;padding:var(--g1);display:flex;flex-direction:column;transform-origin:24px 0}
 .fx .nav-what[open] .nav-panel{animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.95)}}
 .nav-panel a,.sheet a.way{display:flex;flex-direction:column;gap:2px;padding:12px var(--g2);border-radius:8px;text-decoration:none;color:var(--cream)}
@@ -124,7 +156,7 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
 .menu[open] .mc{display:inline}
 .sheet{position:fixed;left:0;right:0;top:var(--hd);bottom:0;z-index:49;background:var(--night);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--g1);padding:var(--g2) max(var(--g2),env(safe-area-inset-right,0px)) calc(var(--g4) + env(safe-area-inset-bottom,0px)) max(var(--g2),env(safe-area-inset-left,0px))}
 .sheet .eyebrow{padding:var(--g1) var(--g2) 0}
-.sheet a.way{border:1px solid var(--line);background:var(--navy)}
+.sheet a.way{border:1px solid var(--line);background:#1A3A5C}
 .sheet a.pl{font:var(--t-label);min-height:48px;display:flex;align-items:center;padding:0 var(--g2);text-decoration:none;border-top:1px solid var(--line)}
 .sheet .btn{margin-block:var(--g1)}
 /* While the cookie choice is up, the menu scrolls far enough for its last line to clear it */
@@ -132,7 +164,7 @@ body:has(.cv-cookie) .sheet{padding-bottom:150px}
 .fx .menu[open] .sheet{animation:sheet .22s ease-out}
 @keyframes sheet{from{opacity:0;transform:translateY(-8px)}}
 @media (max-width:980px){
-  :root{--hd:56px}
+  :root{--hd:56px;--corner:28px}
   .nav,.hd-sign{display:none}
   .menu{display:block}
   .hd-r{margin-left:auto}
@@ -143,14 +175,14 @@ body:has(.cv-cookie) .sheet{padding-bottom:150px}
 html.menu-open{overflow:hidden}
 
 /* The foot of every page */
-.ft{border-top:1px solid var(--line);padding-block:var(--g4) calc(var(--g4) + env(safe-area-inset-bottom,0px))}
+.ft{padding-block:var(--g4) calc(var(--g4) + env(safe-area-inset-bottom,0px))}
 .ft .in{display:flex;flex-direction:column;gap:var(--g4)}
 .ft-top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g4) var(--g3)}
 .ft-brand{display:flex;flex-direction:column;gap:var(--g1);align-items:flex-start}
 .ft-brand p{color:var(--muted)}
 .ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g3)}
 .ft-cols>div,.cv-flegal{display:flex;flex-direction:column;align-items:flex-start}
-.ft-h{font:var(--t-label);color:var(--muted);max-width:none;margin-bottom:var(--g1);display:flex;align-items:flex-end}
+.ft-h{font:var(--t-label);color:var(--sky);max-width:none;margin-bottom:var(--g1);display:flex;align-items:flex-end}
 /* On a laptop each column is as wide as its longest line, so no heading or link wraps. Where a heading still wraps
    (a narrow laptop, or a phone's two columns) every heading in its row keeps two lines' height, so the links line up. */
 @media (min-width:861px){.ft-cols{grid-template-columns:repeat(4,auto);justify-content:space-between}}
@@ -236,7 +268,7 @@ h1.long{font:var(--t-title)}
 .fx .strip .t{animation:slide 90s linear infinite}
 .fx .strip:hover .t,.fx .strip:focus-within .t{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
-.rev{flex:none;width:min(330px,78vw);margin-right:var(--g2);border:1px solid var(--line);border-radius:24px;padding:var(--g3);background:var(--card);justify-content:space-between}
+.rev{flex:none;width:min(330px,78vw);margin-right:var(--g2);border:1px solid var(--line);border-radius:24px;padding:var(--g3);background:var(--card);justify-content:space-between;box-shadow:var(--lift)}
 .wall{columns:3 260px;column-gap:var(--g3)}
 .wall blockquote{break-inside:avoid;margin-bottom:var(--g3);border:1px solid var(--line);border-radius:24px;padding:var(--g3);background:var(--card)}
 
@@ -373,14 +405,13 @@ html:not(.fx) .ticks{display:none}
 .fx .who .steps{height:17rem}
 
 /* Cards */
-.card{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g2);min-width:0}
-.card.best{--bg:var(--best);border-color:var(--fg)}
+.card{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g2);min-width:0;box-shadow:var(--lift)}
 .card h3{font:var(--t-head);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tag{font:var(--t-label);color:var(--muted)}
 .price{font:var(--t-title);font-variant-numeric:lining-nums tabular-nums}
 .ticklist{display:flex;flex-direction:column;gap:var(--g1)}
 .ticklist li{position:relative;padding-left:var(--g3)}
-.ticklist li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);transform:rotate(-45deg)}
+.ticklist li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border:solid var(--dot);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
 .split{align-items:start}
@@ -428,8 +459,8 @@ html:not(.fx) .ticks{display:none}
 /* Find where to start, and any other choice people tap */
 .chips{display:flex;flex-wrap:wrap;gap:var(--g1)}
 .chip,.chipr{font:var(--t-label);color:var(--fg);background:transparent;border:1px solid var(--edge);border-radius:22px;min-height:44px;padding:var(--g1) 30px;cursor:pointer;text-align:left;transition:transform .15s ease-out;display:inline-flex;align-items:center;position:relative}
-.chip[aria-pressed="true"],.chipr.sel{background:var(--fg);color:var(--inv);border-color:var(--fg)}
-.chipr:has(input:checked){background:var(--fg);color:var(--inv);border-color:var(--fg)}
+.chip[aria-pressed="true"],.chipr.sel{background:var(--dot);color:var(--on-dot);border-color:var(--dot)}
+.chipr:has(input:checked){background:var(--dot);color:var(--on-dot);border-color:var(--dot)}
 .chip::before,.chipr::before{content:"✓";position:absolute;left:11px;opacity:0}
 .chip[aria-pressed="true"]::before,.chipr.sel::before{opacity:1}
 .chipr:has(input:checked)::before{opacity:1}
@@ -452,7 +483,7 @@ details.f summary{font:var(--t-body);font-weight:700;cursor:pointer;list-style:n
 details.f summary::-webkit-details-marker{display:none}
 /* Reached by keyboard on a phone, a question stops clear of the bar at the foot */
 details.f summary{scroll-margin-bottom:90px}
-details.f summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--muted);transition:transform .15s ease-out}
+details.f summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--mark);transition:transform .15s ease-out}
 details.f[open]>summary::after{transform:rotate(45deg)}
 details.f>p{margin-bottom:var(--g2);max-width:62ch}
 
@@ -499,7 +530,7 @@ textarea.field{padding-block:12px;min-height:96px;resize:vertical}
 .end.pic{min-height:min(64svh,560px);display:flex;align-items:center}
 .end.pic .in{position:relative;z-index:1;width:100%}
 .end.pic .in>*{max-width:var(--words)}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--night);color:var(--cream);border-top:1px solid var(--line);--muted:rgb(245 243 238 / .76);--line:rgb(245 243 238 / .16);padding:var(--g1) max(var(--g2),env(safe-area-inset-right,0px)) calc(var(--g1) + env(safe-area-inset-bottom,0px)) max(var(--g2),env(safe-area-inset-left,0px));transition:transform .25s ease-out}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--night);color:var(--cream);border-top:1px solid var(--line);--muted:#C6D7E5;--line:rgb(158 199 224 / .34);padding:var(--g1) max(var(--g2),env(safe-area-inset-right,0px)) calc(var(--g1) + env(safe-area-inset-bottom,0px)) max(var(--g2),env(safe-area-inset-left,0px));transition:transform .25s ease-out}
 .bar.hide{transform:translateY(110%);transition-duration:.2s}
 .bar>div{max-width:1048px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:var(--g2)}
 .bar .btn{min-height:48px}
@@ -611,10 +642,16 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
    photograph behind them on the pages about working with Aneal (.open.city and .open-bg), or on words alone. */
 .open{padding-block:var(--g4) var(--g5);overflow:hidden}
 .open>.in{position:relative;z-index:1;width:100%}
+/* The opening goes from navy into the old blue, brightest at its foot, like first light along a horizon. Where a picture
+   of the app or of Aneal stands beside the words, a soft light sits behind the picture and nowhere else. A phone reaches
+   the blue sooner, so the first screen is blue. */
+section.open[data-z="1"]{--sun:linear-gradient(0deg,transparent,transparent);background:var(--sun),linear-gradient(180deg,var(--night) 0,#1F426B 36%,var(--blue) 74%,var(--foot) 100%)}
+@media (min-width:861px){section.open[data-z="1"]:has(.open-pic,.shot,.thanks-v){--sun:linear-gradient(0deg,var(--foot) 0,rgb(49 91 141 / 0) 22%),radial-gradient(44% 54% at 80% 58%,rgb(98 151 206 / .5) 0,rgb(98 151 206 / 0) 100%)}}
+@media (max-width:860px){section.open[data-z="1"]{background:linear-gradient(180deg,var(--night) 0,#1F426B 200px,var(--blue) 520px,var(--foot) 100%)}}
 .open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g4);align-items:center}
 .open-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2);max-width:680px}
 .open-t .row{margin-top:var(--g1)}
-.open .eyebrow,.open .byline span,.open .small,.open figcaption{color:var(--fg)}
+.open .byline span,.open .small,.open figcaption{color:var(--fg)}
 .open-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
 .open-pic figcaption{font:var(--t-small);color:var(--muted);margin-top:var(--g2)}
 /* Who is speaking: one row with a small round photograph, a name and a line */
@@ -624,11 +661,11 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
 .byline span{font:var(--t-small);color:var(--muted)}
 /* The proof under an opening's buttons: short facts on one line, over a hairline */
 .trust{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g3);align-self:stretch;font:var(--t-label);padding-top:var(--g2);border-top:1px solid var(--line)}
-.trust .stars{font:inherit;color:inherit;letter-spacing:.12em;margin-right:var(--g1)}
+.trust .stars{font:inherit;letter-spacing:.12em;margin-right:var(--g1)}
 /* The City behind the words: the picture is shown almost clean, and the night is laid only where the words are */
 .open.city{display:flex;align-items:center;min-height:min(76svh,660px)}
 .open-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.open.city::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0,var(--night) 36%,rgb(11 21 34 / .86) 50%,rgb(11 21 34 / .2) 76%,rgb(11 21 34 / .08) 100%)}
+.open.city::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--foot) 0,rgb(49 91 141 / 0) 24%),linear-gradient(90deg,#17375B 0,#1D4069 34%,rgb(33 70 112 / .86) 50%,rgb(45 83 128 / .26) 76%,rgb(45 83 128 / .06) 100%)}
 .open.city .open-t{max-width:min(560px,48%)}
 /* Between a tablet and a laptop the words get a little more of the width, so a title holds to two or three lines */
 @media (min-width:861px) and (max-width:1199px){.open.city .open-t{max-width:min(560px,56%)}}
@@ -637,7 +674,7 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
 .nsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g3);counter-reset:n}
 .nsteps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nsteps>li{counter-increment:n;display:flex;flex-direction:column;gap:var(--g1);padding-top:var(--g2);border-top:1px solid var(--line)}
-.nsteps>li::before{content:counter(n);font:var(--t-label);width:32px;height:32px;border-radius:50%;background:var(--fg);color:var(--inv);display:flex;align-items:center;justify-content:center;margin-bottom:var(--g1);font-variant-numeric:lining-nums}
+.nsteps>li::before{content:counter(n);font:var(--t-label);width:32px;height:32px;border-radius:50%;background:var(--dot);color:var(--on-dot);display:flex;align-items:center;justify-content:center;margin-bottom:var(--g1);font-variant-numeric:lining-nums}
 .nsteps h3{font:var(--t-head)}
 
 /* Three whole reviews, standing still */
@@ -652,14 +689,16 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
 .moveslist li,.rw>b,.paper b{font:var(--t-body);font-family:var(--serif)}
 
 /* A sheet of white paper for a CV example: the old line struck through, the new line under it. White in both looks. */
-.paper{--bg:var(--white);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:var(--g3) clamp(20px,4vw,36px);box-shadow:0 14px 30px -18px rgb(11 21 34 / .3)}
-.paper-h{font:var(--t-label);color:var(--muted);padding-bottom:var(--g2);border-bottom:1px solid var(--line)}
+.paper{--bg:var(--white);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:var(--g3) clamp(20px,4vw,36px);box-shadow:0 1px 2px rgb(20 48 78 / .06),0 28px 54px -28px rgb(20 48 78 / .5)}
+.paper-h{font:var(--t-label);color:var(--mark);padding-bottom:var(--g2);border-bottom:1px solid var(--line)}
 .paper li{display:flex;flex-direction:column;gap:4px;padding-block:var(--g2);border-bottom:1px solid var(--line)}
 .paper li:last-child{border-bottom:0;padding-bottom:0}
 .paper s{color:var(--muted)}
 
 /* A real screen of the app in a card: a picture, or the film block */
-.shot{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g1);margin:0;min-width:0}
+.shot{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g1);margin:0;min-width:0;box-shadow:0 40px 80px -44px rgb(8 20 36 / .75)}
+/* In an opening the light sits behind it, so its glass is navy: the caption reads, and it stands out as a screen */
+.open .shot{--card:rgb(17 42 70 / .5);border-color:rgb(201 226 242 / .42)}
 .shot>img{display:block;width:100%;height:auto;border-radius:16px}
 .shot .film-box,.shot .film-play{border-radius:16px}
 .shot .film-box{border:0}
@@ -683,7 +722,8 @@ a.rw>span{font:var(--t-label);text-decoration:underline;text-underline-offset:.2
 
 /* Two doors: two cards side by side, on a phone too. A title that says what you get, a line or two, one button. */
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
-.door{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g1);min-width:0}
+.door{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g1);min-width:0;box-shadow:var(--lift)}
+[data-z="1"] .door:not(.is-white){border-color:rgb(201 226 242 / .5)}
 .door h3{font:var(--t-head)}
 .door .btn{width:100%;margin-top:auto}
 .door>p:last-of-type{margin-bottom:var(--g2)}
@@ -711,7 +751,8 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   /* The City on a phone: a band across the top that fades into the night, and the words under it */
   .open.city{display:block;min-height:0;padding-top:0}
   .open-bg{position:static;display:block;height:min(24svh,200px)}
-  .open.city::after{bottom:auto;height:min(24svh,200px);background:linear-gradient(180deg,rgb(11 21 34 / .08) 0,rgb(11 21 34 / .2) 50%,var(--night) 100%)}
+  .open.city::after{bottom:auto;height:min(24svh,200px);background:linear-gradient(180deg,rgb(27 60 98 / .04) 0,rgb(27 60 98 / .2) 50%,#1B3C62 100%)}
+  section.open.city[data-z="1"]{background:linear-gradient(180deg,#1B3C62 0,#1B3C62 min(24svh,200px),var(--blue) 70%,var(--foot) 100%)}
   .open.city>.in{padding-top:var(--g2)}
   .open.city .open-t{max-width:none}
   .nsteps,.nsteps.three{grid-template-columns:minmax(0,1fr);gap:0}
@@ -736,3 +777,15 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   .door .btn{font:var(--t-label);min-height:48px;padding-inline:var(--g1)}
 }
 @media (max-width:480px){.open-t .row>.link{justify-content:center;flex:1 1 100%}}
+
+/* ================= The three cards: the old blue, white and night, as Rise, Reposition and Build were on the site before. =================
+   Each brings its own tokens, so everything in it reads on any ground.
+   Blue is the one to look at first: the CV written for you, the programme he would recommend, the closing card.
+   Night is a piece of the app itself (its film, the example score), or the third of three. */
+.is-blue,.card.best,.is-night,:root[data-look="day"] section:is([data-z="5"],[data-z="6"]) .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--navy);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#DCEAF5;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);color:var(--fg)}
+.is-blue,.card.best{--card:linear-gradient(250deg,var(--lit),var(--blue) 66%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .5);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(20 48 78 / .7)}
+.is-night,:root[data-look="day"] section:is([data-z="5"],[data-z="6"]) .shot{--card:linear-gradient(250deg,#24507F,var(--navy) 70%);--bg:var(--card);background:var(--card);border-color:rgb(158 199 224 / .3);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 28px 60px -30px rgb(14 32 54 / .7)}
+.is-white,[data-z="3"] .rev{--bg:var(--white);background:var(--white);color:var(--fg);border-color:var(--white);box-shadow:0 1px 2px rgb(20 48 78 / .1),0 26px 54px -30px rgb(8 20 36 / .7)}
+/* A row that builds: each card a deeper blue than the last, because it comes later or holds more (light look only) */
+:root[data-look="day"] .tint2{--card:#D6E7F4;--line:#B0CFE4}
+:root[data-look="day"] .tint3{--card:#C3DCEE;--line:#9AC1DB;--muted:#36506B}

@@ -16,7 +16,8 @@
  *   14.1  the page scrolls sideways;
  *   14.2  something to tap is smaller than 44 by 44 (a link inside a sentence is let off, as the standard allows);
  *   15.1  words have less contrast with what is behind them than 4.5 to 1 (3 to 1 for large words), measured from
- *         a picture of the page with its words taken out, so a photograph or a fade behind the words counts;
+ *         a picture of the page with its words taken out, so a photograph or a fade behind the words counts
+ *         folded answers are opened and measured as well;
  *   15.2  the Tab key cannot reach a control, reaches one you cannot see, or shows no outline on it;
  *   15.5  with "reduce motion" on, anything still moves, or any words can only be seen by moving;
  *         words are underlined that are not a link or a button;
@@ -117,6 +118,7 @@ const install = () => {
         if (seen.has(e) || !e.firstChild) continue;
         const nodes = [...e.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim()); if (!nodes.length) continue;
         if (e.closest('[aria-hidden="true"],.sr,script,style,noscript,[disabled],select,option')) continue;
+        if (e.closest('details:not([open])') && !e.closest('summary')) continue;   // an answer still folded away: it is measured where a page shows it open
         const o = shown(e); if (!o) continue;
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const rg = document.createRange();
         for (const n of nodes) { rg.selectNodeContents(n); for (const r of rg.getClientRects()) { if (r.width < 1) continue; x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); } }
@@ -278,13 +280,18 @@ async function still(url, [w, h]) {
   for (const t of await page.evaluate(() => __look.falseLinks())) fail(url, w, 'words are underlined that cannot be pressed', t);
   // The top bar and the fixed bar lie over the page, so the page is measured with them out of the way, and they are
   // measured after it, at the last stop.
+  // The page is measured as it stands first; then every folded answer is opened and what was inside them is measured too.
   const over = await page.addStyleTag({ content: '#hd,#bar{visibility:hidden!important}' }), ys2 = await stops(page, h);
-  for (const y of [...ys2, -1]) {
+  for (const y of [...ys2, 'unfold', -1]) {
+    if (y === 'unfold') { if (!await page.evaluate(() => { const f = [...document.querySelectorAll('main details:not([open])')]; for (const d of f) d.open = true; return f.length; })) continue; for (const v of await stops(page, h)) await look(v); continue; }
+    await look(y);
+  }
+  async function look(y) {
     if (y < 0) { await over.evaluate(e => e.remove()); await page.evaluate(v => scrollTo(0, v), Math.round(ys2[ys2.length - 1] / 2)); await page.waitForTimeout(300); }
     else { await page.evaluate(v => scrollTo(0, v), y); await page.waitForTimeout(120); }
     const p = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, items: __look.texts() }));
     if (p.wide > 1) fail(url, w, '14.1 the still page scrolls sideways', 'by ' + p.wide + 'px');
-    if (!p.items.length) continue;
+    if (!p.items.length) return;
     const tag = await page.addStyleTag({ content: HIDE });
     const b64 = (await page.screenshot()).toString('base64');
     await tag.evaluate(e => e.remove());

@@ -25,7 +25,7 @@
 #steps .lead{max-width:none}
 .app-steps{display:grid;grid-template-columns:minmax(0,1fr);counter-reset:n}
 .app-steps>li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--g2);row-gap:4px;align-content:start;padding-block:var(--g2) var(--g3);border-top:1px solid var(--line)}
-.app-steps>li::before{content:counter(n);grid-row:1/3;font:var(--t-label);width:32px;height:32px;border-radius:50%;border:1px solid var(--fg);background:var(--fg);color:var(--inv);display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
+.app-steps>li::before{content:counter(n);grid-row:1/3;font:var(--t-label);width:32px;height:32px;border-radius:50%;background:var(--dot);color:var(--on-dot);display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
 .app-steps>li>h3,.app-steps>li>p{grid-column:2}
 .app-steps>li>.paper,.app-steps>li>.card{grid-column:1/-1;margin-top:var(--g2);align-self:start}
 @media (min-width:861px){
@@ -37,7 +37,8 @@
 .opts{display:flex;flex-direction:column;gap:var(--g1)}
 .opts li{display:flex;justify-content:space-between;align-items:center;gap:var(--g2);padding:var(--g1) var(--g2);border:1px solid var(--line);border-radius:16px;background:var(--inv)}
 .opts li span{font:var(--t-small);color:var(--muted);white-space:nowrap}
-.opts li.pick{border-color:var(--fg);font-weight:700}
+.opts li.pick{border-color:var(--navy);background:var(--navy);color:var(--cream);font-weight:700}
+.opts li.pick span{color:var(--accent)}
 
 /* What the app does after your CV: six things, a title and one line each */
 .does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g4) var(--g3)}

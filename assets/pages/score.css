@@ -63,18 +63,18 @@
 }
 
 /* The form */
-.cvs-card{position:relative;--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3)}
+.cvs-card{position:relative;--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);box-shadow:var(--lift)}
 .cvs-card form{display:flex;flex-direction:column;gap:var(--g2)}
 /* Every "free CV score" button on the site points at #score, which sits inside the form. It is placed far above the
    form so that those buttons land on the top of the page, where both ways to start can be seen. The buttons on this
    page that mean the form itself point at #send, the second way. */
 .cvs-anchor{position:absolute;top:-20000px}
 .cvs-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.cvs-drop{display:flex;align-items:center;gap:var(--g2);min-height:80px;padding:var(--g2);border:1.5px dashed var(--edge);border-radius:16px;cursor:pointer}
+.cvs-drop{display:flex;align-items:center;gap:var(--g2);min-height:80px;padding:var(--g2);border:1.5px dashed var(--edge);border-radius:16px;cursor:pointer;background:rgb(74 143 178 / .09)}
 .cvs-drop:hover,.cvs-drop.cvs-over{border-color:var(--fg);background:rgb(var(--fgc) / .05)}
 .cvs-drop.cvs-has{border-style:solid}
 .cvs-file:focus-visible+.cvs-drop{outline:2px solid var(--ring);outline-offset:3px}
-.cvs-ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--fg);color:var(--inv);display:grid;place-items:center}
+.cvs-ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--dot);color:var(--on-dot);display:grid;place-items:center}
 .cvs-ic .t,.cvs-has .cvs-ic .a{display:none}
 .cvs-has .cvs-ic .t{display:block}
 .cvs-dt{display:flex;flex-direction:column;min-width:0}
@@ -114,7 +114,7 @@
 .dial{position:relative;width:168px;height:168px}
 .cvs-dial{width:100%;height:100%;transform:rotate(-90deg)}
 .cvs-dial circle{fill:none;stroke-width:9;stroke:var(--line)}
-.cvs-dial circle+circle{stroke:var(--fg);stroke-linecap:round}
+.cvs-dial circle+circle{stroke:var(--dot);stroke-linecap:round}
 .dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dial b{font:var(--t-display);font-variant-numeric:lining-nums tabular-nums}
 .dial span{font:var(--t-small);color:var(--muted)}
@@ -123,7 +123,7 @@
 .mk+.mk{margin-top:var(--g3)}
 .mk>div{display:flex;justify-content:space-between;gap:var(--g2);font:var(--t-label);font-variant-numeric:lining-nums tabular-nums}
 .mk i{display:block;height:8px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
-.mk i::after{content:"";position:absolute;inset:0;width:calc(var(--n) * 1%);background:var(--fg);border-radius:8px}
+.mk i::after{content:"";position:absolute;inset:0;width:calc(var(--n) * 1%);background:var(--dot);border-radius:8px}
 .mk small{font:var(--t-small);color:var(--muted)}
 /* What else the report shows: plain lines under hairlines */
 .also{border-top:1px solid var(--line)}
