@@ -10,8 +10,8 @@ Every block names its ground with `data-z` and everything inside takes its colou
 
 | `data-z` | Ground | Use it for |
 | --- | --- | --- |
-| `1` | navy `#112A46`; an opening runs from it into the old blue | the opening of every page, and the footer (already set) |
-| `3` | the band: the old blue `#2D5380`, cream words, white review cards | the proof, ONE to a page: the moves people have made and what they say |
+| `1` | his dark blue `#17324F` under a City photograph (the footer and the header are its deepest tone, `#0B1D33`) | the opening of every page, and the footer (already set) |
+| `3` | the band: the dark blue over a photograph, cream words, white review cards | the proof, ONE to a page: the moves people have made and what they say |
 | `5` | pale sky `#E2EEF8`, white cards, navy words | reading sections; the closing section |
 | `6` | white, pale sky cards, navy words | reading sections, alternating with 5 |
 | `2`, `4` | navy, slate | old pages only. Do not use on a rebuilt page |
@@ -21,7 +21,8 @@ same tone are fine when the second is the `.close` card (it then brings no top p
 section's). A light panel's corners are round where it meets the opening, the band or the footer; `site.css` paints
 them, so a page does nothing for it.
 
-**The colours (Aneal, 23 December 2026: "I love the yellow tint ... but the old blue and the colours felt more SaaS").**
+**The colours (Aneal, 23 December 2026: "I love the yellow tint ... but the old blue and the colours felt more SaaS", and later that
+day "where's all the images gone? And the dark blue").**
 Never type a colour. Use the tokens, which every tone sets: `--bg` ground, `--card` a card on it, `--fg` words,
 `--title` the title of a card or a step, `--muted` captions/dates/sources only, `--mark` small labels and stars, `--dot`
 small solid shapes with `--on-dot` written in them, `--line` hairlines, `--edge` a control's border, `--inv` words on a
@@ -32,7 +33,7 @@ Yellow (`--accent`) is only the filled button and "you are here". Never cream as
 
 | Class | Looks | Use it for |
 | --- | --- | --- |
-| `is-blue` | the old blue, cream words | the one to look at first in its group, and the closing card. One to a group |
+| `is-blue` | the old blue `#2D5380`, cream words | the one to look at first in its group, and the closing card. One to a group |
 | `is-white` | white, navy words | a card that must be white wherever it stands (the £99 card on the opening of `/cv-score`) |
 | `is-night` | navy, cream words | a piece of the app itself (the example score), or the third of three |
 | `tint2`, `tint3` | sky, deeper sky | a row that builds: each card comes later, or holds more, than the last (the four steps, the plans) |
@@ -100,14 +101,23 @@ Home (a real picture beside the words; `.byline` is the phone's small photograph
 ```
 An inner page about the app or the first step (`/cv-score`, `/job-search-os`, `/programmes`, `/results`, `/about`,
 articles): the same, with a real picture in `.open-pic` (a `.shot`, a `.paper`, his photograph) or with no
-`.open-pic` at all, in which case use `<div class="in">` in place of `<div class="in open-in">`. No building.
+`.open-pic` at all, in which case use `<div class="in">` in place of `<div class="in open-in">`.
 
-A page about working with Aneal (`/coaching`, `/rise`, `/reposition`, `/build`, `/one-to-one`, `/training`): ONE
-City photograph behind the words, a different one on each page. The veil is light, the night sits only behind the
-words; on a phone the picture is a band across the top and the words are under it.
+**The City photographs.** Every opening has one behind its words, every band (`data-z="3"`) has one, and so does every
+closing card, as on the site before. The band is the Thames at dusk and the close is the City, unless the opening
+already used that picture. The dark blue is laid over a photograph only where the words are; `site.css` does it, so a page
+only places the picture, first thing inside the block. A phone gets the square `-s` cut, with the tops of the
+buildings just under the header. In an opening the class is `open-bg` with `fetchpriority="high"`; in a band it is
+`band-bg` and in a closing card `card-bg`, both with `loading="lazy"`. `card-top` is a photograph across the top of a card
+that opens another page (the three paths on `/coaching`).
+On `/coaching` and `/programmes` the opening also has the class `me` and Aneal in front of the City (`open-me`,
+`aneal-fx.webp`); his small round picture steps aside there. On a phone 720 pixels tall or less the City stands alone.
+
+A page about working with Aneal (`/coaching`, `/rise`, `/reposition`, `/build`, `/one-to-one`, `/training`) has no picture
+beside its words, so it adds the class `city`: a taller opening, with the photograph clear at the right.
 ```html
 <section class="open city" id="top" data-z="1">
-  <img class="open-bg" src="/img/cv-river.jpg" alt="" width="1600" height="900" fetchpriority="high"><!-- the picture's real size: `file img/<name>` -->
+  <picture class="city-ph"><source media="(max-width:860px)" srcset="/img/cv-river-s.webp" width="900" height="900"><img class="open-bg" src="/img/cv-river.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
   <div class="in"><div class="open-t">
     <p class="eyebrow">Coaching with Aneal</p>
     <h1>Go higher where you already are</h1>

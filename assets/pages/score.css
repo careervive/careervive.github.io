@@ -6,6 +6,10 @@
 /* ---------- /cv-score: the opening. Both ways to start, side by side, on the first screen ---------- */
 .ways>.in{display:flex;flex-direction:column;gap:var(--g3)}
 .ways .open-t,.ways h1{max-width:none}
+/* The free score in his old blue beside the CV in white, over the City, as Rise and Reposition stood on the home page before */
+.ways .door:not(.is-white){--card:linear-gradient(200deg,var(--lit),var(--blue) 70%);background:var(--card);border-color:rgb(158 199 224 / .6)}
+/* The two lines over the cards run wider than on another page, so the dark blue reaches further across */
+@media (min-width:861px){.open.ways::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 36%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .88) 44%,rgb(18 42 70 / .78) 70%,rgb(23 50 79 / .4) 86%,rgb(23 50 79 / .24) 100%)}}
 /* Aneal's small round photograph beside the standfirst */
 .who{display:flex;align-items:center;gap:var(--g2);max-width:none}
 .who img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover}

@@ -121,7 +121,7 @@ for (const f of pages) {
   for (const e of els) {
     // Nothing is loaded from another site, and everything a page uses exists.
     const loads = [];
-    if (['script', 'img', 'source', 'video', 'audio', 'iframe', 'track'].includes(e.tag)) loads.push(attr(e.attrs, 'src'), attr(e.attrs, 'poster'));
+    if (['script', 'img', 'source', 'video', 'audio', 'iframe', 'track'].includes(e.tag)) loads.push(attr(e.attrs, 'src'), attr(e.attrs, 'srcset'), attr(e.attrs, 'poster'));
     if (e.tag === 'link' && /stylesheet|preload|icon|manifest|modulepreload/.test(attr(e.attrs, 'rel') || '')) loads.push(attr(e.attrs, 'href'));
     for (const u of loads.filter(Boolean)) {
       if (/^(https?:)?\/\//.test(u)) fail(f, 'loads from another site', u);

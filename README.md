@@ -32,9 +32,10 @@ and has far less to read. What that means for anyone working on the site:
   there for anyone who wants a person, and the free CV score is the first step everywhere.
 - **One job and one main button to a page.** Before adding a section, take one away. Nothing is said twice on a page.
 - **The colours are his blues and one yellow** (Aneal, 23 December 2026: "I love the yellow tint ... but the old blue and
-  the colours felt more SaaS"). A page opens on navy falling into the old blue (`#2D5380`), then it is white and pale sky,
-  with one band of the old blue for the proof and a blue card to close on. Three cards side by side can be blue, white and
-  night, as Rise, Reposition and Build were on the site before, and "Vive" in the name is sky blue again.
+  the colours felt more SaaS", then "where's all the images gone? And the dark blue"). A page opens on a photograph of the
+  City under his dark blue (`#17324F`), then it is white and pale sky, with one dark blue band over the Thames for the proof
+  and a card in the old blue (`#2D5380`) over the City to close on. Three cards side by side can be blue, white and night,
+  as Rise, Reposition and Build were on the site before, and "Vive" in the name is sky blue again.
   `tools/PATTERNS.md` says which colour does which job and shows every piece a page is built from, with its markup. A page
   file only places those pieces: it never sets a colour or a text size.
 - **Nothing moves as you scroll.** The held scenes, the sliding strips and the dots are gone from the pages. Their old

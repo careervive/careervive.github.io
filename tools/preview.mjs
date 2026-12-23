@@ -41,7 +41,7 @@ for (const f of pages) {
   let html = readFileSync(join(root, f), 'utf8');
   html = html.replace(/<html\b/, '<html data-preview="1"');
   html = html.replace(/<script src="\/consent\.js" defer><\/script>\n?/, '');
-  html = html.replace(/\b(href|src|poster|action)="(\/[^"]*)"/g, (all, a, u) => { const t = target(u); if (!t) return all; return a + '="' + up + (built(t) ? t : 'soon.html') + '"'; });
+  html = html.replace(/\b(href|src|srcset|poster|action)="(\/[^"]*)"/g, (all, a, u) => { const t = target(u); if (!t) return all; return a + '="' + up + (built(t) ? t : 'soon.html') + '"'; });
   html = html.replace(/url\((['"]?)\/(?!\/)/g, 'url($1' + up);
   html = html.replace(/<a\b([^>]*\bhref="https?:\/\/[^"]*"[^>]*)>/g, (all, a) => /\btarget=/.test(a) ? all : '<a' + a + ' target="_blank" rel="noopener">');
   html = html.split('https://cvcrm-production.up.railway.app').join('https://preview.invalid');

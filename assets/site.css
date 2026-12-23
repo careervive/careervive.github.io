@@ -1,16 +1,17 @@
 /*
  * CareerVive: the shared look of every page (December 2026; the launch build of 23 December 2026).
  *
- * The colours (Aneal, 23 Dec 2026: "the old blue and the colours felt more SaaS"). A page opens on navy falling into
- * the old blue, then it is daylight, white and pale sky, with one band of the old blue for the proof. Each block names
+ * The colours (Aneal, 23 Dec 2026: "the old blue and the colours felt more SaaS", then "where's all the images gone?
+ * And the dark blue"). A page opens on the City in his dark blue, then it is daylight, white and pale sky, with one dark
+ * blue band over the Thames for the proof, and a card in the old blue over the City to close on. Each block names
  * the ground it stands on with data-z, and everything inside it takes its colours from that tone's tokens, never from
  * a colour typed into a component:
  *   --bg the ground, --card a card on it, --fg words, --title the title of a card or a step, --muted captions and
  *   dates, --mark small labels and stars, --dot small solid shapes (step circles, ticks, the dial) and --on-dot what
  *   is written in them, --line hairlines, --edge the border of a control, --uline the line under a link, --inv words
  *   on a fill of --fg, --field a form field, --ring the keyboard's outline, --lift a card's shadow.
- *   data-z 1 the opening of every page, and the footer (navy).
- *   data-z 3 the band: the old blue, one to a page, for the moves people have made and what they say.
+ *   data-z 1 the opening of every page, a City photograph under the dark blue, and the footer.
+ *   data-z 3 the band: the dark blue over a photograph, one to a page, for the moves people have made and what they say.
  *   data-z 5 pale sky with white cards, 6 white with pale sky cards: the daylight panels, navy words. Their corners are
  *   round where they meet the opening, the band or the footer. They are light only while <html data-look="day">, which
  *   every page sets; ?look=night on an address shows the same page dark. (2 navy and 4 slate: old pages only.)
@@ -35,11 +36,11 @@
 
 :root{color-scheme:dark;
 /* His blues, darkest first, each with one job (23 Dec 2026: "the old blue and the colours felt more SaaS") */
---night:#112A46;--navy:#14304E;--blue:#2D5380;--lit:#3A6A9E;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#E2EEF8;--white:#FFFFFF;
+--night:#0B1D33;--navy:#17324F;--blue:#2D5380;--lit:#3A6A9E;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#E2EEF8;--white:#FFFFFF;
 --cream:#F5F3EE;--accent:#F5B841;--slate:#465D7E;--dawn:#5B7397;
 --ink:#14304E;--ink2:#46617C;--rule:#C6DAE9;--sheet:var(--mist);
 --mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--lift:none;--corner:40px;
---foot:#315B8D;--band1:#305888;--band2:#294D78;/* the lowest edge of an opening; the top and the foot of the band */
+--foot:var(--navy);--band1:var(--navy);--band2:var(--navy);/* the lowest edge of an opening; the top and the foot of the band */
 --bg:var(--slate);--card:var(--navy);--next:var(--dawn);
 --fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(245 243 238 / .6);--ring:var(--white);
 --muted:rgb(245 243 238 / .88);--line:rgb(245 243 238 / .22);--edge:rgb(245 243 238 / .5);--raised:var(--night);
@@ -68,8 +69,8 @@ body{background:var(--night);color:var(--fg);font:var(--t-body);margin:0;overflo
 :root[data-look="day"] [data-z="5"],:root[data-look="day"] [data-z="6"],.paper,.is-white,[data-z="3"] .rev{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--white);--field:var(--white);--btn-line:#BC7C08;--ghost:var(--blue);--ring:var(--blue);--muted:var(--ink2);--line:var(--rule);--edge:#5C86A9;--next:var(--rule);--mark:var(--petrol);--title:var(--blue);--dot:var(--blue);--on-dot:var(--white);--uline:var(--steel);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .4)}
 :root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white)}
 :root[data-look="day"] [data-z="6"]{--bg:var(--white);--card:#EAF3FA}
-/* The old blue as a band: one to a page, for the proof (the moves people have made and what they say) */
-section[data-z="3"]{background:linear-gradient(180deg,var(--band1),var(--band2))}
+/* The band: one to a page, for the proof (the moves people have made and what they say). Its photograph is further down */
+section[data-z="3"]{background:var(--navy)}
 /* Where a light panel meets the opening, the band or the footer, its corners are round, as the panels on the site before
    were. Behind the panel lies a strip of the dark neighbour's own colour (--ct above, --cb below) that reaches 2px into
    the neighbour, and the round panel lies on it (two light panels overlap by 1px in the same way). So nothing on the
@@ -130,6 +131,13 @@ blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
 .skip:focus{top:var(--g1)}
 .hd{position:relative;z-index:50;background:var(--night);color:var(--cream);--muted:rgb(245 243 238 / .76);--line:rgb(245 243 238 / .16);--edge:rgb(245 243 238 / .42)}
 .js .hd{position:sticky;top:0;transition:transform .25s ease-out}
+/* At the very top of a page the photograph runs up behind the header. As the page moves the header fills with its own
+   dark blue. A browser without scroll timelines, or a visitor who asks for less motion, has it filled from the start. */
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+  .hd{animation:hd-fill linear both;animation-timeline:scroll(root);animation-range:0 90px}
+  .hd:has(details[open]){animation:none}
+}}
+@keyframes hd-fill{from{background-color:rgb(11 29 51 / 0)}to{background-color:var(--night)}}
 .hd-in{max-width:1080px;margin:0 auto;height:var(--hd);display:flex;align-items:center;gap:var(--g2);padding-left:max(var(--g2),env(safe-area-inset-left,0px));padding-right:max(var(--g2),env(safe-area-inset-right,0px))}
 .logo{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;min-height:44px;font:600 1.3rem/1 var(--display);letter-spacing:.03em;flex:none}
 .logo img{display:block;width:36px;height:36px}
@@ -644,12 +652,16 @@ body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
    photograph behind them on the pages about working with Aneal (.open.city and .open-bg), or on words alone. */
 .open{padding-block:var(--g4) var(--g5);overflow:hidden}
 .open>.in{position:relative;z-index:1;width:100%}
-/* The opening goes from navy into the old blue, brightest at its foot, like first light along a horizon. Where a picture
-   of the app or of Aneal stands beside the words, a soft light sits behind the picture and nowhere else. A phone reaches
-   the blue sooner, so the first screen is blue. */
-section.open[data-z="1"]{--sun:linear-gradient(0deg,transparent,transparent);background:var(--sun),linear-gradient(180deg,var(--night) 0,#1F426B 36%,var(--blue) 74%,var(--foot) 100%)}
-@media (min-width:861px){section.open[data-z="1"]:has(.open-pic,.shot,.thanks-v){--sun:linear-gradient(0deg,var(--foot) 0,rgb(49 91 141 / 0) 22%),radial-gradient(44% 54% at 80% 58%,rgb(98 151 206 / .5) 0,rgb(98 151 206 / 0) 100%)}}
-@media (max-width:860px){section.open[data-z="1"]{background:linear-gradient(180deg,var(--night) 0,#1F426B min(200px,34%),var(--blue) min(520px,74%),var(--foot) 100%)}}
+/* His City photographs (Aneal, 23 Dec 2026: "where's all the images gone? And the dark blue"). One stands behind the
+   words of every opening, one behind the band and one behind the closing card, as on the site before. Each is an <img>
+   in a <picture class="city-ph"> (a phone gets the smaller, square one). The dark blue is laid over it only where the
+   words are, so the buildings stay clear beside them, and the picture always ends in the ground's own dark blue. */
+.city-ph{display:contents}
+.city-ph>source{display:none}
+.open-bg,.band-bg,.card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:saturate(1.2)}
+section.open[data-z="1"]{background:var(--foot)}
+main>.open:first-child{margin-top:calc(-1*var(--hd));padding-top:calc(var(--hd) + var(--g4))}
+.open::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 36%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .88) 36%,rgb(18 42 70 / .58) 60%,rgb(23 50 79 / .3) 82%,rgb(23 50 79 / .22) 100%)}
 .open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g4);align-items:center}
 .open-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2);max-width:680px}
 .open-t .row{margin-top:var(--g1)}
@@ -664,11 +676,14 @@ section.open[data-z="1"]{--sun:linear-gradient(0deg,transparent,transparent);bac
 /* The proof under an opening's buttons: short facts on one line, over a hairline */
 .trust{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g3);align-self:stretch;font:var(--t-label);padding-top:var(--g2);border-top:1px solid var(--line)}
 .trust .stars{font:inherit;letter-spacing:.12em;margin-right:var(--g1)}
-/* The City behind the words: the picture is shown almost clean, and the night is laid only where the words are */
-.open.city{display:flex;align-items:center;min-height:min(76svh,660px)}
-.open-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.open.city::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--foot) 0,rgb(49 91 141 / 0) 24%),linear-gradient(90deg,#17375B 0,#1D4069 34%,rgb(33 70 112 / .86) 50%,rgb(45 83 128 / .26) 76%,rgb(45 83 128 / .06) 100%)}
+/* A page about working with Aneal has no picture beside its words, so its photograph is the picture */
+.open.city{display:flex;align-items:center;min-height:min(82svh,724px)}
+.open.city::after{background:linear-gradient(0deg,var(--foot) 0,rgb(23 50 79 / 0) 34%),linear-gradient(180deg,rgb(11 29 51 / .74) 0,rgb(11 29 51 / .5) 64px,rgb(11 29 51 / 0) 170px),linear-gradient(90deg,rgb(11 29 51 / .95) 0,rgb(14 36 61 / .9) 34%,rgb(20 46 76 / .62) 52%,rgb(23 50 79 / .14) 78%,rgb(23 50 79 / .04) 100%)}
 .open.city .open-t{max-width:min(560px,48%)}
+/* Aneal in front of the City, as he stood on the site before (.open.me): the pages where he is what you choose. His
+   small round picture steps aside, so he is there once. */
+.open-me{position:absolute;bottom:0;right:max(calc(50% - 560px),0px);height:min(calc(100% - var(--hd) - 8px),620px);width:auto;max-width:none;pointer-events:none;filter:saturate(1.1) contrast(1.02)}
+@media (min-width:861px){.open.me .byline img{display:none}}
 /* Between a tablet and a laptop the words get a little more of the width, so a title holds to two or three lines */
 @media (min-width:861px) and (max-width:1199px){.open.city .open-t{max-width:min(560px,56%)}}
 
@@ -678,6 +693,18 @@ section.open[data-z="1"]{--sun:linear-gradient(0deg,transparent,transparent);bac
 .nsteps>li{counter-increment:n;display:flex;flex-direction:column;gap:var(--g1);padding-top:var(--g2);border-top:1px solid var(--line)}
 .nsteps>li::before{content:counter(n);font:var(--t-label);width:32px;height:32px;border-radius:50%;background:var(--dot);color:var(--on-dot);display:flex;align-items:center;justify-content:center;margin-bottom:var(--g1);font-variant-numeric:lining-nums}
 .nsteps h3{font:var(--t-head)}
+
+/* The band's photograph: the Thames at dusk, behind the moves and the reviews */
+section[data-z="3"]{overflow:hidden}
+[data-z="3"]>.in{position:relative;z-index:1}
+section[data-z="3"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--band1) 0,rgb(23 50 79 / 0) 34%,rgb(23 50 79 / 0) 58%,var(--band2) 100%),linear-gradient(90deg,rgb(13 34 58 / .82) 0,rgb(16 39 66 / .74) 60%,rgb(18 42 70 / .66) 100%)}
+/* The closing card's photograph: the City at the right on a laptop, across the top on a phone */
+.close .card.is-blue{position:relative;overflow:hidden;isolation:isolate}
+.close .card.is-blue>:not(.city-ph){position:relative;z-index:1}
+.close .card.is-blue::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--blue) 0,var(--blue) 44%,rgb(45 83 128 / .74) 63%,rgb(45 83 128 / .1) 96%)}
+@media (min-width:861px){.close .card.is-blue>:not(.city-ph){max-width:min(600px,60%)}}
+/* A card that opens another page about working with him carries that page's photograph */
+.card>.city-ph>.card-top{display:block;width:calc(100% + 2*var(--g3));max-width:none;height:168px;object-fit:cover;margin:calc(-1*var(--g3)) calc(-1*var(--g3)) var(--g1);border-radius:23px 23px 0 0}
 
 /* Three whole reviews, standing still */
 .revs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
@@ -750,13 +777,17 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   .open-pic{display:none}
   .open-t{gap:12px}
   .open-t .row{margin-top:4px;align-self:stretch}
-  /* The City on a phone: a band across the top that fades into the night, and the words under it */
-  .open.city{display:block;min-height:0;padding-top:0}
-  .open-bg{position:static;display:block;height:min(24svh,200px)}
-  .open.city::after{bottom:auto;height:min(24svh,200px);background:linear-gradient(180deg,rgb(27 60 98 / .04) 0,rgb(27 60 98 / .2) 50%,#1B3C62 100%)}
-  section.open.city[data-z="1"]{background:linear-gradient(180deg,#1B3C62 0,#1B3C62 min(24svh,200px),var(--blue) 70%,var(--foot) 100%)}
-  .open.city>.in{padding-top:var(--g2)}
+  /* The City on a phone: clear at the top of the screen, then the dark blue comes up under the words. --room is the
+     clear part. It grows with the height of the phone, so the main button is on the first screen of a small one too. */
+  .open{--room:clamp(0px,calc(38svh - 236px),92px)}
+  main>.open:first-child{padding-top:calc(var(--hd) + var(--g2) + var(--room))}
+  .open.city{display:block;min-height:0}
+  .open-bg{height:calc(var(--hd) + var(--room) + 330px)}
+  .open::after,.open.city::after{background:linear-gradient(180deg,rgb(11 29 51 / .88) 0,rgb(11 29 51 / .76) calc(var(--hd) - 16px),rgb(11 29 51 / .46) calc(var(--hd) + 14px),rgb(11 29 51 / .3) calc(var(--hd) + var(--room)*.5),rgb(12 31 54 / .48) calc(var(--hd) + var(--room)*.85),rgb(13 34 58 / .75) calc(var(--hd) + var(--room) + 14px),rgb(18 42 70 / .86) calc(var(--hd) + var(--room) + 130px),var(--foot) calc(var(--hd) + var(--room) + 330px))}
   .open.city .open-t{max-width:none}
+  .open.me{--room:clamp(0px,calc(60svh - 330px),176px)}
+  .open-me{top:calc(var(--hd) - 2px);bottom:auto;right:2px;height:calc(var(--room) + 30px)}
+  .open.me .byline img{display:none}
   .nsteps,.nsteps.three{grid-template-columns:minmax(0,1fr);gap:0}
   .nsteps>li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--g2);row-gap:4px;padding-block:var(--g2)}
   .nsteps>li::before{grid-row:1/3;margin:0}
@@ -771,6 +802,11 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   /* His photograph fills the width of a phone, cut wide, so there is no empty half beside it */
   .person>img{aspect-ratio:3/2;object-position:50% 14%}
   .close .card{padding:var(--g3)}
+  .band-bg{height:440px}
+  section[data-z="3"]::after{background:linear-gradient(180deg,var(--band1) 0,rgb(16 39 66 / .68) 80px,rgb(18 42 70 / .78) 240px,var(--navy) 440px)}
+  .close .card.is-blue{padding-top:148px}
+  .card-bg{height:240px}
+  .close .card.is-blue::after{background:linear-gradient(180deg,rgb(45 83 128 / .08) 0,rgb(45 83 128 / .5) 120px,var(--blue) 240px)}
 }
 /* On a phone cards stand close together, so their shadows are short: no grey between them */
 @media (max-width:860px){
@@ -784,6 +820,9 @@ section[data-z="5"]+.close[data-z="5"],section[data-z="6"]+.close[data-z="6"]{pa
   .door .btn{font:var(--t-label);min-height:48px;padding-inline:var(--g1)}
 }
 @media (max-width:480px){.open-t .row>.link{justify-content:center;flex:1 1 100%}}
+/* On a short phone there is no room for him above the words, so the City stands alone and his small picture comes back */
+@media (max-width:860px) and (max-height:700px){.open-me{display:none}.open.me .byline img{display:block}}
+@media (max-width:860px) and (max-height:720px){.open::after,.open.city::after{background:linear-gradient(180deg,rgb(11 29 51 / .86) 0,rgb(11 29 51 / .72) var(--hd),rgb(18 42 70 / .84) calc(var(--hd) + 130px),var(--foot) calc(var(--hd) + var(--room) + 330px))}}
 
 /* ================= The three cards: the old blue, white and night, as Rise, Reposition and Build were on the site before. =================
    Each brings its own tokens, so everything in it reads on any ground.
