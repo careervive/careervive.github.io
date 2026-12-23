@@ -1,21 +1,30 @@
 /* The free CV score page (/cv-score) and the page after it (/cv-score-introduction).
    The form's own markup and script are the live ones, untouched. These styles dress the classes they use. */
-.shero{min-height:min(92svh,900px);display:flex;align-items:center;overflow:hidden;padding-block:var(--g5) var(--g4)}
-.shero .in{position:relative;z-index:1;width:100%}
-.sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--g5);row-gap:var(--g3);grid-template-areas:"head card" "pts card" "say card" "buy card";align-items:start}
-.sgrid .sh{grid-area:head;display:flex;flex-direction:column;gap:var(--g2)}
-.sgrid .sp{grid-area:pts}
-.sgrid .sc{grid-area:card}
-.sgrid .ss{grid-area:say;align-self:start}
-/* The second way in: pay for the CV to be written, there and then (Aneal, 22 Dec 2026). The price is the price file's. */
-.sgrid .sb{grid-area:buy;display:flex;flex-direction:column;gap:var(--g2);padding-top:var(--g3);border-top:1px solid var(--line)}
-.sb .row small,.end .row small{font:var(--t-small);color:var(--muted)}
-.sgrid h1{max-width:20ch;font:var(--t-title)}
-.sgrid .ticklist li{color:var(--cream)}
+/* The top of the page is a fork (Aneal, 22 Dec 2026: "the customer chooses their path"). One way is to have your
+   CV written now: the price from the price file, and the film of the app. The other is to send your CV in for the
+   free score, which is where coaching and working out your direction begin. The form belongs to the second way.
+   On a laptop the two stand side by side with "or" between them; on a phone the first is above the second. */
+.shero{overflow:hidden;padding-block:var(--g4) var(--g5)}
+.shero .in{position:relative;z-index:1}
+.fk-h h1{max-width:none;font:var(--t-title)}
+.fk-h .lead{max-width:62ch}
+.fk-h .lead a,.fk>.small a{color:var(--cream);text-underline-offset:.2em}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:var(--g4);align-items:start}
+.fk{display:flex;flex-direction:column;gap:var(--g2);min-width:0}
+.fk h2{font:var(--t-head);max-width:28ch}
+.fk>p:not(.tag):not(.small){color:var(--muted)}
+.fk .ticklist li{color:var(--cream)}
+.fk .film-play{padding-top:8%}
+.fk .row small,.end .row small{font:var(--t-small);color:var(--muted)}
+.fk-or{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:var(--g2);font:var(--t-label);color:var(--muted)}
+.fk-or::before,.fk-or::after{content:"";flex:1;width:1px;background:var(--line)}
 
 .cvs-card{position:relative;--bg:var(--card);background:var(--bg);border:1px solid var(--cream);border-radius:24px;padding:var(--g3)}
 .cvs-card form{display:flex;flex-direction:column;gap:var(--g2)}
-.cvs-anchor{position:absolute;top:-110px}
+/* Every "free CV score" button on the site points at #score, which sits inside the form. It is placed far above the
+   form so that those buttons land on the top of the page, where both ways to start can be seen. The buttons on this
+   page that mean the form itself point at #send, the second way. */
+.cvs-anchor{position:absolute;top:-4000px}
 .cvs-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .cvs-drop{display:flex;align-items:center;gap:var(--g2);min-height:80px;padding:var(--g2);border:1.5px dashed rgb(245 243 238 / .6);border-radius:16px;cursor:pointer}
 .cvs-drop:hover,.cvs-drop.cvs-over{border-color:var(--cream);background:rgb(245 243 238 / .06)}
@@ -80,8 +89,11 @@
 .cvs-play:active{transform:scale(.97)}
 
 @media (max-width:860px){
-  .shero{min-height:0;padding-block:var(--g4)}
-  .sgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "pts" "say" "buy"}
+  .shero{padding-block:var(--g3) var(--g4)}
+  .shero>.in{gap:var(--g3)}
+  .fork{grid-template-columns:minmax(0,1fr);row-gap:var(--g3)}
+  .fk-or{flex-direction:row}
+  .fk-or::before,.fk-or::after{width:auto;height:1px}
   .dialrow{grid-template-columns:minmax(0,1fr)}
   .thanks{padding-block:var(--g3) var(--g2)}
   .thanks .stack{gap:var(--g1)}

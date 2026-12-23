@@ -1,7 +1,7 @@
 /*
  * CareerVive: what every page does (December 2026).
  *
- * The menu, the scroll scenes, the fixed bar, "Find where to start", the form that goes to Aneal, and the anonymous
+ * The menu, the scroll scenes, the fixed bar, "Find where to start", the films, the form that goes to Aneal, and the anonymous
  * counts that tell the CRM which way in people use. Each page's own script (assets/pages/<page>.js) builds on the
  * small toolkit this file leaves on window.CV.
  *
@@ -367,10 +367,25 @@
     });
   }
 
+  /* ---------- Films: a poster and one play button. The film itself is fetched only when it is played ---------- */
+  // The page carries a plain <video controls preload="none">, so a film plays with scripts off. With scripts on, the
+  // browser's controls step aside for one large play button until the film is started.
+  function films() {
+    $$('[data-film]').forEach(box => {
+      const v = $('video', box), b = $('.film-play', box); if (!v || !b) return;
+      v.removeAttribute('controls'); b.hidden = false;
+      b.addEventListener('click', () => {
+        b.hidden = true; v.setAttribute('controls', '');
+        try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the controls are there to press */ }
+        v.focus({ preventScroll: true });
+      });
+    });
+  }
+
   W.CV = { $, $$, clamp, FX, PREVIEW, ENTRY, onFrame, req, through, pinned, near, pinHook, count, enquire, enquiriesOn, opening };
 
   doc.addEventListener('DOMContentLoaded', () => {
-    header(); fixedBar(); pins(); story(); paths(); drift(); who(); start(); forms();
+    header(); fixedBar(); pins(); story(); paths(); drift(); who(); start(); forms(); films();
     if (W.CV_OFFERS && W.CV_OFFERS.fill) W.CV_OFFERS.fill(doc);
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
     req(); count('view');

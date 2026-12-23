@@ -34,7 +34,7 @@ and one free first step.
 | `/one-to-one` | `one-to-one.html` | Way in 3, single sessions with Aneal | `one-to-one` |
 | `/training` | `training.html` | Way in 4, leadership and AI training | `training` |
 | `/programmes` | `programmes.html` | Every programme with its price, and "build your own" around a budget | `programmes` |
-| `/cv-score` | `cv-score.html` | The free first step. The form is first on the page | `cv-score` |
+| `/cv-score` | `cv-score.html` | The free first step, and the two ways to start (see "The films, and the two ways to start") | `cv-score` |
 | `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through | `thanks` |
 | `/results`, `/about` | | Reviews, and Aneal's story | `results`, `about` |
 | `/articles/` | `articles/index.html` | The list of articles, newest first | `articles` |
@@ -43,7 +43,8 @@ and one free first step.
 | any address that is not there | `404.html` | "This page has moved on", with "Find where to start" | `other` |
 
 Every page ends by pointing at the other ways in and at the free CV score, so the site reads as one thing. Prices
-are shown on `/programmes` and `/job-search-os` only.
+are shown on `/programmes` and `/job-search-os`, and since 22 December 2026 the price of Your CV is on `/cv-score`
+too, on its "Get your CV done" buttons (Aneal: "Get your CV doen for £99").
 
 The other `.html` files are small forwarding pages for old or likely addresses (`/platform`, `/app`, `/packages`,
 `/pricing`, `/vision-call` and so on). Leave them as they are. To add one, copy `platform.html` and change the
@@ -79,18 +80,20 @@ address it names in four places.
 
 ## The checks
 
-Run all five before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
+Run all six before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
 
 ```
 node tools/check.mjs     # the files: shared blocks, links, the kept form, the legal words, the voice rules, the style rules
 node tools/prices.mjs    # the prices: the price file against the app's own list, and the rule for the date
 node tools/form.mjs      # the CV score form and the cookie choice, driven in a browser against a stand-in for the CRM
 node tools/builder.mjs   # the Programmes page: every programme and every amount adds up, and the message to Aneal is right
+node tools/films.mjs     # the films (nothing fetched until played, the right copy for a phone, and they start), and the
+                         # two ways to start on the CV score page
 node tools/look.mjs      # every page on a phone, a tablet and a laptop: contrast, tap sizes, the keyboard, less movement,
                          # and a slow walk down each page with movement on, for words that never show
 ```
 
-`npm test` runs the five in that order. `form.mjs`, `builder.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
+`npm test` runs the six in that order. `form.mjs`, `builder.mjs`, `films.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
 site on your own computer and answer for the CRM themselves, so nothing is sent anywhere. `look.mjs` takes about a
 minute a page; `node tools/look.mjs --pages /,/programmes` looks at only those.
 
@@ -115,7 +118,42 @@ It is the same contract as the Kajabi page it first replaced, so the CRM needs n
 - Before moving on, the page stores `cvs-score-page` and `cvs-sent` in the tab's session storage. The next page uses `cvs-sent` to count one Meta Lead, and only if the Meta pixel (`fbq`) is on the page.
 - The CRM answers only the web addresses on its allowed list (`CVA_CORS_ORIGINS`). A copy of the site on any other address cannot send a CV or show a reader count.
 
-`node tools/form.mjs` proves all of this in a browser, and the cookie choice with it (81 checks). No CV is ever sent to the real CRM by a check.
+`node tools/form.mjs` proves all of this in a browser, and the cookie choice with it (82 checks). No CV is ever sent to the real CRM by a check.
+
+## The films, and the two ways to start (22 December 2026)
+
+Aneal, 22 December 2026: "can we embed them into my website and launch the new site? ... on the cv-score page, I think
+we should embed the video of the app and try to upsell the £99 deal straight away. Or if they want to talk more coaching
+and direction they can send in their CV to book. A call. This means the customer chooses their path."
+
+**The two films.** Each is 60 seconds, with music and no speech, and each is kept in `media/` as two web copies: one
+for a laptop (`-1080.mp4`) and a smaller one for a phone (`-720.mp4`). The masters are not in this repository.
+
+| Film | Files | Where it is shown | Poster |
+| --- | --- | --- | --- |
+| How CareerVive works, with Aneal's drawn picture | `media/careervive-story-film-*.mp4` | `/`, after the three stages | `img/film-story.webp` |
+| The app's own screens | `media/careervive-app-film-*.mp4` | `/job-search-os`, under "What Job Search OS is", and `/cv-score`, in the first way | `img/film-app.webp`, `img/film-cv.webp` |
+
+A film is the shared block `<figure class="film" data-film>` (styles in `assets/site.css`, the play button in
+`assets/site.js`): a plain `<video controls preload="none" playsinline>` with a poster, the phone copy first. Nothing of
+a film is fetched until it is played. With scripts on there is one cream play button over the poster, and with scripts
+off the browser's own controls. To change a film, replace both copies under the same names, and make the poster again
+from a frame of it. The person and the figures on the app's screens are invented, and the line under each film says so.
+
+**The two ways to start.** `/cv-score` opens on two ways, side by side on a laptop with "or" between them, and one
+above the other on a phone:
+
+1. **Get your CV done.** The button goes to the app's CV page with the price from `assets/offers.js`, and the film of
+   the app is under it.
+2. **Coaching and direction.** The form, as it was: send in your CV for the free score. The page says the Vision Call
+   is by invitation ("If it's a fit, I'll invite you to a Vision Call"), as the rest of the site does.
+
+Every "free CV score" button on the site still points at `/cv-score#score`. That anchor is inside the form, which must
+not change, so `assets/pages/score.css` places it far above the form: those buttons land on the top of the page, where
+both ways can be seen. The buttons on the page that mean the form itself point at `#send`, the second way.
+`tools/form.mjs` used to ask for the "Add your CV" box on a phone's first screen; it now asks for the link to the form
+there, and that the link brings the box on to the screen (changed by design). `node tools/films.mjs` holds the rest
+(99 checks).
 
 ## Counting where people come in (switched off)
 

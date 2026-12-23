@@ -190,7 +190,13 @@ for (const [body, want] of [[{ detail: 'That file is over 10 MB. Please send a s
   await ctx.addInitScript(() => { try { localStorage.setItem('cv-cookie-choice', JSON.stringify({ choice: 'reject', at: Date.now() })); } catch (e) {} });
   await ctx.route(u => !u.href.startsWith(base) && !u.href.startsWith('data:'), r => r.abort());
   const page = await ctx.newPage(); await page.goto(base + '/cv-score', { waitUntil: 'load' });
-  ok(await page.evaluate(() => { const r = document.getElementById('cvs-drop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'on a 360 by 640 phone the "Add your CV" box is on the first screen');
+  // Until 22 Dec 2026 this asked for the "Add your CV" box on the first screen. The page now opens on two ways to
+  // start, and on a phone the form is the second (Aneal: "the customer chooses their path"), so the first screen has
+  // to name the form with a link, and that link has to bring the box on to the screen. Changed by design.
+  const toForm = '.fk-h .lead a[href="#send"]';
+  ok(await page.evaluate(s => { const a = document.querySelector(s); if (!a) return false; const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, toForm), 'on a 360 by 640 phone the first screen has the link to the form');
+  await page.click(toForm);
+  ok(await page.waitForFunction(() => { const r = document.getElementById('cvs-drop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, null, { timeout: 4000 }).then(() => true, () => false), 'on a 360 by 640 phone that link brings the "Add your CV" box on to the screen');
   await page.setInputFiles('#cvs-file', PDF);
   await page.evaluate(() => { document.getElementById('cvs-more').open = true; });
   const small = await page.evaluate(() => [...document.querySelectorAll('#cvs-card textarea, #cvs-card input:not(.cvs-hp):not(.cvs-file):not([type=checkbox]), #cvs-card button, #cvs-card summary, #cvs-card label.cvs-check, #cvs-drop')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [e.id || e.className, Math.round(r.width), Math.round(r.height)]; }).filter(x => x[1] < 44 || x[2] < 44));

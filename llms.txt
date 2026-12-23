@@ -17,7 +17,7 @@
 ## Pages
 
 - [Home](https://www.careervive.io/): what CareerVive does, and the four ways in
-- [Free CV score](https://www.careervive.io/cv-score): send a CV and get a score out of 100
+- [Free CV score](https://www.careervive.io/cv-score): send a CV and get a score out of 100, or have your CV written for the job you want
 - [Job Search OS](https://www.careervive.io/job-search-os): the app, what it does and its prices
 - [Coaching](https://www.careervive.io/coaching): working with Aneal for one month or three
 - [Rise](https://www.careervive.io/rise): coaching to reach your next level

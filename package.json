@@ -11,7 +11,8 @@
     "look": "node tools/look.mjs",
     "form": "node tools/form.mjs",
     "builder": "node tools/builder.mjs",
-    "test": "node tools/check.mjs && node tools/prices.mjs && node tools/form.mjs && node tools/builder.mjs && node tools/look.mjs"
+    "films": "node tools/films.mjs",
+    "test": "node tools/check.mjs && node tools/prices.mjs && node tools/form.mjs && node tools/builder.mjs && node tools/films.mjs && node tools/look.mjs"
   },
   "dependencies": {
     "serve": "^14.2.4"

@@ -8,7 +8,8 @@
  *   - the cookie script is left out, so no advert tracking can load from a preview;
  *   - the CRM's address is replaced with one that does not exist, so no form in a preview can send a CV or a message;
  *   - links to other sites open in a new tab.
- * The film on the thank-you page is not copied (27 MB).
+ * The two films of 22 December 2026 are copied (their web copies, about 35 MB together), so they play in a preview.
+ * Aneal's own film on the thank-you page is not copied (27 MB): there its play button leads to a short note.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -29,6 +30,8 @@ const target = url => {                                // "/about#x" -> "about.h
 };
 const copyDir = d => { for (const e of readdirSync(join(root, d), { withFileTypes: true })) { const rel = d + '/' + e.name; if (e.isDirectory()) copyDir(rel); else { mkdirSync(dirname(join(out, rel)), { recursive: true }); copyFileSync(join(root, rel), join(out, rel)); } } };
 copyDir('assets'); copyDir('img');
+mkdirSync(join(out, 'media'), { recursive: true });
+for (const f of readdirSync(join(root, 'media'))) if (/^careervive-.*\.mp4$/.test(f)) copyFileSync(join(root, 'media', f), join(out, 'media', f));
 // While the site is being built, a link to a page that is not in the preview yet goes to a short note instead of an error.
 const built = t => { const f = t.replace(/[?#].*$/, ''); return pages.includes(f) || existsSync(join(out, f)); };
 writeFileSync(join(out, 'soon.html'), '<!doctype html><html lang="en-GB" data-preview="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not in the preview yet</title><link rel="stylesheet" href="assets/site.css"></head><body><main class="in" style="padding-block:96px"><div class="stack s3"><h1>This page isn\u2019t in the preview yet</h1><p class="lead">It is still being rebuilt. The pages that are ready are in the list at the top of the preview.</p><div><a class="btn ghost" href="index.html">Back to the home page</a></div></div></main></body></html>');
