@@ -109,7 +109,8 @@ address it names in four places.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
 - **`img/`** holds the photographs. `img/og.jpg` is the picture shown when a page is shared (1200 by 630): the City at
   night, the name, "Career coaching and the Job Search OS", the home page's headline, the tagline and a small example
-  of the chat, headed "Speak to Aneal" (see "The Coach is sold as his mirror"). The colours are in
+  of the chat, headed "Speak to Aneal" (see "The Coach is sold as his mirror"). `node tools/og.mjs` draws it from the
+  site's own photograph, fonts and colours; its two lines of chat are written at the top of that file. The colours are in
   `assets/site.css` alone: his blues, the yellow accent, and pink and deep red for two of the paths (see above).
 - **`tools/PATTERNS.md`** is the pattern sheet for the pages.
 
@@ -209,25 +210,33 @@ higher potential that will land best in the market".
   outside its chat box; "Speak to Aneal" is the name of its chat. A page that shows the chat says once that it is built
   with AI (rule 6 of "Fewer words, and what we solve first"), because the picture carries his name and his face.
 - **The pictures of the chat** are the app's own chat box, photographed from the app as it stands on its `main`, with an
-  invented client: `img/coach-aneal.webp` (the whole chat box, 760 by 1404: the home page's opening on a laptop),
-  `img/coach-aneal-top.webp` (the same picture ending after the conversation, 760 by 842: a phone and a tablet) and
+  invented client: `img/coach-aneal.webp` (the whole chat box, 760 by 1510: the home page's opening on a laptop),
+  `img/coach-aneal-top.webp` (the same picture ending after the conversation, 760 by 934: a phone and a tablet) and
   `img/coach-aneal-next.webp` (760 by 934: `/job-search-os`). When the app's chat box changes, take them again from the
-  app. Never draw one.
+  app. Never draw one. "His own line in the example chat" below says how they are taken, and which two numbers in
+  `assets/pages/home.css` follow the first picture's shape.
 - **The questions shown** are questions the Coach asks, each a line Aneal approved in the app, word for word: "Was
-  there a moment when it nearly didn't happen, and what was behind that?", "Why did this one matter to you?", "Looking
-  back across all the roles we've talked about, what did you love most, and what would you have changed?" and "What
-  have you taken from those roles that you'd want to bring into your next one?". Show questions like these: never one
-  the Coach does not ask, never a draft line of the app's, and never the question about adding numbers as the example.
-  The client's answers are examples written for an invented person, and the line under each picture says "example".
-- **The picture shown when a page is shared** (`img/og.jpg`) and **the picture on the film on `/cv-score`**
-  (`img/film-cv.webp`) show the same chat, with "Why did this one matter to you?". The first is a small drawn card
-  (the chat's heading, his drawn picture, one question and one answer), as it always was, because a shared picture is
-  seen very small; the second is a frame of the film. Both showed the question about numbers until 23 December 2026.
+  there a moment when it nearly didn't happen, and what was behind that?", "Looking back across all the roles we've
+  talked about, what did you love most, and what would you have changed?" and "What have you taken from those roles
+  that you'd want to bring into your next one?". One line is his own and is not in the app: since 23 December 2026 the
+  second thing he says in the home page's example is "This is the perfect chance to write your story and set yourself
+  apart. Tell me how you overcame this.", in place of "Why did this one matter to you?" (see "His own line in the
+  example chat"). Otherwise show questions like these: never one the Coach does not ask unless Aneal gives the line
+  himself, never a draft line of the app's, and never the question about adding numbers as the example. The client's
+  answers are examples written for an invented person, and the line under each picture says "example".
+- **The picture shown when a page is shared** (`img/og.jpg`) shows the same chat as the home page: his line "This is
+  the perfect chance to write your story and set yourself apart. Tell me how you overcame this." and the client's
+  answer. It is a small drawn card (the chat's heading, his drawn picture, one line of his and one answer), as it always
+  was, because a shared picture is seen very small; `node tools/og.mjs` draws it. **The picture on the film on
+  `/cv-score`** (`img/film-cv.webp`) is a frame of the film, so it still shows "Why did this one matter to you?", as the
+  film does. Both showed the question about numbers until 23 December 2026.
 - **The film of the app** shows the same chat box. Its scene with the Coach (0:18 to 0:29) was filmed again on 23
   December 2026 from the app as it stands: "Speak to Aneal", "Why did this one matter to you?", her answer, the STORY
   read back ("Have I got that right, and is there anything you'd change?"), and the STORY saved. Its two lines on
   screen there are "Then you speak to Aneal." and "Aneal built this conversation to mirror him."; every other second of
-  the film is as it was.
+  the film is as it was. That scene still asks "Why did this one matter to you?": it was filmed before his new line,
+  and it changes only when the scene is filmed again, with a read-back written to fit the new answer and his yes to
+  those words.
 
 ## The promise is what the person gets (23 December 2026)
 
@@ -260,6 +269,37 @@ byproduct of it is a job. We talk about the moment far more than the process."
 - **The research behind it** (what people now want from work, read on 23 December 2026) is not on the site: it was read
   through web search of each source's own website, not on the pages themselves, so none of its figures is published
   here. Aneal has the note.
+
+## His own line in the example chat (23 December 2026)
+
+Aneal, 23 December 2026, of the chat pictured at the top of the home page: "Instead of why did this one matter to you?
+Change it to this is the perfect chance to write your story and set yourself apart. Tell me how you overcame this or
+something?"
+
+- **What changed.** In the home page's example the client has just said that two sponsors wanted to pull the funding
+  and she had a week to change their minds. He now answers "This is the perfect chance to write your story and set
+  yourself apart. Tell me how you overcame this.", and the answer she is typing is "I asked each sponsor what worried
+  them most, then rebuilt the plan around it." Both pictures of the chat on the home page, the words a screen reader
+  is given for them, and the sharing picture carry the new line.
+- **What this file said, and what it says now.** It said the pictures show only questions the Coach asks, each a line
+  he approved in the app. This line is his own, given for the website, and the Coach in the app does not say it. His
+  words come first, so the rule is now: a question the Coach asks, or a line Aneal gives himself. If he wants the Coach
+  to say it too, that is a change to the Coach's words in the app's own repository, and it needs his yes there.
+- **The answer is an example** for an invented person, written to fit his line. It states no figure.
+- **Still showing the old question:** the film of the app in its scene with the Coach, and `img/film-cv.webp`, the
+  frame of that film on `/cv-score`.
+- **How the pictures of the chat are taken.** The app is run on this machine from its `main`, with an in-memory
+  database and its own stand-in for the model, and an invented client is signed up with a confirmed CV and two STORYs,
+  on the app's switches for the orb and its newer look. A browser 1280 wide at twice the sharpness opens `/app/coach`,
+  and the one request the chat makes for its stored conversation is answered with the example lines, so the app draws
+  every part of the chat itself. The answer is typed into the box and never sent. The top row (Close and Sound off) is
+  hidden where it stands, and the picture is the chat box alone, 380 across on the screen (760 in the file), from 22
+  above the heading "Speak to Aneal" down to just under the answer box. The window is made tall enough that the whole
+  conversation shows without scrolling. The phone's picture is taken in a taller window and ends 17 under the last line
+  of the conversation.
+- **Two numbers follow the first picture's shape.** In `assets/pages/home.css` the opening's picture is given
+  `aspect-ratio:760/1510`, and its width on a laptop is worked out from the window's height with `.5033`, which is 760
+  divided by 1510. A picture of another height needs both changed, and `aspect-ratio:760/934` for the phone's.
 
 ## The films, and the two ways to start (22 December 2026)
 
