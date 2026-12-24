@@ -16,7 +16,8 @@
  *   - what a page shows before its scripts run is a price that can go out of date: a plan's price typed differently
  *     from this file, or the lower price of an app item typed into the page;
  *   - the prices a page gives to search engines are not this file's;
- *   - llms.txt, which AI assistants read, names a price this file does not hold, or leaves one out.
+ *   - llms.txt, which AI assistants read, names a price this file does not hold, or leaves one out (Ready for the
+ *     future of work among them, a sum of two); or still gives the lower CV price once it has ended.
  *
  * It reads files only. It asks nothing of Stripe, the app or the CRM.
  */
@@ -111,17 +112,33 @@ for (const f of sitePages()) {
 }
 ok(marks > 0, 'the pages mark their prices for the price file to fill');
 
-/* 4. llms.txt, the page AI assistants read, has no script to fill a price in: every figure typed there is held to the file. */
+/* 4. llms.txt, the page AI assistants read, has no script to fill a price in: every figure typed there is held to the file.
+   While the lower CV price is on it says both prices and the day between them. From the moment that price ends it must say
+   the regular one alone, so from then this check fails until someone takes the ended price out. */
 {
-  const text = readFileSync(join(root, 'llms.txt'), 'utf8'), items = Object.values(O.items), nums = x => (typeof x === 'number' ? [x] : Object.values(x));
-  const held = new Set([...items.flatMap(i => nums(i.gbp)), ...Object.values(O.plans).flatMap(p => [p.month, p.quarter])]);
-  const typed = (text.match(/£\d[\d,]*(?![\d,k])/g) || []).map(x => Number(x.replace(/[£,]/g, '')));
-  ok(typed.length > 0 && typed.every(n => held.has(n)), 'llms.txt: every price is one the price file holds', typed.filter(n => !held.has(n)).join(', '));
-  ok([...held].every(n => typed.includes(n)), 'llms.txt: every price in the file is there', [...held].filter(n => !typed.includes(n)).join(', '));
-  const day = O.rise('your-cv', end - 1).replace(/^until (.*), then .*$/, '$1') + ' ' + new Date(end - 1).getUTCFullYear();
-  for (const slug of ['your-cv', 'cv-career-pack']) {
-    const g = O.items[slug].gbp, line = O.fmt(g.lower) + ' until ' + day + ', then ' + O.fmt(g.regular);
-    ok(text.includes(O.items[slug].name) && text.includes(line), 'llms.txt: ' + O.items[slug].name + ' has both its prices and the day between them', line);
+  const text = readFileSync(join(root, 'llms.txt'), 'utf8'), day = O.rise('your-cv', end - 1).replace(/^until (.*), then .*$/, '$1') + ' ' + new Date(end - 1).getUTCFullYear();
+  // Ready for the future of work is three months of coaching with the AI training, so its two prices are sums.
+  const sums = O.levels.map(l => O.price('coaching-3-months', l) + O.price('ai-training'));
+  const faults = (words, at) => {
+    const lower = O.lowerOn(at), nums = x => (typeof x === 'number' ? [x] : !lower && 'lower' in x ? [x.regular] : Object.values(x)), out = [];
+    const held = new Set([...Object.values(O.items).flatMap(i => nums(i.gbp)), ...Object.values(O.plans).flatMap(p => [p.month, p.quarter]), ...sums]);
+    const typed = (words.match(/£\d[\d,]*(?![\d,k])/g) || []).map(x => Number(x.replace(/[£,]/g, '')));
+    const strange = typed.filter(n => !held.has(n)), missing = [...held].filter(n => !typed.includes(n));
+    if (!typed.length || strange.length) out.push('a price the price file does not hold: ' + strange.join(', '));
+    if (missing.length) out.push('a price in the file is not there: ' + missing.join(', '));
+    for (const slug of ['your-cv', 'cv-career-pack']) {
+      const g = O.items[slug].gbp, line = lower ? O.fmt(g.lower) + ' until ' + day + ', then ' + O.fmt(g.regular) : O.fmt(g.regular);
+      if (!words.includes(O.items[slug].name) || !words.includes(line)) out.push(O.items[slug].name + ' does not say ' + line);
+    }
+    if (!lower && words.includes(' until ' + day)) out.push('it still gives the CV prices that ended with ' + day + ': write the regular price alone');
+    return out;
+  };
+  const now = faults(text, Date.now()), tidied = text.replace(new RegExp('£\\d+ until ' + day + ', then (£\\d+)', 'g'), '$1');
+  ok(now.length === 0, 'llms.txt: every price in it is right today, and every price is there', now.join('; '));
+  const both = O.lowerOn(Date.now()) ? text : null;      // the pair: read a moment before the end, and at it
+  if (both) {
+    ok(faults(both, end - 1).length === 0 && faults(both, end).length > 0, 'llms.txt: from the moment the lower price ends, this check asks for the ended price to be taken out', faults(both, end).join('; '));
+    ok(faults(tidied, end).length === 0 && faults(tidied, end - 1).length > 0 && tidied !== both, 'llms.txt: with the regular prices alone it is right from that moment, and not before', faults(tidied, end).join('; '));
   }
 }
 
