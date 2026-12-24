@@ -1,0 +1,85 @@
+/* Programmes: the programme cards, the two ways to choose, the calculator and its ending.
+   Every colour is the tone's own token and every text size one of the five, so the page reads in both looks. */
+
+/* Without scripts the cards cannot be worked out, so the page shows its plain line about that and nothing half-built */
+html:not(.js) .ways,html:not(.js) #waySets{display:none}
+
+/* The two ways to choose */
+.ways{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:999px;background:transparent;align-self:flex-start;max-width:100%}
+.ways .way{font:var(--t-label);color:var(--fg);background:transparent;border:0;border-radius:999px;min-height:44px;padding:var(--g1) var(--g3);cursor:pointer;white-space:nowrap}
+.ways .way[aria-selected="true"]{background:var(--dot);color:var(--on-dot)}
+
+/* A programme card: its name, what you get, its price, its button. The price and the button sit at the foot, so a row of cards lines up. */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3);align-items:stretch}
+.items{display:flex;flex-direction:column;gap:var(--g1)}
+.pkg .items{flex:1}
+.items li{display:flex;justify-content:space-between;gap:var(--g2);border-top:1px solid var(--line);padding-top:var(--g1)}
+.items li b{font:var(--t-label);white-space:nowrap;text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.items li small{display:block;font:var(--t-small)}
+.items li span,.items li small{text-wrap:pretty}
+.items:not(.one) li{align-items:baseline}
+/* One thing in the programme: its line and its price are the card's own, said once */
+.items.one li{flex:1;flex-direction:column;justify-content:space-between;gap:var(--g2);border-top:0;padding-top:0}
+.items.one li b{font:var(--t-title);text-align:left}
+.pkg .price+.small,.pkg .items.one+.small{margin-top:calc(-1 * var(--g1))}
+/* A single session: one row under the first steps */
+.single{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--g2) var(--g4)}
+.single>div{display:flex;flex-direction:column;gap:var(--g1)}
+/* The first card stands on the blue, so its button is the white one: easy to find, and the blue button stays with the page's own main button */
+.single.is-blue .btn.ghost{background:var(--white);border-color:var(--white);color:var(--navy)}
+.after{max-width:720px}
+/* Once a programme is chosen the cards are put away, and the space they stood in goes with them */
+#waySets:has(>#sets[hidden]){display:none}
+
+/* Build my own: the questions */
+.panel{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
+.wide{grid-column:1/-1}
+.money{display:flex;align-items:center;gap:var(--g1);background:var(--field);border:1px solid var(--edge);border-radius:8px;padding:0 var(--g2);width:fit-content}
+.money span,.money input{font:var(--t-title);color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
+.money input{background:transparent;border:0;outline:0;width:6.5ch;min-height:56px}
+.money:focus-within{outline:2px solid var(--ring);outline-offset:3px}
+#berr{color:var(--fg)}
+details.more{border-top:1px solid var(--line);padding:0}
+details.more summary{font:var(--t-label);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--g2);min-height:56px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--mark);transition:transform .15s ease-out}
+details.more[open]>summary::after{transform:rotate(45deg)}
+.morein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3);padding-block:var(--g2) var(--g1)}
+
+/* The ending: the programme you chose, what happens next, and one way to send it */
+#go{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3)}
+.goL{grid-column:1/8}.goR{grid-column:8/13}
+.hsteps{display:flex;flex-direction:column;gap:var(--g2);counter-reset:s}
+.hsteps li{display:flex;gap:var(--g2);align-items:center;color:var(--muted)}
+.hsteps li::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;font:var(--t-label)}
+.hsteps li.cur{color:var(--fg)}.hsteps li.cur::before{border-color:var(--fg)}
+.hsteps li.done::before{content:"✓";background:var(--dot);color:var(--on-dot);border-color:var(--dot)}
+#goMsg{font:var(--t-small);color:var(--muted);white-space:pre-wrap;border:1px solid var(--line);border-radius:16px;padding:var(--g2);user-select:all;margin:0}
+#goMsg.sr{white-space:pre-wrap}
+#goForm{border:1px solid var(--line);border-radius:16px;padding:var(--g2)}
+
+/* The fixed bar on a phone keeps its price: the range where there is room, "From" on a narrow phone */
+.bar .short{display:none}
+
+@media (min-width:861px){
+  /* The opening and the cards are one step, so the first prices are on a laptop's first screen */
+  #top{padding-bottom:var(--g4)}
+  #build{padding-top:var(--g4)}
+  /* While one card carries the date line under its price, the others keep the same room, so the prices stay level */
+  #setsA:has([data-rise]:not([hidden])) .items.one:has(+.btn){margin-bottom:31px}
+}
+
+@media (max-width:860px){
+  .panel,.morein,.pkgs,.single{grid-template-columns:minmax(0,1fr)}
+  .panel,#go{padding:var(--g2)}
+  .single{gap:var(--g2)}
+  .single>div{gap:var(--g2)}
+  .threep{flex-direction:column;align-items:flex-start;gap:0}
+  /* On a phone the cards come straight after the opening, so the first programme and its price are on the first screen */
+  #top{padding-bottom:var(--g3)}
+  #build{padding-top:var(--g3)}
+}
+@media (max-width:480px){.ways{display:flex;align-self:stretch}.ways .way{flex:1;padding:var(--g1) var(--g2)}#bar>div>div{display:block;flex:none}#bar .btn{flex:1}.bar .full{display:none}.bar .short{display:inline}}
+/* On a phone the programme he would recommend carries a photograph across its top, as the closing card does: this is the
+   longest list of cards on the site, and his recommendation stands out in it */
+@media (max-width:860px){.pkg.best{padding-top:148px;background:linear-gradient(180deg,rgb(45 83 128 / .08) 0,rgb(45 83 128 / .46) 104px,rgb(45 83 128 / .9) 156px,var(--blue) 230px),url(../../img/cv-up-s.webp) 50% 0/100% auto no-repeat,var(--blue)}}

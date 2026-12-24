@@ -1,0 +1,989 @@
+/*
+ * CareerVive: the shared look of every page (December 2026; the launch build of 23 December 2026).
+ *
+ * The look is the site's own, as it stood live in December 2026 (Aneal, 23 Dec 2026: "I actually prefer the branding
+ * that I've got already on my existing website. I don't think we should change it", and "reshape the site to that
+ * branding with the lights, with the moving orb, with the nice scroll"). The layout and the words are the launch
+ * build's. A page is the night, with two soft blue lights that stay still behind it. It opens on a City photograph
+ * with the flight lines across it; cream sheets with navy words are set into the night; the proof stands in a band
+ * over the Thames; and it closes on a blue card over the City. Each block names the ground it stands on with data-z,
+ * and everything inside it takes its colours from that tone's tokens, never from a colour typed into a component:
+ *   --bg the ground, --card a card on it, --fg words, --title the title of a card or a step, --muted captions and
+ *   dates, --mark small labels, --star review stars, --dot small solid shapes (step circles, ticks, the dial) and
+ *   --on-dot what is written in them, --line hairlines, --edge the border of a control, --uline the line under a
+ *   link, --inv words on a fill of --fg, --field a form field, --ring the keyboard's outline, --lift a card's shadow,
+ *   --btn the main button, --on-btn its words and --glow the light under it.
+ *   data-z 1 the opening of every page, a City photograph under the night, and the footer.
+ *   data-z 3 the band: the night over a photograph, one to a page, for the moves people have made and what they say.
+ *   data-z 5 a cream sheet with white cards and navy words, set in from the sides of the screen with round corners.
+ *   It is cream only while <html data-look="day">, which every page sets; ?look=night shows the same page dark.
+ *   data-z 6 the night with glass cards. (2 and 4: old pages only.) The closing section (.close) is always the night.
+ * Three cards say something by their colour, whatever they stand on: .is-blue, the one to look at first (the CV
+ * written for you, the programme he would recommend, the closing card); .is-white; and .is-night, a piece of the app
+ * itself, or the third of three. They are the cards Rise, Reposition and Build had on the site before.
+ * The main button is the blue pill with its glow (navy on a cream sheet, cream on the blue card). Pale blue marks
+ * "this is where you are". Titles are Cinzel, words are Lato, and PT Serif italic is for people's own words. A
+ * 12-column grid, five gaps (8, 16, 24, 48, 96) and the five text sizes: display, title, head (a card or step title;
+ * the standfirst is this size in the body font), body, and the 15px pair label and small.
+ *
+ * What moves is at the end of this file: the lights on the flight lines, the thread down the left edge with the
+ * light that follows the scroll, a light that runs once round a glass card, and blocks that rise into place as they
+ * are reached. All of it needs <html class="mv">, which the head of a page sets only when the visitor has not asked
+ * for less movement. The rules written under ".fx" are an older moving version (held scenes, sliding strips, numbers
+ * that count) that applies to no one: <html> never has "fx". Do not build on them (see PATTERNS.md).
+ */
+@font-face{font-family:"PT Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"PT Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/pt-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"PT Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/pt-serif-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lato-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lato-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Lato;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lato-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+
+:root{color-scheme:dark;
+/* The site's own colours: the night, cream, navy for words on cream, his blues, and pale blue for small marks and for
+   light. Gold is for review stars only. Yellow is the accent; pink and deep red are the other two paths' colours. */
+--night:#05080D;--navy:#14304E;--blue:#2D5380;--lit:#3B6CA2;--deep:#1F3F63;--petrol:#2D6A94;--steel:#4A8FB2;--sky:#9EC7E0;--sky2:#C9E2F2;--mist:#EAF4FA;--white:#FFFFFF;
+--cream:#F5F3EE;--yellow:#F5B841;--pink:#EC5C9A;--red:#C8102E;
+--accent:var(--yellow);--accent-rgb:245 184 65;--on-accent:var(--night);--accent-edge:#C28A14;--gold:#E0BE78;--slate:#0A1626;--dawn:#12283E;
+--ink:#14304E;--ink2:#3D556E;--rule:rgb(20 48 78 / .16);--sheet:var(--cream);
+--glass:linear-gradient(160deg,rgb(45 83 128 / .3),rgb(18 40 62 / .36) 55%,rgb(10 20 32 / .42));
+--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--corner:36px;
+--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);
+--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);
+--foot:var(--night);--band1:var(--night);--band2:var(--night);/* the lowest edge of an opening; the top and the foot of the band */
+--bg:var(--night);--card:var(--glass);--next:var(--dawn);
+--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);
+--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--raised:var(--night);
+--g1:8px;--g2:16px;--g3:24px;--g4:48px;--g5:96px;--hd:64px;
+--display:Cinzel,"PT Serif",Georgia,serif;--serif:"PT Serif",Georgia,serif;--body:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
+--t-display:600 clamp(1.75rem,1.02rem + 3.1vw,3.25rem)/1.14 var(--display);
+--t-title:600 clamp(1.5rem,1.2rem + 1.25vw,2.125rem)/1.22 var(--display);
+--t-body:400 1.0625rem/1.5 var(--body);
+--t-label:700 .9375rem/1.3 var(--body);
+--t-small:400 .9375rem/1.5 var(--body);
+--t-head:600 clamp(1.0625rem,.98rem + .3vw,1.1875rem)/1.3 var(--display)}
+/* The accent (Aneal, 23 December 2026: "Please introduce the yellow accent to this brand"). Yellow is the one colour
+   on the site that is not a blue, and it is kept to four things: the main button, the lights that travel the flight
+   lines, the light at the head of the thread, and "this is where you are" (the page you are on in the menu, the
+   option you chose). It is never the colour of words. Borders and rings are the tone's own colours.
+   Each coaching path has its own (his words that day: Rise "the yellow accent", Reposition "a pink", Build "a deep
+   red"): a path's page (data-entry on the body) and a card or a link that stands for one path (data-path) name the
+   path, and everything inside takes its colour. The yellow and the pink are the two highlighters his CV scoring
+   marks a CV with (beside its green), deepened so they hold on the night. The deep red is his own choice for Build.
+   The ground: --bg is the tone a block stands on. A card stands on --card, and tells what is inside it so. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{color:var(--fg);font:var(--t-body);margin:0;overflow-x:clip}
+/* The lights behind every page: two soft blue glows that stay where they are while the page moves over them. Every
+   dark block is clear, so they show through it. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 15% 20%,rgb(45 83 128 / .24),transparent 60%),radial-gradient(ellipse 55% 45% at 85% 65%,rgb(74 143 178 / .16),transparent 60%),linear-gradient(180deg,#05080D 0%,#070B12 55%,#05070A 100%)}
+[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);color:var(--fg)}
+[data-z="1"]{--bg:var(--night);--card:var(--glass);--muted:#C6D0DA}
+[data-z="2"]{--bg:var(--night);--card:var(--glass)}
+[data-z="3"],[data-z="6"]{--bg:var(--night);--card:var(--glass)}
+[data-z="4"],[data-z="5"]{--bg:var(--night);--card:var(--glass)}
+/* The cream sheet, and a sheet of paper and the white card, which are light wherever they stand */
+:root[data-look="day"] [data-z="5"],.paper,.is-white{color-scheme:light;--fg:var(--ink);--fgc:20 48 78;--inv:var(--cream);--field:var(--white);--btn-line:var(--accent-edge);--ghost:var(--petrol);--ring:var(--petrol);--muted:var(--ink2);--line:var(--rule);--edge:rgb(20 48 78 / .42);--next:var(--rule);--mark:var(--petrol);--title:var(--ink);--dot:var(--petrol);--on-dot:var(--white);--uline:var(--petrol);--star:#8A6514;--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 8px 20px rgb(var(--accent-rgb) / .3);--lift:0 1px 2px rgb(20 48 78 / .05),0 18px 40px -24px rgb(20 48 78 / .35)}
+:root[data-look="day"] [data-z="5"]{--bg:var(--sheet);--card:var(--white);background:var(--bg)}
+/* The closing section of a page is the night, whatever tone it was given: a page ends as the site before did, on a
+   blue card over the City, and then the footer. */
+:root[data-look="day"] main>.close[data-z]{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(158 199 224 / .55);--ring:var(--sky);--muted:#B7C3CF;--line:rgb(168 200 216 / .2);--edge:rgb(168 200 216 / .5);--next:var(--dawn);--mark:var(--sky);--title:var(--cream);--dot:var(--sky);--on-dot:var(--night);--uline:var(--sky);--star:var(--gold);--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);--lift:inset 0 1px 0 rgb(245 243 238 / .09),0 18px 44px rgb(0 0 0 / .32);--bg:var(--night);--card:var(--glass);background:none}
+/* The three paths' colours. --on-accent is the colour of words written on the accent; --accent-edge is its darker
+   edge, for a shape that stands on cream. */
+[data-path="rise"]{--accent:var(--yellow);--accent-rgb:245 184 65;--on-accent:var(--night);--accent-edge:#C28A14}
+[data-entry="reposition"],[data-path="reposition"]{--accent:var(--pink);--accent-rgb:236 92 154;--on-accent:var(--night);--accent-edge:#C2387A}
+[data-entry="build"],[data-path="build"]{--accent:var(--red);--accent-rgb:200 16 46;--on-accent:var(--cream);--accent-edge:#9E0C24}
+/* Whatever names a path, and the page itself (the bar fixed to the foot of a phone stands outside every block),
+   works its button out again from its own accent */
+body,[data-path]{--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26)}
+/* On a path's own page the numbered steps on the night carry its colour */
+:is([data-entry="rise"],[data-entry="reposition"],[data-entry="build"]) [data-z="6"]{--dot:var(--accent);--on-dot:var(--on-accent)}
+/* The band: one to a page, for the proof (the moves people have made and what they say). Its photograph is further down */
+/* A cream sheet is set in from the sides of the screen and its corners are round, so the night shows round it, as
+   the panels of the site before did. Two sheets in a row are one sheet. */
+:root[data-look="day"] main>[data-z="5"]:not(.close){margin-inline:clamp(10px,2vw,28px);border-radius:var(--corner)}
+:root[data-look="day"] main>[data-z="5"]:not(.close)+[data-z="5"]:not(.close){border-top-left-radius:0;border-top-right-radius:0}
+:root[data-look="day"] main>[data-z="5"]:not(.close):has(+[data-z="5"]:not(.close)){border-bottom-left-radius:0;border-bottom-right-radius:0}
+p,h1,h2,h3,figure,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+p{text-wrap:pretty}
+img{max-width:100%}
+a{color:inherit}
+.in{max-width:1080px;margin:0 auto;padding-left:max(var(--g2),env(safe-area-inset-left,0px));padding-right:max(var(--g2),env(safe-area-inset-right,0px))}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g3)}
+section{position:relative;padding-block:var(--g5)}
+[id]{scroll-margin-top:calc(var(--hd) + var(--g2))}
+.t2{font:var(--t-title);text-wrap:balance;max-width:22ch}
+h1{font:var(--t-display);text-wrap:balance;max-width:20ch}
+h2{font:var(--t-title);text-wrap:balance;max-width:22ch}
+h3,.eyebrow{font:var(--t-label)}
+h3{text-wrap:balance}
+.t3{font:var(--t-head);text-wrap:balance}
+.eyebrow{color:var(--mark)}
+.card h3,.door h3,.nsteps h3,.app-steps h3,.does h3,.rw>h3{color:var(--title)}
+.lead{max-width:56ch}
+.small{font:var(--t-small);color:var(--muted);max-width:65ch}
+.stack{display:flex;flex-direction:column;gap:var(--g2)}
+.s3{gap:var(--g3)}.s4{gap:var(--g4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center}
+.btn{font:var(--t-body);font-weight:700;background:var(--btn);color:var(--on-btn);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:var(--glow);transition:transform .2s ease-out,filter .2s ease-out}
+.btn:not(.ghost):hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:active,.chip:active,.chipr:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--ghost);box-shadow:none}
+.btn.ghost:hover{background:rgb(var(--fgc) / .07)}
+.btn[disabled]{opacity:.6;cursor:default}
+.link{font:var(--t-label);color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--uline);text-decoration-thickness:2px;text-underline-offset:.28em;min-height:44px;display:inline-flex;align-items:center}
+.tl{color:var(--fg);text-decoration:underline;text-decoration-color:var(--uline);text-underline-offset:.2em}
+.link:hover,.tl:hover{text-decoration-color:currentColor}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+/* a blue card that is itself a link: its outline is drawn on the pale ground around it */
+[data-z="5"] a.is-blue:focus-visible{outline-color:var(--navy)}
+h2:focus,h3:focus{outline:none}
+blockquote{margin:0;display:flex;flex-direction:column;gap:var(--g1)}
+blockquote p{max-width:65ch;text-indent:-.42em}
+@supports (hanging-punctuation:first){blockquote p{text-indent:0;hanging-punctuation:first}}
+blockquote footer,.stars{font:var(--t-small);color:var(--muted)}
+.stars{letter-spacing:.2em;color:var(--star)}
+.sr{border:0!important;padding:0!important;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.num{font-variant-numeric:lining-nums tabular-nums}
+
+/* The top of every page: skip link, logo, menu, sign in, the one button */
+.skip{position:absolute;left:var(--g2);top:-120px;z-index:100;background:var(--cream);color:var(--night);padding:12px 16px;border-radius:8px;font:var(--t-label);text-decoration:none}
+.skip:focus{top:var(--g1)}
+.hd{position:relative;z-index:50;background:var(--night);color:var(--cream);--muted:rgb(245 243 238 / .76);--line:rgb(245 243 238 / .16);--edge:rgb(245 243 238 / .42)}
+.js .hd{position:sticky;top:0;transition:transform .25s ease-out}
+/* At the very top of a page the photograph runs up behind the header. As the page moves the header fills with its own
+   dark blue. A browser without scroll timelines, or a visitor who asks for less motion, has it filled from the start. */
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+  .hd{animation:hd-fill linear both;animation-timeline:scroll(root);animation-range:0 40px}
+  @media (max-width:860px){.hd{animation-range:0 24px}}
+  .hd:has(details[open]){animation:none}
+}}
+@keyframes hd-fill{from{background-color:rgb(5 8 13 / 0)}to{background-color:var(--night)}}
+.hd-in{max-width:1080px;margin:0 auto;height:var(--hd);display:flex;align-items:center;gap:var(--g2);padding-left:max(var(--g2),env(safe-area-inset-left,0px));padding-right:max(var(--g2),env(safe-area-inset-right,0px))}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;min-height:44px;font:600 1.3rem/1 var(--display);letter-spacing:.03em;flex:none}
+.logo img{display:block;width:36px;height:36px}
+.logo i{font-style:normal;color:#A8C8D8}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav>a,.nav summary,.hd-sign{font:var(--t-label);color:var(--cream);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.nav>a:hover,.nav summary:hover,.hd-sign:hover{background:rgb(245 243 238 / .08)}
+.nav a[aria-current="page"]:not(:has(>b)),.nav a[aria-current="page"]>b{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.4em;text-decoration-thickness:2px}
+.hd summary{list-style:none}
+.hd summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:8px;transition:transform .15s ease-out}
+.nav-what[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.nav-what{position:relative}
+/* The menu that drops from "What we do" is the cream panel the site before had, with navy words */
+.nav-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(440px,92vw);background:var(--cream);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;transform-origin:24px 0;box-shadow:0 12px 32px rgb(0 0 0 / .5)}
+.fx .nav-what[open] .nav-panel{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.nav-panel a,.sheet a.way{display:flex;flex-direction:column;gap:2px;padding:12px var(--g2);border-radius:10px;text-decoration:none;color:var(--cream)}
+.nav-panel a{color:var(--ink);background:#E9EDF0}
+.nav-panel a:hover{background:#DCE3E9}
+.nav-panel b,.sheet a.way b{font:var(--t-label)}
+.nav-panel span,.sheet a.way span{font:var(--t-small);color:var(--muted)}
+.nav-panel span{color:#4D6379}
+.nav-panel a[aria-current="page"]>b{text-decoration-color:var(--petrol)}
+.hd-r{display:flex;align-items:center;gap:var(--g1);flex:none}
+.btn.sm{font:var(--t-label);min-height:44px;padding:8.5px 18.5px}
+.menu{display:none}
+.menu summary{font:var(--t-label);min-height:44px;min-width:64px;padding:0 var(--g2);border:1px solid var(--edge);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.menu .mc,.menu[open] .mo{display:none}
+.menu[open] .mc{display:inline}
+.sheet{position:fixed;left:0;right:0;top:var(--hd);bottom:0;z-index:49;background:var(--night);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--g1);padding:var(--g2) max(var(--g2),env(safe-area-inset-right,0px)) calc(var(--g4) + env(safe-area-inset-bottom,0px)) max(var(--g2),env(safe-area-inset-left,0px))}
+.sheet .eyebrow{padding:var(--g1) var(--g2) 0}
+.sheet a.way{border:1px solid var(--line);background:var(--glass)}
+.sheet a.pl{font:var(--t-label);min-height:48px;display:flex;align-items:center;padding:0 var(--g2);text-decoration:none;border-top:1px solid var(--line)}
+.sheet .btn{margin-block:var(--g1)}
+/* While the cookie choice is up, the menu scrolls far enough for its last line to clear it */
+body:has(.cv-cookie) .sheet{padding-bottom:150px}
+.fx .menu[open] .sheet{animation:sheet .22s ease-out}
+@keyframes sheet{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:980px){
+  :root{--hd:56px;--corner:28px}
+  .nav,.hd-sign{display:none}
+  .menu{display:block}
+  .hd-r{margin-left:auto}
+  .logo{font-size:1.15rem}.logo img{width:32px;height:32px}
+  .hd.away{transform:translateY(-100%)}
+}
+@media (max-width:460px){.hd-cta{display:none}}
+html.menu-open{overflow:hidden}
+
+/* The foot of every page */
+.ft{padding-block:var(--g4) calc(var(--g4) + env(safe-area-inset-bottom,0px));border-top:1px solid rgb(245 243 238 / .12)}
+.ft .in{display:flex;flex-direction:column;gap:var(--g4)}
+.ft-top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--g4) var(--g3)}
+.ft-brand{display:flex;flex-direction:column;gap:var(--g1);align-items:flex-start}
+.ft-brand p{color:var(--muted)}
+.ft-brand>p:not(.small){font:var(--t-head);font-family:var(--serif);font-weight:400;font-style:italic;color:var(--sky2)}
+.ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g3)}
+.ft-cols>div,.cv-flegal{display:flex;flex-direction:column;align-items:flex-start}
+.ft-h{font:var(--t-label);font-family:var(--display);font-weight:600;letter-spacing:.02em;color:var(--sky);max-width:none;margin-bottom:var(--g1);display:flex;align-items:flex-end}
+/* On a laptop each column is as wide as its longest line, so no heading or link wraps. Where a heading still wraps
+   (a narrow laptop, or a phone's two columns) every heading in its row keeps two lines' height, so the links line up. */
+@media (min-width:861px){.ft-cols{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@media (min-width:861px) and (max-width:999px){.ft-h{min-height:2.6em}}
+.ft-cols a{font:var(--t-body);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ft-cols a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:860px){.ft-top{grid-template-columns:minmax(0,1fr)}.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-cols>div:nth-child(-n+2) .ft-h{min-height:2.6em}body.has-bar .ft{padding-bottom:calc(var(--g5) + env(safe-area-inset-bottom,0px))}}
+
+/* The line the scroll draws across the top */
+.scrollbar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--cream);z-index:60;pointer-events:none}
+html:not(.fx) .scrollbar{display:none}
+
+/* Where an offer sits in the method: three stations on one line. A filled dot is covered, a hollow one is not. */
+.path3{display:flex;max-width:520px}
+.path3 li{flex:1;position:relative;padding:var(--g3) var(--g2) 0 0;display:flex;flex-direction:column;font:var(--t-small);color:var(--muted)}
+.path3 li::before{content:"";position:absolute;left:0;top:3px;width:11px;height:11px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);z-index:1}
+.path3 li::after{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--line)}
+.path3 li:last-child::after{right:auto;width:0}
+.path3 b{font:var(--t-label);color:var(--muted)}
+.path3 li.on b{color:var(--fg)}
+.path3 li.on::before{background:var(--fg);border-color:var(--fg)}
+.fx .op .path3 li::after{transform-origin:left;animation:draw .5s ease-out both;animation-delay:calc(.35s + var(--k,0) * .12s)}
+.path3 li:nth-child(2){--k:1}.path3 li:nth-child(3){--k:2}
+@keyframes draw{from{transform:scaleX(0)}}
+
+/* One staged opening a page: the headline first, then the rest in quick order */
+.fx .op h1 span{display:block;overflow:hidden}
+.fx .op h1 i{display:block;font-style:normal;animation:rise .28s ease-out both}
+.fx .op h1 span:nth-child(2) i{animation-delay:.06s}
+.fx .op h1 span:nth-child(3) i{animation-delay:.12s}
+.op h1 i{font-style:normal}
+@keyframes rise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.fx .op .o{animation:fadein .28s ease-out both;animation-delay:calc(.14s + var(--i,0) * .06s)}
+.o2{--i:1}.o3{--i:2}.o4{--i:3}
+@keyframes fadein{from{opacity:0}}
+
+/* The opening of an inner page, and its close: the words stand on a flat ground and the picture is shown clean beside
+   them, cut on a slant. Nothing is laid over the picture, so the buildings can be seen. (--words is how wide the
+   words may run before they would reach the picture.) */
+.phero,.end.pic{--words:calc(54vw - max(var(--g2),(100vw - 1080px) / 2) - var(--g4))}
+.phero{min-height:min(84svh,760px);display:flex;align-items:center;overflow:hidden;padding-block:var(--g5) var(--g4)}
+.phero-bg,.end-bg{position:absolute;top:0;right:0;width:46vw;height:100%;object-fit:cover;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+.phero .in{position:relative;z-index:1;width:100%}
+.phero .stack{max-width:var(--words)}
+.phero h1{max-width:none}
+h1.long{font:var(--t-title)}
+.phero.plain{min-height:0;padding-block:var(--g5) var(--g3)}
+.phero.plain .stack{max-width:680px}
+/* A picture of Aneal himself opens About: the same cut, with his face kept in the frame */
+.phero-bg.me{object-position:50% 18%}
+/* Results opens on clients' own words in place of a picture */
+.rh-t{grid-column:1/7;align-self:center}
+.rh-q{grid-column:7/13;display:flex;flex-direction:column;gap:var(--g2)}
+.rh-q .rev{width:auto;margin:0}
+
+/* The portrait opening (home and Programmes): three flat shapes. The words on the night at the left. Aneal at the
+   right on a panel of slate blue, the ground of his own portrait, cut on a slant. And on the home page the city, shown
+   clean in a band under the words. He is never set on the buildings: the panel he stands on runs in front of them. */
+.hero{min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;gap:var(--g3);padding-block:0 var(--g4);overflow:hidden}
+.stage{position:relative;flex:1;display:flex;align-items:flex-start;min-height:540px;--panel:42vw}
+.stage::before{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--panel);background:var(--slate);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);z-index:1}
+.cutw{position:absolute;right:max(var(--g2),calc(50% - 540px));bottom:0;height:92%;aspect-ratio:1358/1697;z-index:2}
+.cutw img{display:block;width:100%;height:100%}
+.fx .cutw img{opacity:0;transition:opacity .45s ease-out}
+.fx .cutw.lit img{opacity:1}
+#hc{display:none}
+.fx #hc{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.stage .in{position:relative;z-index:4;width:100%;padding-block:clamp(var(--g3),7svh,var(--g5)) var(--g3)}
+.hero-bg{position:absolute;left:0;bottom:0;width:calc(100% - var(--panel) + 5vw);height:var(--band);object-fit:cover;object-position:50% 46%;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.stage.city{--band:clamp(140px,24svh,230px)}
+.stage.city .in{padding-bottom:calc(var(--band) + var(--g3))}
+.herot{grid-column:1/8}
+.hero h1{max-width:none}
+/* Programmes: the five columns a career is filed under, and the one line that runs across them */
+.colsh{position:absolute;top:0;bottom:0;right:0;width:var(--panel);height:100%;z-index:1;pointer-events:none;overflow:hidden;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.colsh rect{fill:none;stroke:rgb(var(--fgc) / .42);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.colsh line{stroke:var(--accent);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
+/* Reviews moving across. They run off both edges of the screen, which is how people can see there are more. */
+.strip{position:relative;overflow-x:auto}
+.strip .t{display:flex;width:max-content}
+.fx .strip{overflow:hidden}
+.fx .strip .t{animation:slide 90s linear infinite}
+.fx .strip:hover .t,.fx .strip:focus-within .t{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rev{flex:none;width:min(330px,78vw);margin-right:var(--g2);border:1px solid var(--line);border-radius:24px;padding:var(--g3);background:var(--card);justify-content:space-between;box-shadow:var(--lift)}
+.wall{columns:3 260px;column-gap:var(--g3)}
+.wall blockquote{break-inside:avoid;margin-bottom:var(--g3);border:1px solid var(--line);border-radius:24px;padding:var(--g3);background:var(--card)}
+
+/* Lines that drift as the page scrolls: the moves people have made, and the one big line */
+.mq{overflow:hidden;padding-block:var(--g1)}
+.mq .t{display:flex;flex-wrap:wrap;gap:var(--g1);font:var(--t-body);padding-inline:var(--g2)}
+.mq .t span{border:1px solid var(--line);border-radius:999px;padding:var(--g1) var(--g2);background:var(--card)}
+.fx .mq .t{flex-wrap:nowrap;width:max-content;white-space:nowrap;gap:0;padding:0;will-change:transform}
+.fx .mq .t span{margin-right:var(--g1)}
+.mq.dim .t span{color:var(--muted)}
+html:not(.fx) .mq.dim,html:not(.fx) .mq.rep{display:none}
+.mq.big{padding-block:var(--g4) 0}
+.mq.big .t{gap:var(--g5);font:400 clamp(3rem,9vw,7.4rem)/1.1 var(--serif);padding:0 var(--g2)}
+.mq.big .t span{border:0;padding:0;margin:0;background:none}
+html:not(.fx) .mq.big .t span+span{display:none}
+.moves{padding-block:var(--g1) var(--g4)}
+
+/* Figures */
+.figs{grid-column:1/9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g4) var(--g3)}
+.figs.three{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fig b{display:block;font:var(--t-display);font-variant-numeric:lining-nums tabular-nums}
+.fig span{display:block;font:var(--t-small);color:var(--muted);max-width:26ch;margin-top:var(--g2)}
+
+/* A section held on screen while its steps change with the scroll. Without ".fx" the steps are simply listed. */
+.pin .steps{display:flex;flex-direction:column;gap:var(--g5)}
+.pin-h{display:flex;flex-direction:column;gap:var(--g2);margin-bottom:var(--g4)}
+.step{align-items:center}
+.st-t{grid-column:1/6;display:flex;flex-direction:column;gap:var(--g2)}
+.st-v{grid-column:7/13}
+.ticks{display:flex;gap:var(--g1)}
+.ticks i{height:3px;width:48px;background:var(--fg);border-radius:3px;opacity:.28;transition:opacity .15s ease-out}
+.ticks i.on{opacity:1}
+html:not(.fx) .ticks{display:none}
+.frame{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:24px;--bg:var(--card);background:var(--bg);overflow:hidden}
+.fx .pin{height:var(--h,320svh);padding:0}
+.fx .pin .hold{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:var(--hd)}
+.fx .pin .hold>.in{width:100%}
+.fx .pin .steps{display:block;position:relative;height:min(58svh,520px)}
+.fx .pin .step{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .22s ease-out,transform .22s ease-out;pointer-events:none}
+.fx .pin .step.on{opacity:1;transform:none;pointer-events:auto;transition-duration:.28s}
+.fx .pin-h{margin-bottom:var(--g3)}
+/* A scene too tall for a phone's screen is not held (site.js marks it "flat"): its steps are set out one under the other */
+.fx .pin.flat{height:auto;padding-block:var(--g5)}
+.fx .pin.flat .hold{position:static;height:auto;max-height:none;overflow:visible;padding-block:0}
+.fx .pin.flat .steps{display:flex;flex-direction:column;gap:var(--g5);height:auto}
+.fx .pin.flat .step{position:static;opacity:1;transform:none;pointer-events:auto}
+.fx .pin.flat .ticks{display:none}
+.fx .pin.flat .st small{display:block}
+
+/* The three stations of the method, lit as the scroll passes them */
+.stations{max-width:720px;position:relative}
+.stations ol{display:flex}
+.stations li{flex:1;position:relative;padding:var(--g3) var(--g2) 0 0;display:flex;flex-direction:column;color:var(--muted);font:var(--t-small)}
+.stations li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);z-index:1}
+.stations b{font:var(--t-label);color:var(--fg)}
+.stations .track{position:absolute;left:0;right:33.4%;top:8px;height:1px;background:var(--line)}
+.stations .track i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--t,1))}
+.stations li.on::before,html:not(.fx) .stations li::before{background:var(--accent);border-color:var(--accent)}
+.fx .stations li:not(.on) b{color:var(--muted)}
+
+/* An example CV line, before and after */
+.cvx{position:absolute;inset:9% 8%;background:rgb(var(--fgc) / .06);border-radius:6px;padding:5% 6%;display:flex;flex-direction:column;justify-content:center;gap:7%}
+.cvx>small{font:var(--t-label);color:var(--muted)}
+.ln{display:flex;flex-direction:column}
+.ln s{font:var(--t-small);color:var(--muted)}
+.fx .ln s{text-decoration-color:transparent}
+.fx .ln b{font-weight:400;opacity:0;transform:translateY(6px);transition:opacity .28s ease-out,transform .28s ease-out}
+.ln b{font-weight:400}
+.fx .ln.hl s{text-decoration-color:currentColor}
+.fx .ln.hl b{opacity:1;transform:none}
+/* The stages of one application */
+.pipe{position:absolute;inset:0;padding:11%;display:flex;flex-direction:column;justify-content:center;gap:5%}
+.st{display:flex;flex-direction:column;gap:var(--g1);align-items:flex-start}
+.st:nth-child(2){margin-left:9%}.st:nth-child(3){margin-left:18%}.st:nth-child(4){margin-left:27%}
+.st span{border:1px solid var(--line);border-radius:999px;padding:var(--g1) var(--g2);font:var(--t-label);color:var(--muted)}
+.st small{font:var(--t-small);color:var(--muted);padding-left:var(--g1)}
+.fx .st small{opacity:0;transition:opacity .28s ease-out}
+.st.hl span,html:not(.fx) .st span{color:var(--inv);background:var(--fg);border-color:var(--fg)}
+.fx .st.hl small{opacity:1}
+
+/* STORY, one part at a time */
+.story .slist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g3);margin-top:var(--g4)}
+.story .slist b{display:block;font:var(--t-label);margin-bottom:var(--g1)}
+.story .slist p{font:var(--t-small);color:var(--muted)}
+.story .scene{display:none}
+.fx .story .slist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fx .story .scene{display:contents}
+.fx .story .hold{align-items:center;gap:var(--g3);text-align:center}
+.fx .story .hold>.in{display:flex;flex-direction:column;align-items:center}
+.story .t{align-self:flex-start;display:flex;gap:var(--g4);white-space:nowrap;font:400 clamp(2.5rem,8vw,6rem)/1.1 var(--serif);will-change:transform;transition:transform .3s ease-in-out}
+.story .t span{opacity:.42;transition:opacity .28s ease-out}
+.story .t span.hl{opacity:1}
+.sdesc{position:relative;height:4.2rem;width:100%}
+.sdesc p{position:absolute;left:50%;top:0;translate:-50% 0;width:min(100%,46ch);color:var(--muted);opacity:0;transition:opacity .28s ease-out}
+.sdesc p.on{opacity:1}
+.card3{width:min(300px,62vw);margin:0 auto;height:clamp(120px,22svh,190px);flex:none;border:1px solid var(--fg);border-radius:16px;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--g1);will-change:transform}
+.card3 b{font:600 2.2rem var(--display);letter-spacing:.3em;margin-right:-.3em}
+.card3 b i{font-style:normal;opacity:.5;transition:opacity .2s ease-out}
+.card3 b i.hl{opacity:1}
+.card3 small{font:var(--t-small);color:var(--muted)}
+
+/* The three paths */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.paths.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.path{border:1px solid var(--line);border-radius:24px;padding:var(--g3);min-height:13rem;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--g1);background:var(--card);text-decoration:none;color:var(--fg)}
+.path b{font:var(--t-title);font-weight:400}
+.path .go{font:var(--t-label);text-decoration:underline;text-underline-offset:.2em;margin-top:var(--g1)}
+.fx .path.on,.fx a.path:hover,.fx a.path:focus-visible{border-color:var(--fg)}
+
+/* The horizon */
+.horizon{min-height:92svh;display:flex;align-items:flex-start;overflow:hidden;padding-block:14svh 34svh}
+.horizon .in{position:relative;z-index:1;width:100%}
+.hzc{grid-column:1/8}
+.arc{position:absolute;left:50%;top:74%;width:max(170vw,1500px);height:max(170vw,1500px);translate:-50% 0;border-radius:50%;background:var(--next)}
+.star{position:absolute;width:2px;height:2px;background:var(--fg);border-radius:50%;opacity:.6}
+
+/* Your coach: Aneal, the flight paths behind him, steps that change with the scroll */
+.who canvas{display:none}
+.fx .who canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.fx .who canvas.pts{opacity:1;z-index:2}
+.who .whoin{position:relative;z-index:1;width:100%;align-items:center}
+.cutf{grid-column:1/7;position:relative;align-self:end}
+.cutf img{display:block;width:100%;height:auto}
+.cutf figcaption{font:var(--t-label);margin-top:var(--g1)}
+.cutf figcaption small{display:block;font:var(--t-small);color:var(--muted)}
+.tlt{grid-column:7/13;display:flex;flex-direction:column;gap:var(--g2)}
+.who .steps{gap:var(--g4)}
+.who .step{display:flex;flex-direction:column;gap:var(--g2)}
+.fx .who .hold{flex-direction:row;align-items:stretch;justify-content:flex-start}
+.fx .who .hold>.in{display:grid}
+.fx .cutf{height:calc(90svh - var(--hd))}
+.fx .cutf img{height:100%;width:auto;max-width:none;margin-left:-14%}
+.fx .cutf figcaption{position:absolute;left:calc(100% + var(--g3));white-space:nowrap;bottom:calc(var(--g5) - var(--g1));margin:0}
+.fx .who .steps{height:17rem}
+
+/* Cards */
+.card{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g2);min-width:0;box-shadow:var(--lift)}
+.card h3{font:var(--t-head);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font:var(--t-label);color:var(--muted)}
+.price{font:var(--t-title);font-variant-numeric:lining-nums tabular-nums}
+.ticklist{display:flex;flex-direction:column;gap:var(--g1)}
+.ticklist li{position:relative;padding-left:var(--g3)}
+.ticklist li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border:solid var(--dot);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.split{align-items:start}
+.split>.a{grid-column:1/6}.split>.b{grid-column:7/13}
+.split>.a7{grid-column:1/8}.split>.b5{grid-column:9/13}
+.split>.a5{grid-column:1/6}.split>.b7{grid-column:6/13}
+.split>.a4{grid-column:1/5}.split>.b8{grid-column:5/13}
+.split>.a3{grid-column:1/4}.split>.b9{grid-column:4/13}
+.split.mid{align-items:center}
+
+/* The four ways in: the one most people need is the largest */
+.ways4{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g3)}
+.way4{grid-column:span 5;text-decoration:none;color:var(--fg);justify-content:space-between}
+.way4:hover,.way4:focus-visible{border-color:var(--fg)}
+.way4.big{grid-column:span 7;grid-row:span 2}
+.way4.wide{grid-column:1/-1;flex-direction:row;align-items:flex-end;gap:var(--g4)}
+.way4.wide>div{flex:1;display:flex;flex-direction:column;gap:var(--g2)}
+.way4 .go{font:var(--t-label);text-decoration:underline;text-underline-offset:.2em}
+.way4{overflow:hidden}
+.way-pic{display:block;flex:none;width:calc(100% + 2 * var(--g3));max-width:none;height:150px;margin:calc(-1 * var(--g3)) calc(-1 * var(--g3)) 0;object-fit:cover}
+.way4.big .way-pic{height:190px}
+.way-pic.me{object-position:50% 16%}
+.way4.wide .way-pic{order:3;width:30%;height:auto;align-self:stretch;margin:calc(-1 * var(--g3)) calc(-1 * var(--g3)) calc(-1 * var(--g3)) 0;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+/* The three stages of the method as a plain list, and three outcomes on one line each */
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.stages li{position:relative;padding-top:var(--g3);display:flex;flex-direction:column;gap:var(--g1)}
+.stages li::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--fg);z-index:1}
+.stages li::after{content:"";position:absolute;left:0;right:calc(-1 * var(--g3));top:5px;height:1px;background:var(--line)}
+.stages li:last-child::after{right:0}
+.stages h3{font:var(--t-head)}
+.stages p{max-width:34ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.trio li{font:var(--t-head);padding-top:var(--g2);border-top:1px solid var(--line)}
+.trio p{font:var(--t-body);margin-top:var(--g1);max-width:34ch}
+/* The other ways in, at the foot of each way in: one row each, so a headline stays on one line (4.9) */
+.sibs{display:flex;flex-direction:column;gap:var(--g2)}
+.sib{flex-direction:row;align-items:center;gap:var(--g3);padding:0 var(--g3) 0 0;text-decoration:none;color:var(--fg);overflow:hidden}
+.sib:hover,.sib:focus-visible{border-color:var(--fg)}
+.sib .way-pic{flex:none;align-self:stretch;width:200px;height:auto;min-height:128px;margin:0;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+.sib .stack{flex:1;gap:var(--g1);padding-block:var(--g3)}
+.sib .go{flex:none;font:var(--t-label);text-decoration:underline;text-underline-offset:.2em}
+.inapp{display:flex;flex-wrap:wrap;gap:var(--g1)}
+.inapp li{font:var(--t-small);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)}
+
+/* Find where to start, and any other choice people tap */
+.chips{display:flex;flex-wrap:wrap;gap:var(--g1)}
+.chip,.chipr{font:var(--t-label);color:var(--fg);background:transparent;border:1px solid var(--edge);border-radius:22px;min-height:44px;padding:var(--g1) 30px;cursor:pointer;text-align:left;transition:transform .15s ease-out;display:inline-flex;align-items:center;position:relative}
+.chip[aria-pressed="true"],.chipr.sel{background:var(--dot);color:var(--on-dot);border-color:var(--dot)}
+.chipr:has(input:checked){background:var(--dot);color:var(--on-dot);border-color:var(--dot)}
+.chip::before,.chipr::before{content:"✓";position:absolute;left:11px;opacity:0}
+.chip[aria-pressed="true"]::before,.chipr.sel::before{opacity:1}
+.chipr:has(input:checked)::before{opacity:1}
+.chipr input{position:absolute;opacity:0;width:1px;height:1px}
+.chipr:focus-within{outline:2px solid var(--ring);outline-offset:3px}
+.start{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g3) var(--g4)}
+.start .chips{flex-direction:column;align-items:stretch}
+.start-out{display:flex;flex-direction:column;gap:var(--g3);justify-content:center}
+.start-out>div{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
+.fx .start-out>div.show{animation:fadein .25s ease-out}
+
+/* Questions: open to read, or folded */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g4) var(--g3)}
+.qa dt{font:var(--t-label);margin-bottom:var(--g1)}
+.qa dd{max-width:56ch}
+.faq{grid-column:1/9;max-width:760px}
+details.f{border-top:1px solid var(--line)}
+details.f:last-of-type{border-bottom:1px solid var(--line)}
+details.f summary{font:var(--t-body);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--g2);min-height:56px;padding-block:12px}
+details.f summary::-webkit-details-marker{display:none}
+/* Reached by keyboard on a phone, a question stops clear of the bar at the foot */
+details.f summary{scroll-margin-bottom:90px}
+details.f summary::after{content:"+";font:400 1.4rem/1 var(--serif);color:var(--mark);transition:transform .15s ease-out}
+details.f[open]>summary::after{transform:rotate(45deg)}
+details.f>p{margin-bottom:var(--g2);max-width:62ch}
+
+/* A form that goes to Aneal */
+.q{display:flex;flex-direction:column;gap:var(--g1);min-width:0}
+.q label,.q .ql{font:var(--t-label)}
+.field{font:var(--t-body);color:var(--fg);background:var(--field);border:1px solid var(--edge);border-radius:8px;min-height:48px;padding:0 var(--g2);width:100%}
+textarea.field{padding-block:12px;min-height:96px;resize:vertical}
+.field[aria-invalid="true"]{border-color:var(--fg);border-width:2px}
+.err{font:var(--t-small);color:var(--fg)}
+.err::before{content:"! ";font-weight:700}
+.enq{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g3);max-width:720px}
+/* The form's rows stand apart; a hidden form stays hidden */
+.enq form:not([hidden]){display:flex;flex-direction:column;gap:var(--g3)}
+.enq-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.enq-done,.enq-fail,.enq-off{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
+.fx .enq-done,.fx .enq-fail{animation:fadein .25s ease-out}
+
+/* Long reading: articles and the legal pages */
+.prose{max-width:68ch}
+.prose h2{margin:var(--g4) 0 var(--g1);max-width:none}
+.prose h3{margin:var(--g3) 0 var(--g1)}
+.prose p,.prose li{color:var(--muted);margin-bottom:var(--g2)}
+.prose ul{list-style:disc;padding-left:1.2em}.prose ol{list-style:decimal;padding-left:1.2em}
+.prose a{text-decoration:underline;text-underline-offset:.2em}
+
+/* The last section of a page (old pages: .end; new pages: .close, further down), and the bar that keeps the main
+   button in reach on a phone. The bar shows only once the page's opening has scrolled away, never while a filled
+   button is on screen, and never while the cookie choice is up (site.js, fixedBar). */
+/* Small shared pieces of the inner pages */
+.proof{padding-block:var(--g2) var(--g4)}
+.w100{width:100%}
+.note{margin:0;display:flex;gap:var(--g2);align-items:flex-start;max-width:720px}
+.note img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover}
+.note blockquote p{font:var(--t-head);text-indent:0;max-width:34ch}
+.price small{font:var(--t-small);color:var(--muted)}
+.fs{border:0;padding:0;margin:0}
+.fs legend{padding:0;margin-bottom:var(--g1)}
+.band{padding-block:var(--g4)}
+.end{overflow:hidden}
+.end .in{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g3)}
+.end h2{max-width:26ch}
+.end.pic{min-height:min(64svh,560px);display:flex;align-items:center}
+.end.pic .in{position:relative;z-index:1;width:100%}
+.end.pic .in>*{max-width:var(--words)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--night);color:var(--cream);border-top:1px solid var(--line);--muted:#C6D7E5;--line:rgb(158 199 224 / .34);padding:var(--g1) max(var(--g2),env(safe-area-inset-right,0px)) calc(var(--g1) + env(safe-area-inset-bottom,0px)) max(var(--g2),env(safe-area-inset-left,0px));transition:transform .25s ease-out}
+.bar.hide{transform:translateY(110%);transition-duration:.2s}
+.bar>div{max-width:1048px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:var(--g2)}
+.bar .btn{min-height:48px}
+.bar b{font:var(--t-label);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.bar small{display:block;font:var(--t-small);color:var(--muted)}
+html:not(.js) .bar{display:none}
+@media (min-width:861px){.bar:not(.all){display:none}}
+
+@media (max-width:860px){
+  section{padding-block:var(--g4)}
+  .g12>*{grid-column:1/-1!important}
+  /* On a phone the picture is a band across the top, cut on a slant, and the words are under it on the flat ground */
+  .phero,.end.pic{display:block;min-height:0;padding-block:0 var(--g3);--words:none}
+  .phero-bg,.end-bg{position:static;display:block;width:100%;height:min(27svh,220px);clip-path:polygon(0 0,100% 0,100% 84%,0 100%);margin-bottom:var(--g2)}
+  .phero-bg.me{height:min(36svh,300px);object-position:50% 10%}
+  .phero.plain{padding-block:var(--g4) var(--g3)}
+  .hero{padding-block:0 var(--g3)}
+  /* The portrait opening on a phone: the city and Aneal's panel side by side across the top, the words under them */
+  .stage{display:block;min-height:0;--top:min(30svh,250px);--panel:52vw;padding-top:calc(var(--top) + var(--g2))}
+  .stage::before{bottom:auto;height:var(--top);clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+  .cutw{top:calc(var(--top) * .05);bottom:auto;height:calc(var(--top) * .95);right:var(--g2)}
+  .stage .in,.stage.city .in{padding-block:0}
+  .hero-bg{top:0;bottom:auto;width:58vw;height:var(--top);clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+  /* With no city beside it, his panel is the whole band, cut on the same slant as a page's picture band */
+  .stage:not(.city){--panel:100vw}
+  .stage:not(.city)::before,.stage:not(.city) .colsh{clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}
+  .stage:not(.city) .cutw{right:calc(50% - var(--top) * .38)}
+  .colsh{bottom:auto;height:var(--top)}
+  .figs,.figs.three,.cols2,.cols3,.paths,.paths.two,.qa,.enq-row,.start{grid-template-columns:minmax(0,1fr)}
+  .figs.three{gap:var(--g3)}
+  .story .slist{grid-template-columns:minmax(0,1fr);gap:var(--g2)}
+  .path{min-height:0}
+  .way4,.way4.big{grid-column:1/-1;grid-row:auto}
+  .stages,.trio{grid-template-columns:minmax(0,1fr)}.stages{gap:var(--g4)}.stages li::after{right:0}
+  .sib{flex-direction:column;align-items:flex-start;gap:var(--g2);padding:0 0 var(--g3)}
+  .sib .way-pic{width:100%;height:112px;min-height:0;clip-path:none}
+  .sib .stack{padding:0 var(--g3)}
+  .sib .go{padding:0 var(--g3);min-height:0}
+  .way4.wide{flex-direction:column;align-items:flex-start;gap:var(--g2)}
+  .way4.wide .way-pic{order:-1;width:calc(100% + 2 * var(--g3));height:150px;align-self:auto;margin:calc(-1 * var(--g3)) calc(-1 * var(--g3)) 0;clip-path:none}
+  .bar small{display:none}
+  /* A held scene on a phone is only as tall as its tallest step, so no blank band is left under it when it lets go.
+     The steps share one grid cell, which is what gives the box that height. */
+  .fx .pin .hold{justify-content:flex-start;height:auto;max-height:100svh;padding-block:calc(var(--hd) + var(--g2)) var(--g3)}
+  .fx .pin .steps{display:grid;height:auto}
+  .fx .pin .step{position:relative;inset:auto;grid-area:1/1;align-content:start;gap:var(--g2)}
+  .fx .story .hold{height:100svh}
+  .fx .pin-h{margin-bottom:var(--g2)}
+  .frame{aspect-ratio:4/3;max-height:40svh;width:100%}
+  .cvx{inset:6% 5%}.pipe{padding:7%}
+  /* A card of written lines is as tall as its lines on a phone, so the last one is never cut off */
+  .frame.auto{aspect-ratio:auto;max-height:none}
+  .frame.auto .cvx{position:relative;inset:auto;margin:var(--g2);padding:var(--g2);gap:var(--g2)}
+  .st small{display:none}.st.cur small{display:block}
+  html:not(.fx) .st small{display:block}
+  .fx .story .hold{padding-bottom:var(--g4)}.sdesc p{padding-inline:var(--g2)}
+  /* A held scene takes half the scrolling on a phone that it takes on a laptop (its height less the one screen it holds) */
+  .fx .pin{height:calc(var(--h,320svh) * .5 + 50svh)}
+  /* The timeline is not held on a phone: its five steps are five short cards under the picture */
+  .fx .pin.who{height:auto;padding-block:var(--g4)}
+  .fx .pin.who .hold{position:static;height:auto;max-height:none;display:block;overflow:visible;padding-block:0}
+  .fx .who .hold>.in{display:flex;flex-direction:column;gap:var(--g3)}
+  .fx .who canvas,.fx .who .ticks{display:none}
+  .who img[data-me]{opacity:1!important}
+  .cutf img,.fx .cutf img{width:auto;height:auto;max-width:200px;margin-left:0}
+  .fx .cutf{height:auto}
+  .fx .cutf figcaption{position:static;white-space:normal;margin-top:var(--g1)}
+  .fx .pin.who .steps{display:flex;flex-direction:column;gap:var(--g2);height:auto}
+  .fx .pin.who .step{position:static;opacity:1;transform:none;pointer-events:auto;--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3)}
+  .who .step .t2{font:var(--t-head)}
+}
+/* The cookie choice: one compact row at the foot of the screen, its words beside its two equal buttons, so it never
+   covers a first screen's main button or proof. On a laptop it sits in the right-hand corner. The words and what
+   the buttons do are consent.js's own, untouched; this only places and sizes the box and gives it the header's navy. */
+body .cv-cookie{background:var(--slate);border:1px solid rgb(168 200 216 / .28);left:auto;right:16px;bottom:16px;width:min(520px,calc(100% - 32px));max-width:none;margin:0;padding:12px 16px;display:flex;align-items:center;gap:var(--g2);border-radius:16px;box-shadow:none}
+body .cv-cookie p{margin:0;flex:1;font:var(--t-small);line-height:1.3}
+body .cv-cookie-row{flex:none;flex-wrap:nowrap;gap:8px}
+body .cv-cookie button{flex:none;width:80px;min-height:44px;padding:0;color:var(--night)}
+body .cv-cookie a{display:inline-block;padding-block:12px;margin-block:-12px}
+@media (max-width:640px){
+  body .cv-cookie{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px;gap:12px}
+  body .cv-cookie button{width:66px}
+}
+@media (max-width:480px){.row>.btn,.bar .btn{flex:1 1 100%}.bar>div>div{display:none}.enq .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+/* Reviews under a heading each: what they are about, in the clients' own words, never counted */
+.groups{display:flex;flex-direction:column;gap:var(--g4)}
+.groups h3{font:var(--t-head);margin-bottom:var(--g2)}
+/* A film (22 Dec 2026): a poster with one play button over it. Nothing of the film is fetched until it is played,
+   and a phone is given the smaller copy. With scripts off the browser's own controls sit on the poster instead.
+   The play button is cream, so on a card it is never taken for the main button, which is blue. */
+.film{margin:0;display:flex;flex-direction:column;gap:var(--g1);min-width:0}
+.film-box{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--raised)}
+.film video{position:absolute;inset:0;width:100%;height:calc(100% + 1px);display:block;object-fit:cover;background:var(--night)}
+.film video:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.film-play{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:24px;padding:0;margin:0;background:rgb(5 8 13 / .04);color:var(--night);cursor:pointer;display:grid;place-items:center}
+.film-play span{width:72px;height:72px;border-radius:50%;background:var(--cream);border:2px solid var(--night);display:grid;place-items:center;transition:transform .15s ease-out}
+.film-play:active span{transform:scale(.97)}
+.film-play:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+.film figcaption{font:var(--t-small);color:var(--muted);max-width:65ch}
+/* On a small poster the circle sits a little below the middle, so it never covers the words in the picture. */
+@media (max-width:900px){.film-play{padding-top:8%}}
+@media (max-width:640px){.film-play span{width:56px;height:56px}}
+
+/* ================= The launch build's shared pieces (23 Dec 2026). PATTERNS.md has the markup for each. =================
+   Every one of them takes its colours from the tone it stands on, so it reads on any data-z in either look. */
+
+/* The opening of a page: night, words first. With a real picture beside the words (.open-pic), with one City
+   photograph behind them on the pages about working with Aneal (.open.city and .open-bg), or on words alone. */
+.open{padding-block:var(--g4) var(--g5);overflow:hidden}
+.open>.in{position:relative;z-index:1;width:100%}
+/* His City photographs (Aneal, 23 Dec 2026: "where's all the images gone? And the dark blue"). One stands behind the
+   words of every opening, one behind the band and one behind the closing card, as on the site before. Each is an <img>
+   in a <picture class="city-ph"> (a phone gets the smaller, square one). The dark blue is laid over it only where the
+   words are, so the buildings stay clear beside them, and the picture always ends in the ground's own dark blue. */
+.city-ph{display:contents}
+.city-ph>source{display:none}
+.open-bg,.band-bg,.card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* A photograph fades away at its foot, into the night and the lights behind the page, so no edge shows where the next
+   block begins */
+.open-bg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%)}
+section.open[data-z="1"]{background:none}
+main>.open:first-child{margin-top:calc(-1*var(--hd));padding-top:calc(var(--hd) + var(--g4))}
+/* Over the photograph, as on the site before: a blue light from above, and the night laid from the left, where the
+   words are, thinning to the right, where the buildings show */
+.open::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .8) 45%,rgb(5 8 13 / .5) 100%);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 56%,transparent 97%)}
+.open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g4);align-items:center}
+.open-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2);max-width:680px}
+.open-t .row{margin-top:var(--g1)}
+.open .byline span,.open .small,.open figcaption{color:var(--fg)}
+.open-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.open-pic figcaption{font:var(--t-small);color:var(--muted);margin-top:var(--g2)}
+/* Who is speaking: one row with a small round photograph, a name and a line */
+.byline{display:flex;align-items:center;gap:12px}
+.byline img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}
+.byline b{display:block;font:var(--t-label);color:var(--fg)}
+.byline span{font:var(--t-small);color:var(--muted)}
+/* The proof under an opening's buttons: short facts on one line, over a hairline */
+.trust{display:flex;flex-wrap:wrap;gap:var(--g1) var(--g3);align-self:stretch;font:var(--t-label);padding-top:var(--g2);border-top:1px solid var(--line)}
+.trust .stars{font:inherit;letter-spacing:.12em;margin-right:var(--g1)}
+/* A page about working with Aneal has no picture beside its words, so its photograph is the picture */
+.open.city{display:flex;align-items:center;min-height:min(82svh,724px)}
+.open.city::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .86) 36%,rgb(5 8 13 / .52) 60%,rgb(5 8 13 / .3) 82%,rgb(5 8 13 / .26) 100%)}
+.open.city .open-t{max-width:min(560px,48%)}
+/* Between a tablet and a laptop the words reach further across, so the dark blue does too */
+@media (min-width:861px) and (max-width:1199px){
+  .open::after,.open.city::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .88) 46%,rgb(5 8 13 / .74) 78%,rgb(5 8 13 / .34) 100%)}
+  .open.me::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .7) 0,rgb(5 8 13 / .42) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .94) 0,rgb(5 8 13 / .88) 40%,rgb(5 8 13 / .56) 58%,rgb(5 8 13 / .3) 82%,rgb(5 8 13 / .26) 100%)}
+}
+@media (min-width:861px){
+  .open-bg[src*="cv-city"]{object-position:50% 10%}
+  .card-bg[src*="cv-city"],.card-bg[src*="cv-river"]{object-position:50% 14%}
+}
+/* Aneal in front of the City, as he stood on the site before (.open.me): the pages where he is what you choose. His
+   small round picture steps aside, so he is there once. */
+.open-me{position:absolute;bottom:0;right:max(calc(50% - 560px),0px);height:min(calc(100% - var(--hd) - 8px),620px);width:auto;max-width:none;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
+@media (min-width:861px){.open.me .byline img{display:none}.open.me:not(.city) .open-bg{object-position:50% 10%}}
+@media (min-width:861px) and (max-width:1120px){.open.me .open-t{max-width:min(520px,52%)}.open-me{height:min(calc(100% - var(--hd) - 8px),520px)}}
+/* On a wide screen the round tower would lean out of the back of his head, so the picture steps to the right */
+@media (min-width:1700px) and (max-width:2100px){.open.city.me .open-bg{left:auto;right:0;width:114%;max-width:none}}
+/* Between a tablet and a laptop the words get a little more of the width, so a title holds to two or three lines */
+@media (min-width:861px) and (max-width:1199px){.open.city .open-t{max-width:min(560px,56%)}}
+
+/* Steps whose order is real: a number, a title, one line. Four in a row on a laptop (.three for three) */
+.nsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g3);counter-reset:n}
+.nsteps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nsteps>li{counter-increment:n;display:flex;flex-direction:column;gap:var(--g1);padding-top:var(--g2);border-top:1px solid var(--line)}
+.nsteps>li::before{content:counter(n);font:var(--t-label);width:32px;height:32px;border-radius:50%;background:var(--dot);color:var(--on-dot);display:flex;align-items:center;justify-content:center;margin-bottom:var(--g1);font-variant-numeric:lining-nums}
+.nsteps h3{font:var(--t-head)}
+
+/* The band's photograph: the Thames at dusk, behind the moves and the reviews */
+section[data-z="3"]{overflow:hidden}
+[data-z="3"]>.in{position:relative;z-index:1}
+/* The photograph is clear across the middle of the band and fades into the night above and below it */
+.band-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+section[data-z="3"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgb(5 8 13 / .76)}
+/* The closing card's photograph: the City at the right on a laptop, across the top on a phone */
+.close .card.is-blue{position:relative;overflow:hidden;isolation:isolate}
+.close .card.is-blue>:not(.city-ph){position:relative;z-index:1}
+.close .card.is-blue::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--blue) 0,var(--blue) 44%,rgb(45 83 128 / .74) 63%,rgb(45 83 128 / .16) 96%)}
+@media (min-width:861px){.close .card.is-blue>:not(.city-ph){max-width:min(600px,60%)}}
+/* A card that opens another page about working with him carries that page's photograph */
+.card>.city-ph>.card-top{display:block;width:calc(100% + 2*var(--g3));max-width:none;height:168px;object-fit:cover;margin:calc(-1*var(--g3)) calc(-1*var(--g3)) var(--g1);border-radius:23px 23px 0 0}
+
+/* Three whole reviews, standing still */
+.revs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3)}
+.revs3 .rev{width:auto;margin:0;justify-content:flex-start}
+.revs3 .rev footer{margin-top:auto}
+
+/* The moves people have made, as a plain list */
+.moveslist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g4);border-top:1px solid var(--line)}
+.moveslist li{padding-block:var(--g2);border-bottom:1px solid var(--line)}
+.lead{font:var(--t-head);font-family:var(--body);font-weight:400;line-height:1.45}
+.moveslist li,.rw>b,.paper b{font:var(--t-body);font-family:var(--serif)}
+
+/* A sheet of white paper for a CV example: the old line struck through, the new line under it. White in both looks. */
+.paper{--bg:var(--white);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:var(--g3) clamp(20px,4vw,36px);box-shadow:0 1px 2px rgb(20 48 78 / .06),0 28px 54px -28px rgb(20 48 78 / .5)}
+.paper-h{font:var(--t-label);color:var(--mark);padding-bottom:var(--g2);border-bottom:1px solid var(--line)}
+.paper li{display:flex;flex-direction:column;gap:4px;padding-block:var(--g2);border-bottom:1px solid var(--line)}
+.paper li:last-child{border-bottom:0;padding-bottom:0}
+.paper s{color:var(--muted)}
+
+/* A real screen of the app in a card: a picture, or the film block */
+.shot{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g1);margin:0;min-width:0;box-shadow:0 40px 80px -44px rgb(5 8 13 / .75)}
+/* In an opening the light sits behind it, so its glass is navy: the caption reads, and it stands out as a screen */
+.open .shot{--card:rgb(10 20 34 / .62);border-color:rgb(168 200 216 / .36)}
+.shot>img{display:block;width:100%;height:auto;border-radius:16px}
+.shot .film-box,.shot .film-play{border-radius:16px}
+.shot .film-box{border:0}
+.shot figcaption{padding:var(--g1)}
+
+/* Rows: a short bold line, and a plainer line or a link. Two columns in a row on a laptop, stacked on a phone.
+   A row that is one link (a.rw) is pressed anywhere; its second line is underlined to say so. */
+.rows{border-top:1px solid var(--line)}
+.rows>li{border-bottom:1px solid var(--line)}
+.rw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g1) var(--g3);align-items:baseline;padding-block:var(--g3);color:var(--fg);text-decoration:none}
+.rw>h3{font:var(--t-head)}
+.rw>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g1)}
+a.rw{grid-template-columns:minmax(0,4fr) minmax(0,3fr);padding-block:20px}
+a.rw>span{font:var(--t-label);text-decoration:underline;text-underline-offset:.2em}
+
+/* Aneal's photograph beside words: natural colour, straight edges */
+.person{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--g4);align-items:center}
+.person>img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;border-radius:24px}
+.person>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g2)}
+.person h2{max-width:none}
+
+/* Two doors: two cards side by side, on a phone too. A title that says what you get, a line or two, one button. */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g3)}
+.door{--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);display:flex;flex-direction:column;gap:var(--g1);min-width:0;box-shadow:var(--lift)}
+[data-z="1"] .door:not(.is-white){border-color:rgb(201 226 242 / .5)}
+.door h3{font:var(--t-head)}
+.door .btn{width:100%;margin-top:auto}
+.door>p:last-of-type{margin-bottom:var(--g2)}
+
+/* The closing section: a card on the sheet with a title, one line, the main button and a link */
+.close .card{padding:var(--g4);gap:var(--g3);align-items:flex-start}
+.close h2{max-width:24ch}
+/* A close that follows a section on the same ground brings no top padding of its own, so the gap is one section's */
+/* The close is on the night. After a block that is on the night too, the gap is that block's own; after a cream sheet
+   it brings half a gap of its own */
+.close{padding-top:var(--g4)}
+section[data-z="6"]+.close,section[data-z="3"]+.close{padding-top:0}
+
+@media (max-width:860px){
+  .btn:not(.ghost):not(.sm){min-height:52px}
+  .open{padding-block:var(--g2) var(--g4)}
+  /* On a phone the standfirst in a page's opening (its first section, rebuilt or not) is the body size, so the
+     button and the proof sit high on the first screen */
+  main>section:first-child .lead{font:var(--t-body)}
+  /* A standfirst may carry a second part that only shows where there is room for it (class "lap"): a phone's first
+     screen keeps the first sentence, so the button and the proof stay clear of the cookie choice. */
+  .open .lead .lap{display:none}
+  .trust{padding-top:12px}
+  .open-in{grid-template-columns:minmax(0,1fr)}
+  .open-pic{display:none}
+  .open-t{gap:12px}
+  .open-t .row{margin-top:4px;align-self:stretch}
+  /* The City on a phone: clear at the top of the screen, then the dark blue comes up under the words. --room is the
+     clear part. It is worked out from the height a phone really shows (an iPhone in Safari shows about 660 of its 844,
+     because of the browser's own bars), so the photograph is clear there and the main button still stands above the
+     cookie choice. It gives way only on a phone that shows 610 or less. A browser too old for svh takes the plain value. */
+  .open{--room:48px}
+  .open.me{--room:88px}
+  @supports (height:1svh){
+    .open{--room:clamp(0px,calc(100svh - 566px),92px)}
+    .open.ways,.open.ar-short{--room:clamp(0px,calc(38svh - 236px),92px)}
+    .open.me{--room:clamp(0px,calc(100svh - 522px),176px)}
+  }
+  main>.open:first-child{padding-top:calc(var(--hd) + var(--g2) + var(--room))}
+  .open.city{display:block;min-height:0}
+  .open-bg{height:calc(var(--hd) + var(--room) + 330px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 92%);mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 92%)}
+  .open::after,.open.city::after{-webkit-mask-image:none;mask-image:none;background:linear-gradient(0deg,rgb(5 8 13) 0,rgb(5 8 13 / 0) 72px),radial-gradient(ellipse 130% 300px at 50% 0%,rgb(45 83 128 / .5),transparent 70%),linear-gradient(180deg,rgb(5 8 13 / .82) 0,rgb(5 8 13 / .66) calc(var(--hd) - 16px),rgb(5 8 13 / .4) calc(var(--hd) + 14px),rgb(5 8 13 / .28) calc(var(--hd) + var(--room)*.5),rgb(5 8 13 / .46) calc(var(--hd) + var(--room)*.85),rgb(5 8 13 / .74) calc(var(--hd) + var(--room) + 14px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 130px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 290px),rgb(5 8 13 / 0) calc(var(--hd) + var(--room) + 400px))}
+  .open.city .open-t{max-width:none}
+  .open.me .open-bg{object-position:100% 60%}
+  .open.me:not(.city) .open-bg{object-position:20% 50%}
+  .open-me{top:calc(var(--hd) - 2px);bottom:auto;right:2px;height:calc(var(--room) + 30px)}
+  .open.me .byline img{display:none}
+  .nsteps,.nsteps.three{grid-template-columns:minmax(0,1fr);gap:0}
+  .nsteps>li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--g2);row-gap:4px;padding-block:var(--g2)}
+  .nsteps>li::before{grid-row:1/3;margin:0}
+  .nsteps>li>*{grid-column:2}
+  .revs3{grid-template-columns:minmax(0,1fr);gap:var(--g2)}
+  .moveslist{grid-template-columns:minmax(0,1fr)}
+  .moveslist li{padding-block:12px}
+  .s4{gap:var(--g3)}
+  .rw,a.rw{grid-template-columns:minmax(0,1fr);padding-block:var(--g2)}
+  a.rw{gap:4px}
+  .person{grid-template-columns:minmax(0,1fr);gap:var(--g3)}
+  /* His photograph fills the width of a phone, cut wide, so there is no empty half beside it */
+  .person>img{aspect-ratio:3/2;object-position:50% 14%}
+  .close .card{padding:var(--g3)}
+  /* a clear strip of the photograph first, then the dark blue comes up under the words */
+  section[data-z="3"]{padding-top:calc(var(--g4) + 92px)}
+  .band-bg{height:500px}
+  .band-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%)}
+  section[data-z="3"]::after{background:linear-gradient(180deg,rgb(5 8 13 / .4) 0,rgb(5 8 13 / .32) 92px,rgb(5 8 13 / .78) 150px,rgb(5 8 13 / .86) 320px,rgb(5 8 13 / .86) 100%)}
+  .close .card.is-blue{padding-top:148px}
+  .card-bg{height:240px;object-position:50% 10%}
+  .card>.city-ph>.card-top{object-position:50% 8%}
+  .close .card.is-blue::after{background:linear-gradient(180deg,rgb(31 63 99 / .12) 0,rgb(31 63 99 / .66) 112px,var(--blue) 236px)}
+}
+/* On a phone cards stand close together, so their shadows are short: no grey between them */
+@media (max-width:860px){
+  :root[data-look="day"]{--short:0 1px 2px rgb(20 48 78 / .06),0 8px 16px -12px rgb(20 48 78 / .3)}
+  :root[data-look="day"] [data-z="5"]{--lift:var(--short)}
+}
+/* Two doors on a phone: the cards stay side by side, so everything in them is smaller and the button fills the card */
+@media (max-width:640px){
+  .doors{gap:var(--g1)}
+  .door{padding:var(--g2) 12px;border-radius:16px}
+  .door .btn{font:var(--t-label);min-height:48px;padding-inline:var(--g1)}
+}
+/* A tablet held upright: the towers keep their tops, and Aneal stands at a proper size */
+@media (min-width:641px) and (max-width:860px){
+  .open-bg,.open.me .open-bg,.open.me:not(.city) .open-bg{object-position:50% 0}
+  .open.me{--room:176px}
+  @supports (height:1svh){.open.me{--room:clamp(118px,calc(60svh - 330px),290px)}}
+}
+/* A phone held sideways: the title is a phone's, so the button is on the first screen */
+@media (max-height:480px) and (orientation:landscape){.open h1{font:var(--t-title);max-width:none}main>.open:first-child{padding-top:calc(var(--hd) + var(--g2))}}
+@media (max-width:480px){.open-t .row>.link{justify-content:center;flex:1 1 100%}}
+/* On a short phone there is no room for him above the words, so the City stands alone and his small picture comes back */
+@media (max-width:860px) and (max-height:570px){.open-me{display:none}.open.me .byline img{display:block}}
+@media (max-width:860px) and (max-height:610px){.open::after,.open.city::after{background:linear-gradient(0deg,rgb(5 8 13) 0,rgb(5 8 13 / 0) 72px),radial-gradient(ellipse 130% 300px at 50% 0%,rgb(45 83 128 / .5),transparent 70%),linear-gradient(180deg,rgb(5 8 13 / .84) 0,rgb(5 8 13 / .7) var(--hd),rgb(5 8 13 / .86) calc(var(--hd) + 130px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 290px),rgb(5 8 13 / 0) calc(var(--hd) + var(--room) + 400px))}}
+
+/* ================= The three cards: blue, white and night, as Rise, Reposition and Build were on the site before. =================
+   Each brings its own tokens, so everything in it reads on any ground.
+   Blue is the one to look at first: the CV written for you, the programme he would recommend, the closing card.
+   Night is a piece of the app itself (its film, the example score), or the third of three. */
+.is-blue,.card.best,.is-night,:root[data-look="day"] [data-z="5"] .shot{color-scheme:dark;--fg:var(--cream);--fgc:245 243 238;--inv:var(--night);--field:var(--night);--btn-line:transparent;--ghost:rgb(224 237 247 / .78);--ring:var(--white);--muted:#EDF3F8;--line:rgb(201 226 242 / .3);--edge:rgb(201 226 242 / .72);--mark:var(--sky2);--title:var(--cream);--dot:var(--sky2);--on-dot:var(--navy);--uline:var(--sky);--star:var(--gold);--btn:var(--accent);--on-btn:var(--on-accent);--glow:0 10px 28px rgb(var(--accent-rgb) / .26);color:var(--fg)}
+.is-blue,.card.best{--card:linear-gradient(160deg,var(--lit),var(--blue) 52%,var(--deep));--bg:var(--card);background:var(--card);border-color:rgb(201 226 242 / .5);box-shadow:0 18px 44px rgb(0 0 0 / .3);--star:#F8ECCB;--glow:0 10px 28px rgb(0 0 0 / .32)}
+.is-night,:root[data-look="day"] [data-z="5"] .shot{--card:linear-gradient(160deg,#10151C,#000 60%);--bg:var(--card);background:var(--card);border-color:rgb(245 243 238 / .42);--muted:#C9D3DC;box-shadow:0 18px 44px rgb(0 0 0 / .3)}
+.is-white{--card:linear-gradient(160deg,#FFFFFF,#F5F3EE 60%,#ECE8E0);--bg:var(--card);background:var(--card);color:var(--fg);border-color:var(--white);box-shadow:0 18px 44px rgb(0 0 0 / .3)}
+:root[data-look="day"] [data-z="5"] .is-white{--card:var(--white);border-color:var(--rule);box-shadow:var(--lift)}
+@media (max-width:860px){
+  .is-blue,.card.best,.is-night,:root[data-look="day"] [data-z="5"] .shot,.paper{box-shadow:0 12px 22px -12px rgb(0 0 0 / .45)}
+}
+/* A form on the blue keeps white fields with navy words */
+.is-blue .field{--fg:var(--ink);--field:var(--white)}
+.is-blue .enq{background:none;box-shadow:none}
+/* A row that builds: each card a deeper blue than the last, because it comes later or holds more (light look only) */
+:root[data-look="day"] [data-z="5"] .tint2{--card:#EDF2F6;--line:#C7D6E2}
+:root[data-look="day"] [data-z="5"] .tint3{--card:#DEE8F0;--line:#B2C6D6;--muted:#36506B}
+
+/* ================= The site's own look, kept from the site before (23 Dec 2026). =================
+   Aneal: "I actually prefer the branding that I've got already on my existing website. I don't think we should change
+   it ... reshape the site to that branding with the lights, with the moving orb, with the nice scroll". */
+
+/* Cinzel's own spacing in a title. People's own words are PT Serif italic, as reviews were on the site before. */
+h1,h2,.t2{letter-spacing:.005em}
+blockquote p{font-family:var(--serif);font-style:italic;font-weight:400}
+/* A review in the band is glass over the photograph */
+[data-z="3"] .rev{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* On a phone a cream sheet stands 10px in from each side, so what is inside it gives a little of its own margin back */
+@media (max-width:860px){:root[data-look="day"] main>[data-z="5"]:not(.close)>.in{padding-inline:14px}}
+/* Two doors side by side on a phone are narrow, so their titles are the small bold size */
+@media (max-width:640px){.door h3{font:var(--t-label)}}
+/* On a phone and a tablet the standfirst is the body size everywhere, as it already was in an opening */
+@media (max-width:860px){.lead{font:var(--t-body)}}
+
+/* ----- A path wherever it is named: its own small light before its name in a link, and on its card a line of its
+   colour where the photograph ends, with the card's link underlined in it. ----- */
+a.link[data-path]::before,a.tl[data-path]::before,a.rw[data-path]>span::before{content:"";display:inline-block;flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent-edge),0 0 9px rgb(var(--accent-rgb) / .55);margin-right:.5em;vertical-align:.1em}
+a.tl[data-path]::before{margin:0 .35em 0 .2em}
+.card[data-path]>.city-ph>.card-top{border-bottom:4px solid var(--accent)}
+.card[data-path] .link{text-decoration-color:var(--accent)}
+:root[data-look="day"] [data-z="5"] .card.is-white[data-path] .link{text-decoration-color:var(--accent-edge)}
+
+/* ----- What moves. All of it needs <html class="mv">, which the head of a page sets only when the visitor has not
+   asked their device for less movement; site.js draws the lines and the thread and marks the blocks. ----- */
+
+/* The flight lines across an opening, and the lights that travel along them. site.js draws them to the opening's own
+   size, behind its words. With less movement asked for, the lines are simply there and no light is drawn. */
+.flight{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.75}
+.flight path{fill:none;stroke:rgb(158 199 224 / .45);stroke-width:1.2}
+.flight circle{fill:var(--accent);filter:drop-shadow(0 0 2px rgb(255 255 255 / .55)) drop-shadow(0 0 7px rgb(var(--accent-rgb) / .95))}
+/* The page that shows all three paths has a light of each */
+[data-entry="coaching"] .flight circle:nth-of-type(2){--accent:var(--pink);--accent-rgb:236 92 154}
+[data-entry="coaching"] .flight circle:nth-of-type(3){--accent:var(--red);--accent-rgb:200 16 46}
+.mv .flight path{stroke-dasharray:3200;stroke-dashoffset:3200;animation:cvdraw 2.8s ease-out forwards}
+.mv .flight path:nth-of-type(2){animation-delay:.2s}
+.mv .flight path:nth-of-type(3){animation-delay:.45s}
+.mv .flight path:nth-of-type(4){animation-delay:.65s}
+@keyframes cvdraw{to{stroke-dashoffset:0}}
+/* Where Aneal stands in the opening, the lines stop short of him */
+@media (min-width:861px){.open.me .flight{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 64%);mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 64%)}}
+@media (max-width:860px){.open.me .flight{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 260px);mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 260px)}}
+
+/* The thread: a hairline down the left edge that fills as the page is read, with a small light at its end. The line
+   is pale blue; the light is the accent. */
+.thread{position:fixed;left:12px;top:0;bottom:0;width:2px;background:rgb(245 243 238 / .07);z-index:45;pointer-events:none}
+.thread i{position:absolute;top:0;left:0;width:100%;height:var(--p,0%);background:linear-gradient(180deg,rgb(158 199 224 / .15),var(--sky));box-shadow:0 0 12px rgb(158 199 224 / .55)}
+.thread b{position:absolute;left:50%;top:var(--p,0%);width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);box-shadow:0 0 3px rgb(255 255 255 / .5),0 0 11px 2px rgb(var(--accent-rgb) / .8)}
+@media (max-width:860px){.thread{left:4px}}
+
+/* The opening comes in line by line, as the first screen of the site before did */
+.mv main>.open:first-child .open-t>*{animation:cvword .7s ease both}
+.mv main>.open:first-child .open-t>:nth-child(2){animation-delay:.1s}
+.mv main>.open:first-child .open-t>:nth-child(3){animation-delay:.2s}
+.mv main>.open:first-child .open-t>:nth-child(4){animation-delay:.3s}
+.mv main>.open:first-child .open-t>:nth-child(5){animation-delay:.4s}
+.mv main>.open:first-child .open-t>:nth-child(n+6){animation-delay:.5s}
+.mv main>.open:first-child .open-pic{animation:cvword .8s ease .35s both}
+@keyframes cvword{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:translateY(0)}}
+
+/* A block rises into place as it is reached. site.js marks a block "rz" while it is still below the screen and "up"
+   when it arrives, then takes both marks off, so nothing is ever held back from someone who cannot scroll to it. */
+.mv .rz{opacity:0;transform:translateY(18px)}
+.mv .rz.up{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .1s)}
+
+/* A light runs once round a glass card as it comes into view */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sw{position:relative}
+.sw::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.7px;background:conic-gradient(from var(--sweep),transparent 0deg,transparent 295deg,rgb(168 200 216 / .18) 318deg,#A8C8D8 342deg,#EAF4FA 352deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none}
+.mv .sw.lit::after{animation:cvsweep 3s cubic-bezier(.4,.08,.2,1) .35s forwards}
+@keyframes cvsweep{0%{--sweep:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--sweep:360deg;opacity:0}}

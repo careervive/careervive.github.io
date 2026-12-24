@@ -1,0 +1,10 @@
+/* One to one. Everything it shows is a shared piece from site.css (PATTERNS.md); this file only places them. */
+
+/* His career line beside his photograph reads at full strength on the night ground */
+#top .byline span{color:var(--fg)}
+/* The lines that follow a block stand apart from it, over a hairline the width of the column */
+.after{padding-top:var(--g3);border-top:1px solid var(--line)}
+.after>p{max-width:720px}
+/* On a phone the bar at the foot of the screen already says "See the programmes and prices", so the outlined
+   button under the sessions shows only where there is no bar */
+@media (max-width:860px){#book .wide{display:none}}

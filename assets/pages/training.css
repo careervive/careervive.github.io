@@ -1,0 +1,11 @@
+/* Training. Everything it shows is a shared piece from site.css (PATTERNS.md); this file only places them. */
+
+/* The four weeks of the AI training: three plain columns, each under a hairline. They carry no step numbers,
+   because the first column is two weeks */
+.weeks>li{padding-top:var(--g2);border-top:1px solid var(--line)}
+/* Side by side, each title breaks after its week so the lines under them start level; stacked on a phone it runs on */
+@media (max-width:860px){.weeks br{display:none}}
+/* The way on to coaching follows the client's story, over a hairline */
+.then{padding-top:var(--g3);border-top:1px solid var(--line)}
+/* The last line of the page stands apart from the form, over a hairline */
+.after{padding-top:var(--g3);border-top:1px solid var(--line)}

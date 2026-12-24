@@ -1,0 +1,24 @@
+/* The three paths: /rise, /reposition and /build. This file only places the shared pieces (PATTERNS.md):
+   it sets no colour and no text size of its own. */
+
+/* His path line sits directly under the title. It is the standfirst, and on these pages it is one short line, so it
+   keeps the standfirst's size on a phone as well. */
+main>section.open .lead.pathline{font:var(--t-head);font-family:var(--body);font-weight:400;line-height:1.45}
+/* From a small laptop up the title takes the width its words need, so it holds to two lines over the photograph */
+@media (min-width:861px){#top h1{width:max-content;max-width:680px}}
+/* The method's title on a laptop runs to two lines at most */
+@media (min-width:861px){#how h2{max-width:30ch}}
+
+/* The moves beside their heading: one column, however few there are */
+#proof .moveslist{grid-template-columns:minmax(0,1fr)}
+/* One move alone: the title, the move and the link in one column, not a half-empty pair */
+.one{max-width:640px}.one h2{max-width:none}
+/* The other two paths: one line and two links, under a hairline */
+.also{padding-top:var(--g3);border-top:1px solid var(--line)}
+
+/* In the closing card the form to Aneal (or WhatsApp and email in its place) is part of the card, not a box inside it */
+.close .enq{border:0;border-radius:0;padding:0;max-width:none;align-self:stretch}
+/* On the narrowest phones the main button's words need the card's full width */
+@media (max-width:380px){.close .card{padding-inline:var(--g2)}.close .btn{padding-inline:var(--g1)}}
+/* The closing card: its button fills the card on a phone, as on every other page */
+.close .row{align-self:stretch}

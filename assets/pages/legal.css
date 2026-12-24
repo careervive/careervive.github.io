@@ -1,0 +1,24 @@
+/* The Privacy and Terms pages. The legal words are Aneal's own, carried over exactly (tools/check.mjs holds them to
+   their fingerprint), so these styles dress the tags that text uses. The page opens on the night with its title,
+   and the text is read on the pale sheet, ink on light, in one column under the title. Every colour is a tone
+   token, so the page also stands up with the light look switched off (?look=night). */
+.legal-top{padding-bottom:var(--g4)}
+/* The photograph: Parliament against the sky, where the middle of it is dark trees */
+@media (min-width:861px){.legal-top .open-bg{object-position:50% 25%}
+/* Its words stand in the middle of the page, so the dark blue reaches across to them */
+.open.legal-top::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .74) 0,rgb(5 8 13 / .5) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .95) 0,rgb(5 8 13 / .9) 56%,rgb(5 8 13 / .76) 76%,rgb(5 8 13 / .4) 100%)}}
+.legal-top>.in{max-width:712px}
+/* Small words on the night are full strength, never the dim caption colour */
+.legal-top .small{color:var(--fg)}
+.legal-top .small a{color:var(--fg);text-underline-offset:.2em}
+.legal-sheet{padding:var(--g4) var(--g2) var(--g5)}
+.legal{max-width:680px;margin-inline:auto}
+.legal h2{font:var(--t-head);color:var(--fg);margin-top:var(--g4);max-width:none;text-wrap:balance}
+.legal h2:first-child{margin-top:0}
+.legal p{font:var(--t-body);line-height:1.7;color:var(--fg);margin-top:var(--g2);text-wrap:pretty}
+.legal p.cv-lead{font:var(--t-label);line-height:1.5;margin-top:var(--g1)}
+.legal a{color:var(--fg);font-weight:700;text-underline-offset:.2em;overflow-wrap:anywhere}
+@media (max-width:860px){
+  .legal-top{padding-bottom:var(--g3)}
+  .legal-sheet{padding-block:var(--g3) var(--g4)}
+}

@@ -1,0 +1,173 @@
+/* The CV score page (/cv-score) and the page after sending a CV (/cv-score-introduction).
+   The launch build, 23 December 2026. Everything here places shared pieces (PATTERNS.md) or dresses the form's own
+   classes. Colours come only from the tone tokens, so each block reads on its ground in both looks. The form's
+   markup and script are the live ones, untouched. */
+
+/* ---------- /cv-score: the opening. Both ways to start, side by side, on the first screen ---------- */
+.ways>.in{display:flex;flex-direction:column;gap:var(--g3)}
+.ways .open-t,.ways h1{max-width:none}
+/* The free score in his old blue beside the CV in white, over the City, as Rise and Reposition stood on the home page before */
+.ways .door:not(.is-white){--card:linear-gradient(160deg,var(--lit),var(--blue) 52%,var(--deep));background:var(--card);border-color:rgb(201 226 242 / .5);--muted:#EDF3F8;--star:#F8ECCB;--btn:var(--cream);--on-btn:var(--night);--glow:0 10px 28px rgb(0 0 0 / .35)}
+/* The two lines over the cards run wider than on another page, so the dark blue reaches further across */
+/* On most phones the title starts right under the header here, so the veil is even behind it: the glass roof shows through
+   the large letters, and the small ones under them stand on the dark blue */
+@media (max-width:860px) and (max-height:760px){.open.ways::after{background:radial-gradient(ellipse 130% 300px at 50% 0%,rgb(45 83 128 / .5),transparent 70%),linear-gradient(180deg,rgb(5 8 13 / .86) 0,rgb(5 8 13 / .74) calc(var(--hd) - 16px),rgb(5 8 13 / .54) calc(var(--hd) + 14px),rgb(5 8 13 / .6) calc(var(--hd) + 100px),rgb(5 8 13 / .76) calc(var(--hd) + 160px),rgb(5 8 13 / .86) calc(var(--hd) + 230px),rgb(5 8 13 / .86) calc(var(--hd) + var(--room) + 290px),rgb(5 8 13 / 0) calc(var(--hd) + var(--room) + 400px))}}
+/* The smallest phones: both buttons stand clear of the cookie choice */
+@media (max-width:640px) and (max-height:640px){.ways h1{font:var(--t-title)}}
+@media (max-width:640px) and (max-height:600px){.ways .who{display:none}}
+@media (min-width:861px){.open.ways::after{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgb(45 83 128 / .5),transparent 62%),linear-gradient(180deg,rgb(5 8 13 / .74) 0,rgb(5 8 13 / .5) 64px,rgb(5 8 13 / 0) 170px),linear-gradient(90deg,rgb(5 8 13 / .95) 0,rgb(5 8 13 / .88) 44%,rgb(5 8 13 / .78) 70%,rgb(5 8 13 / .4) 86%,rgb(5 8 13 / .24) 100%)}}
+/* Aneal's small round photograph beside the standfirst */
+.who{display:flex;align-items:center;gap:var(--g2);max-width:none}
+.who img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover}
+.who>span{max-width:56ch}
+/* The price in the second door: the figure, then the one line the price file may write beside it */
+.door-p b{font:var(--t-head)}
+.door-p small{font:var(--t-small);color:var(--fg)}
+@media (min-width:861px){
+  .ways .door{padding:var(--g3) var(--g4) var(--g3) var(--g3)}
+  .ways .door .btn{width:auto;align-self:flex-start;min-width:220px}
+}
+@media (max-width:860px){
+  .ways>.in{gap:var(--g2)}
+  .who{gap:12px}
+  .who img{width:48px;height:48px}
+  /* the two buttons stand side by side, so they are one height */
+  .ways .door .btn{min-height:52px}
+}
+/* Two cards side by side on a phone are narrow: their lines are the small size, so both buttons stay on the first screen */
+@media (max-width:640px){
+  .ways>.in{gap:12px}
+  .who img{width:40px;height:40px}
+  .ways .door{padding-top:12px;gap:6px}
+  .ways .door p{font:var(--t-small)}
+  .ways .door .door-p b{font:var(--t-label)}
+  .ways .door>p:last-of-type{margin-bottom:6px}
+  .ways .door .btn{min-height:48px}
+}
+
+/* ---------- /cv-score: the first way, having your CV written ---------- */
+.way-t{max-width:680px}
+.shot .film figcaption{padding:0 var(--g1) var(--g1)}
+/* The button with its price and the date line, beside the film on a laptop and under it on a phone */
+.buy small,.close .row small{font:var(--t-small);color:var(--muted)}
+/* On a phone the date line sits centred straight under its button */
+@media (max-width:480px){
+  .buy .row,.close .row{row-gap:var(--g1)}
+  .buy .row small,.close .row small{flex:1 1 100%;text-align:center}
+}
+
+/* ---------- /cv-score: "or", then the second way, the free score and its form ---------- */
+.cvs-file{scroll-margin-block:120px}
+.free-s{padding-top:var(--g4)}
+.fk-or{display:flex;align-items:center;gap:var(--g2);font:var(--t-label);color:var(--muted)}
+.fk-or::before,.fk-or::after{content:"";flex:1;height:1px;background:var(--line)}
+/* On a laptop the words stand at the left and the form at the right; on a phone the form follows the first words */
+.free{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:var(--g4);row-gap:var(--g3);align-items:start}
+.free-a{grid-column:1;grid-row:1}
+.free-f{grid-column:2;grid-row:1/3}
+.free-b{grid-column:1;grid-row:2}
+@media (max-width:860px){
+  .free-s{padding-top:var(--g3)}
+  .free{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .free-a,.free-f,.free-b{grid-column:1;grid-row:auto}
+}
+
+/* The form */
+.cvs-card{position:relative;--bg:var(--card);background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:var(--g3);box-shadow:var(--lift)}
+.cvs-card form{display:flex;flex-direction:column;gap:var(--g2)}
+/* Every "free CV score" button on the site points at #score, which sits inside the form. It is placed far above the
+   form so that those buttons land on the top of the page, where both ways to start can be seen. The buttons on this
+   page that mean the form itself point at #send, the second way. */
+.cvs-anchor{position:absolute;top:-20000px}
+.cvs-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.cvs-drop{display:flex;align-items:center;gap:var(--g2);min-height:80px;padding:var(--g2);border:1.5px dashed var(--edge);border-radius:16px;cursor:pointer;background:rgb(74 143 178 / .09)}
+.cvs-drop:hover,.cvs-drop.cvs-over{border-color:var(--fg);background:rgb(var(--fgc) / .05)}
+.cvs-drop.cvs-has{border-style:solid}
+.cvs-file:focus-visible+.cvs-drop{outline:2px solid var(--ring);outline-offset:3px}
+.cvs-ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--dot);color:var(--on-dot);display:grid;place-items:center}
+.cvs-ic .t,.cvs-has .cvs-ic .a{display:none}
+.cvs-has .cvs-ic .t{display:block}
+.cvs-dt{display:flex;flex-direction:column;min-width:0}
+.cvs-dm{font:var(--t-head);overflow-wrap:anywhere}
+.cvs-ds,.cvs-small,.cvs-later-h{font:var(--t-small);color:var(--muted)}
+.cvs-small a{color:var(--fg);text-underline-offset:.2em}
+.cvs-err{color:var(--fg);font:var(--t-label);border:1px solid var(--fg);border-radius:8px;padding:var(--g1) var(--g2)}
+.cvs-rest{display:flex;flex-direction:column;gap:var(--g1)}
+.cvs-l{font:var(--t-label);margin-top:var(--g1)}
+.cvs-card textarea,.cvs-card input[type=text],.cvs-card input[type=email]{font:var(--t-body);color:var(--fg);background:var(--field);border:1px solid var(--edge);border-radius:8px;min-height:48px;padding:12px var(--g2);width:100%;resize:none;display:block}
+.cvs-card ::placeholder{color:var(--muted);opacity:1}
+.cvs-check{display:flex;gap:var(--g2);align-items:flex-start;min-height:44px;padding-block:var(--g1);cursor:pointer}
+.cvs-check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--btn)}
+.cvs-check small{display:block;font:var(--t-small);color:var(--muted)}
+.cvs-more{border-block:1px solid var(--line)}
+.cvs-more[open]{padding-bottom:var(--g2)}
+.cvs-more summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;font:var(--t-label);list-style:none}
+.cvs-more summary::-webkit-details-marker{display:none}
+.cvs-more[open] summary svg{transform:rotate(180deg)}
+.cvs-more .cvs-l{display:block;margin:var(--g2) 0 var(--g1)}
+.cvs-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cvs-submit{font:var(--t-label);background:var(--btn);color:var(--on-btn);box-shadow:var(--glow);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:12px 24px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;margin-top:var(--g1);transition:transform .15s ease-out}
+.cvs-submit:active{transform:scale(.97)}
+.cvs-submit[disabled]{opacity:.6;cursor:default}
+.cvs-later{margin-top:var(--g2);border-top:1px solid var(--line);padding-top:var(--g1)}
+.cvs-later-open{background:none;border:0;color:var(--fg);font:var(--t-body);min-height:44px;cursor:pointer;text-align:left;padding:0}
+.cvs-later-open b{text-decoration:underline;text-underline-offset:.2em}
+.cvs-later-open b{white-space:nowrap}
+#cv-later-form{display:flex;flex-direction:column;gap:var(--g1);margin-top:var(--g1)}
+.cvs-done{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
+.cvs-done img{width:76px;height:76px;border-radius:50%}
+.cvs-done h3{font:var(--t-head)}
+.cvs-done>div{display:flex;flex-direction:column;gap:var(--g2);align-items:flex-start}
+
+/* ---------- /cv-score: what your score shows. The invented example: a dial and two bars ---------- */
+.dialrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--g3);align-items:center}
+.dial{position:relative;width:168px;height:168px}
+.cvs-dial{width:100%;height:100%;transform:rotate(-90deg)}
+.cvs-dial circle{fill:none;stroke-width:9;stroke:var(--line)}
+.cvs-dial circle+circle{stroke:var(--dot);stroke-linecap:round}
+.dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial b{font:var(--t-display);font-variant-numeric:lining-nums tabular-nums}
+.dial span{font:var(--t-small);color:var(--muted)}
+@media (min-width:861px){.dial{width:148px;height:148px}}
+.mk{display:flex;flex-direction:column;gap:var(--g1)}
+.mk+.mk{margin-top:var(--g3)}
+.mk>div{display:flex;justify-content:space-between;gap:var(--g2);font:var(--t-label);font-variant-numeric:lining-nums tabular-nums}
+.mk i{display:block;height:8px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.mk i::after{content:"";position:absolute;inset:0;width:calc(var(--n) * 1%);background:var(--dot);border-radius:8px}
+.mk small{font:var(--t-small);color:var(--muted)}
+/* What else the report shows: plain lines under hairlines */
+.also{border-top:1px solid var(--line)}
+.also li{padding-block:12px;border-bottom:1px solid var(--line)}
+
+/* ---------- The title of the page after sending a CV: one sentence to a line ---------- */
+.thanks h1 span{display:block}
+
+/* ---------- The bar on a phone: the same two ways as the two cards at the top ---------- */
+.bar .btn{flex:1 1 0;min-width:0;padding-inline:var(--g1)}
+
+/* ---------- /cv-score-introduction: the page after sending a CV ---------- */
+/* The opening: the words at the left and Aneal's film at the right, both on the first screen */
+.thanks-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:var(--g4);align-items:center}
+.thanks .open-t{max-width:none}
+.thanks-v{display:flex;flex-direction:column;gap:var(--g1);min-width:0}
+.cvs-video{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--raised)}
+.cvs-video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.cvs-video video,.cvs-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--night);z-index:2}
+.cvs-play{position:absolute;right:var(--g3);bottom:var(--g3);width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:var(--night);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease-out}
+.cvs-play:active{transform:scale(.97)}
+/* The offer: one card, no wider than a column of reading */
+.offer{max-width:720px;align-items:flex-start}
+.offer .row,.close .row{align-self:stretch}
+/* The lines in the closing card keep to a column of reading */
+.close .card>p:not(.lead){max-width:65ch}
+/* If the offer between them is taken out, the two white sections close up to one section's gap */
+#next+#words{padding-top:0}
+@media (max-width:860px){
+  .dialrow{grid-template-columns:minmax(0,1fr)}
+  .thanks-in{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media (max-width:640px){
+  .cvs-video>img{object-position:50% 20%}
+  .cvs-video{aspect-ratio:4/3;border-radius:16px}
+  .cvs-play{right:var(--g2);bottom:var(--g2)}
+}
