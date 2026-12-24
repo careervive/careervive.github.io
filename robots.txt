@@ -3,5 +3,6 @@ Allow: /
 Disallow: /cv-score-introduction
 Disallow: /partials/
 Disallow: /tools/
+Disallow: /README.md
 
 Sitemap: https://www.careervive.io/sitemap.xml

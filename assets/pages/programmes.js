@@ -60,7 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const needs = [...(S.clarity === 'options' ? ['direction'] : []), ...S.pos, ...S.find];
     const R = RUNGS.map(r => ({ ...r, t: total(r.items) })).sort((a, b) => a.t - b.t);     // in order of what each comes to today
     let b = 0; R.forEach((r, i) => { if (r.t <= S.budget) b = i; });
-    if (R[b].id === 'cvdir' && S.clarity === 'know') b = R.findIndex(r => r.id === 'cv');
+    // Someone who already knows where they're going is given the largest step within their amount with no Career Pack in it.
+    if (S.clarity === 'know') while (b > 0 && R[b].items.includes('cvdir')) b -= 1;
     let m = R.length - 1;
     for (let i = b + 1; i < R.length; i++) { if (R[i].t >= R[b].t * 1.4) { m = i; break; } }
     const top = b === R.length - 1;
@@ -133,7 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   }));
   const bud = $('#budget'), bch = $('#bchips');
-  [100, 250, 500, 1000, 1500, 2500, 4000, 6500].forEach(v => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = gbp(v); c.dataset.v = v; bch.appendChild(c); });
+  // No button for an amount below the price of your CV, the smallest first step: £100 goes by itself when that price is £149.
+  [100, 250, 500, 1000, 1500, 2500, 4000, 6500].filter(v => v >= price('cv')).forEach(v => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = gbp(v); c.dataset.v = v; bch.appendChild(c); });
   const tidy = () => { bud.value = S.budget ? S.budget.toLocaleString('en-GB') : ''; $('#berr').hidden = S.budget > 0; };
   function setBudget(v) { const t = String(v).replace(/,/g, ''), k = /\d\s*k\b/i.test(t) ? 1000 : 1; S.budget = Math.min(99999, Math.max(0, Math.round((parseFloat(t.replace(/[^0-9.]/g, '')) || 0) * k))); $$('.chip', bch).forEach(c => c.setAttribute('aria-pressed', +c.dataset.v === S.budget)); if (S.budget > 0) $('#berr').hidden = true; render(); }
   bud.addEventListener('input', () => setBudget(bud.value)); bud.addEventListener('blur', tidy);
