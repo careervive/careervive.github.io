@@ -338,8 +338,32 @@ something, or however you think it should be."
   wrote it, in his article and on the About page.
 - **The page's title for search** is "CareerVive | Career coaching for the future job market", and its description
   opens "CareerVive is making you ready for the future job market." The home page's thumbnail is the name CareerVive.
-- **The other pages' headlines** are to follow the same approach (his words: "if you can do that across all the
-  titles, this approach, it would be really powerful"). Each new headline is a draft until he says yes.
+- **The other pages' headlines follow the same approach** (his words: "if you can do that across all the titles, this
+  approach, it would be really powerful"): a doing word (it is happening), who it is for, where it is going, in plain
+  words, with the thing's own name first where it has one. **Each is a draft until he says yes**, and none is on the
+  live site until then:
+
+  | Page | Before | Draft |
+  | --- | --- | --- |
+  | Free CV score | Find out why your CV is not landing as it should | Getting your CV ready for the future job market |
+  | Job Search OS | Your CV and your job search, built from who you are | Running your whole job search in one place |
+  | Coaching | Career coaching with me, Aneal Birdi | Coaching: becoming who you deserve to be, on purpose |
+  | Rise | Rise: a more senior role in your field | Rise: going higher where you already are |
+  | Reposition | Reposition: a new field at your level | Reposition: changing direction without starting over |
+  | Build | Build: a consultancy or a business of your own | Build: turning what you know into something that earns |
+  | One to one | One to one sessions with me | One to one: working on what matters most to you |
+  | Training | Leadership and AI training | Teaching you the skills your next role needs |
+  | About | I'm Aneal Birdi, founder of CareerVive | I'm Aneal Birdi, helping people find purpose in what they do |
+
+  On Rise, Reposition and Build the two lines of the opening change places: the headline was his name for the path
+  with its outcome ("Rise: a more senior role in your field") over his definition ("Go higher where you already are."),
+  and the draft puts the definition in the headline as a doing word, with the outcome as the sentence under it. The
+  cards that offer the three paths keep "Rise: a more senior role in your field", as he approved it. Coaching's draft
+  is the anchor line of his Voice Guide, "Become who you deserve to be. On purpose.", as a doing word. Training's
+  sentence under the headline now ends "We teach leadership and AI." Left as they are, because each already names the
+  thing in plain words: Programmes ("Career programmes and prices"), Results ("Client results, in their own words"),
+  Articles ("My articles on where work is going"), the thank-you page, the not-found page, Privacy and Terms. The
+  titles a search engine shows and the thumbnails are not changed by this.
 
 ## Search engines, sharing and the thumbnails (23 December 2026)
 
