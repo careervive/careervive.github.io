@@ -12,7 +12,9 @@
     "form": "node tools/form.mjs",
     "builder": "node tools/builder.mjs",
     "films": "node tools/films.mjs",
-    "test": "node tools/check.mjs && node tools/prices.mjs && node tools/form.mjs && node tools/builder.mjs && node tools/films.mjs && node tools/look.mjs"
+    "seo": "node tools/seo.mjs",
+    "og": "node tools/og.mjs",
+    "test": "node tools/check.mjs && node tools/seo.mjs && node tools/prices.mjs && node tools/form.mjs && node tools/builder.mjs && node tools/films.mjs && node tools/look.mjs"
   },
   "dependencies": {
     "serve": "^14.2.4"

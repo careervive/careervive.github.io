@@ -132,7 +132,7 @@ Home (a real picture beside the words; `.byline` is the phone's small photograph
     <div class="open-t">
       <p class="byline"><img src="/img/cv-aneal-s.jpg" alt="" width="240" height="240"><span><b>Aneal Birdi</b>Career coach, founder of CareerVive</span></p>
       <p class="eyebrow">Career coaching and the Job Search&nbsp;OS</p>
-      <h1>Your job title has boxed you in</h1>
+      <h1>Making you ready for the future job market</h1>
       <p class="lead">One or two sentences that say what this is.</p>
       <div class="row"><a class="btn" href="/cv-score#score">Get your free CV score</a><a class="link" href="#app">See what the Job Search&nbsp;OS does</a></div>
       <p class="small">One small line under the buttons.</p>

@@ -65,8 +65,14 @@ and has far less to read. What that means for anyone working on the site:
   once, and none of them moves for someone who has asked their device for less movement. The held scenes, the sliding
   strips and the dots of the first rebuild are still gone from the pages. Their old styles are still in
   `assets/site.css`, unused, and can be taken out in a clean-up of their own.
-- **Three offers are proposals** until Aneal says yes, each between its own markers so that it comes off in one piece:
-  `proposal:cv-offer` on `/cv-score-introduction`, and `proposal:your-cv` and `proposal:single-session` on `/programmes`.
+- **Four parts began as proposals**, each between its own markers so that it comes off in one piece:
+  `proposal:cv-offer` on `/cv-score-introduction` (the CV offer under the thank-you), `proposal:your-cv` and
+  `proposal:single-session` on `/programmes` (the CV and the single session as first steps), and
+  `proposal:no-guarantee` on `/results` (the line that no job is guaranteed). This file said they stay proposals until
+  Aneal says yes. On 23 December 2026 he said "Launch the new site pls", having seen them on the preview, so they
+  went live with the site as he saw it, and were named to him in the launch report. Each sells something already sold
+  elsewhere on the site at the same price, read from `assets/offers.js`. If he says one should go, delete from its
+  opening marker to its closing one and follow the note inside it.
 
 | Address | File | What it is | Entry key |
 | --- | --- | --- | --- |
@@ -107,11 +113,11 @@ address it names in four places.
   packages and the three plans are sold in the app, whose own price list is the truth for them; read the top of
   `offers.js` before changing a price.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
-- **`img/`** holds the photographs. `img/og.jpg` is the picture shown when a page is shared (1200 by 630): the City at
-  night, the name, "Career coaching and the Job Search OS", the home page's headline, the tagline and a small example
-  of the chat, headed "Speak to Aneal" (see "The Coach is sold as his mirror"). `node tools/og.mjs` draws it from the
-  site's own photograph, fonts and colours; its two lines of chat are written at the top of that file. The colours are in
-  `assets/site.css` alone: his blues, the yellow accent, and pink and deep red for two of the paths (see above).
+- **`img/`** holds the photographs. The files in `img/og/` are the thumbnails, the picture shown
+  when a page is shared or listed (1200 by 630): the page's own City photograph, the name CareerVive and the name of
+  the thing in a few words, and nothing else (see "Search engines, sharing and the thumbnails"). `node tools/og.mjs`
+  draws them from the site's own photographs, fonts and colours. The colours are in `assets/site.css` alone: his
+  blues, the yellow accent, and pink and deep red for two of the paths (see above).
 - **`tools/PATTERNS.md`** is the pattern sheet for the pages.
 
 ### What must not change without Aneal's yes
@@ -127,10 +133,12 @@ address it names in four places.
 
 ## The checks
 
-Run all six before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
+Run all seven before anything goes to `main`. Each ends with a line that starts `RESULT: ALL PASS` or `FAILED`.
 
 ```
 node tools/check.mjs     # the files: shared blocks, links, the kept form, the legal words, the voice rules, the style rules
+node tools/seo.mjs       # what search engines and sharing sites are told: titles, descriptions, each page's own address,
+                         # the sharing tags, the thumbnails, the sitemap, robots.txt and the forwarding pages
 node tools/prices.mjs    # the prices: the price file against the app's own list, and the rule for the date
 node tools/form.mjs      # the CV score form and the cookie choice, driven in a browser against a stand-in for the CRM
 node tools/builder.mjs   # the Programmes page: every programme and every amount adds up, and the message to Aneal is right
@@ -140,7 +148,7 @@ node tools/look.mjs      # every page on a phone, a tablet and a laptop: contras
                          # and a slow walk down each page with movement on, for words that never show
 ```
 
-`npm test` runs the six in that order. `form.mjs`, `builder.mjs`, `films.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
+`npm test` runs the seven in that order. `form.mjs`, `builder.mjs`, `films.mjs` and `look.mjs` need Playwright and its Chromium. They serve the
 site on your own computer and answer for the CRM themselves, so nothing is sent anywhere. `look.mjs` takes about a
 minute a page; `node tools/look.mjs --pages /,/programmes` looks at only those.
 
@@ -185,7 +193,8 @@ The rules every page is now held to, and a new page should follow:
 6. What must be said stays: every price and its terms, every "example" label, that the Coach is built on AI, that
    names are kept private, the reviews word for word, the CV score form, the Privacy Notice and the Terms.
 
-**The home page** runs: the opening ("Your job title has boxed you in", one sentence, the free CV score button), the
+**The home page** runs: the opening (since 24 December 2026 "Making you ready for the future job market", one sentence and
+two buttons: see "The opening says what we are making"; before, "Your job title has boxed you in"), the
 example CV, **"What we solve"**, the proof, the Job Search OS with its film, Aneal, the questions, the close. "What we
 solve" is six situations in a visitor's words, each a card that leads to the service that answers it: the free CV score,
 the Job Search OS, coaching, and the three paths in their own colours. `404.html` shows the same six cards under "Find
@@ -224,12 +233,10 @@ higher potential that will land best in the market".
   example chat"). Otherwise show questions like these: never one the Coach does not ask unless Aneal gives the line
   himself, never a draft line of the app's, and never the question about adding numbers as the example. The client's
   answers are examples written for an invented person, and the line under each picture says "example".
-- **The picture shown when a page is shared** (`img/og.jpg`) shows the same chat as the home page: his line "This is
-  the perfect chance to write your story and set yourself apart. Tell me how you overcame this." and the client's
-  answer. It is a small drawn card (the chat's heading, his drawn picture, one line of his and one answer), as it always
-  was, because a shared picture is seen very small; `node tools/og.mjs` draws it. **The picture on the film on
-  `/cv-score`** (`img/film-cv.webp`) is a frame of the film, so it still shows "Why did this one matter to you?", as the
-  film does. Both showed the question about numbers until 23 December 2026.
+- **The picture shown when a page is shared** (`img/og.jpg`) showed a small drawn card of this chat until the launch
+  of 24 December 2026. Since then a thumbnail carries only the name of the thing, by Aneal's instruction (see "Search
+  engines, sharing and the thumbnails"), so no thumbnail shows the chat. **The picture on the film on `/cv-score`**
+  (`img/film-cv.webp`) is a frame of the film, so it still shows "Why did this one matter to you?", as the film does.
 - **The film of the app** shows the same chat box. Its scene with the Coach (0:18 to 0:29) was filmed again on 23
   December 2026 from the app as it stands: "Speak to Aneal", "Why did this one matter to you?", her answer, the STORY
   read back ("Have I got that right, and is there anything you'd change?"), and the STORY saved. Its two lines on
@@ -248,9 +255,10 @@ work that's changed, and the outcomes are different. So, where's the bag?", and 
 you can align with my work. Maybe you can look at the World Economic Forum." His Voice Guide says the same: "The
 byproduct of it is a job. We talk about the moment far more than the process."
 
-- **The promise** under the home page's headline says what the person gets, then what we do: "You want a career that
-  has purpose and keeps growing. We work out who you are and what you solve, then how you get there." The page's
-  description, which a search result and a shared link show, says the same. A page's opening promise is the person's
+- **The promise** under the home page's headline said what the person gets, then what we do: "You want a career that
+  has purpose and keeps growing. We work out who you are and what you solve, then how you get there.", and the page's
+  description said the same. On 24 December 2026 Aneal gave the opening its own headline and sentence (see "The
+  opening says what we are making"), so that line is no longer on the page. The rule under it stands. A page's opening promise is the person's
   outcome (purpose, a career that keeps growing, their life on track), never the step before it (an employer seeing
   their CV). A line lower down that says how a step works may still name an employer.
 - **The proof of the money** is beside it: "250+ people into new jobs, with a 30% average pay rise", from the Voice
@@ -279,8 +287,9 @@ something?"
 - **What changed.** In the home page's example the client has just said that two sponsors wanted to pull the funding
   and she had a week to change their minds. He now answers "This is the perfect chance to write your story and set
   yourself apart. Tell me how you overcame this.", and the answer she is typing is "I asked each sponsor what worried
-  them most, then rebuilt the plan around it." Both pictures of the chat on the home page, the words a screen reader
-  is given for them, and the sharing picture carry the new line.
+  them most, then rebuilt the plan around it." Both pictures of the chat on the home page and the words a screen reader
+  is given for them carry the new line. (The sharing picture carried it too for a few hours, until thumbnails became
+  the name of the thing alone: see "Search engines, sharing and the thumbnails".)
 - **What this file said, and what it says now.** It said the pictures show only questions the Coach asks, each a line
   he approved in the app. This line is his own, given for the website, and the Coach in the app does not say it. His
   words come first, so the rule is now: a question the Coach asks, or a line Aneal gives himself. If he wants the Coach
@@ -300,6 +309,82 @@ something?"
 - **Two numbers follow the first picture's shape.** In `assets/pages/home.css` the opening's picture is given
   `aspect-ratio:760/1510`, and its width on a laptop is worked out from the window's height with `.5033`, which is 760
   divided by 1510. A picture of another height needs both changed, and `aspect-ratio:760/934` for the phone's.
+
+## The opening says what we are making (24 December 2026)
+
+Aneal, 24 December 2026, as the site was launched: "the only thing we need to change whilst you launch this is the
+headline of the page. The first thing they see is like your job title boxed you in. That doesn't really mean anything,
+to be honest. It's got to be something more about making you know, like how SpaceX has got making life
+multiplanetary. I love that, because making means it's happening. Life is the target market, which is everybody, and
+multiplanetary is the vision. ... Career Vibe, making your future. We help you rise, reposition, or build for the
+future job market using the skills that you have. And the things that come naturally to you, or something around
+that. You know, really human, simple language is what I'm looking for here." Then: "if you think making your future
+is too vague ... the premise I want to have is that I want to make sure that people are positioned for the future job
+market." And of the buttons: "the buttons should be get your free CV score and get your CV done, brackets £99 or
+something, or however you think it should be."
+
+- **The headline is "Making you ready for the future job market".** It follows his reading of SpaceX's line: "Making"
+  (it is happening), "you" (who it is for), "ready for the future job market" (the vision, his premise). "Making your
+  future", his first thought, is three words shorter and says less: it names no vision, so it could be any company's
+  line. He left that judgment open, and it is a one-line change back if he prefers it.
+- **The sentence under it is his**, tidied: "We help you rise, reposition or build, using the skills you have and the
+  things that come naturally to you." "For the future job market" is in the headline, so it is not said twice.
+- **Two buttons**: "Get your free CV score" (the filled one, to the form) and "Get your CV done for £99" (to the app's
+  own page for it). The price is read from `assets/offers.js` like every other, so it says £149 from 12 January 2027
+  with no release. This file's rule was that an opening has one filled button and that the home page shows no price;
+  the opening still has one filled button, and this button is his exception on the price. "See what we solve" is no
+  longer a link in the opening: that block is two screens down.
+- **This file said** the home page opens on "Your job title has boxed you in". That line is his own and stays where he
+  wrote it, in his article and on the About page.
+- **The page's title for search** is "CareerVive | Career coaching for the future job market", and its description
+  opens "CareerVive is making you ready for the future job market." The home page's thumbnail is the name CareerVive.
+- **The other pages' headlines** are to follow the same approach (his words: "if you can do that across all the
+  titles, this approach, it would be really powerful"). Each new headline is a draft until he says yes.
+
+## Search engines, sharing and the thumbnails (23 December 2026)
+
+Aneal, 23 December 2026: "Launch the new site pls ensuring all SEO is set and SEO thumbnails. Keep the text extremely
+simple on thumbnails. Just first principle SpaceX titles".
+
+- **What this file said, and what it says now.** It said the one sharing picture, `img/og.jpg`, is a drawn card with
+  the home page's headline, the tagline and a small example of the chat. He asked for the opposite: a thumbnail for
+  each page with almost no words. So a thumbnail is now the page's own City photograph, darkened and toned navy, the
+  name CareerVive small at the top, and the name of the thing in a few words with the accent rule under it: "Free CV
+  score", "Job Search OS", "Coaching", "Rise", "Reposition", "Build", "One to one", "Training", "Programmes",
+  "Results", "About", "Articles", "Privacy", "Terms". The home page's is the name CareerVive itself, and the article's
+  is its own title. No sentence, tagline, price or web address is written on a thumbnail. Reposition's rule is pink
+  and Build's deep red, as on their pages.
+- **Each thumbnail has an address of its own, new on the day,** in `img/og/`. Sharing sites keep a picture by its
+  address, so a new picture put at an old address can go on showing the old one. `img/og.jpg`, the one address the
+  site had before, is kept as a copy of the home page's thumbnail, so an older link shows the new picture too.
+- **Some places show only the middle of the picture, as a square,** so the words are sized to fit that middle square
+  and are set as large as they will go, on one line where that is large enough to read small.
+- **One table says it all.** `PAGES` at the top of `tools/seo.mjs` holds, for each page, the words on its thumbnail,
+  the photograph behind them, the accent, the pages above it and whether it should be found in search.
+  `node tools/og.mjs` draws the thumbnails from it (`node tools/og.mjs <folder>` draws them somewhere else, to look
+  first). A new page needs a row there, or the check fails.
+- **A page's title and its description are written in the page, once.** Everything that repeats them is written by
+  `node tools/seo.mjs --write`, so it cannot drift: the tags a sharing site reads (the title without "| CareerVive",
+  the description, the page's address, its thumbnail with its size and a line of words for it, and the same for
+  Twitter), the line that lets a search engine show the large picture, the trail of pages above it (Home, then
+  Coaching, then Rise) as structured data, and `sitemap.xml`. The sitemap gives each page the day its words last changed, and `--write`
+  keeps every day as it is: say which pages' words changed (`--write --changed index.html,rise.html`, or
+  `--all-changed`, with `--day 2026-12-24` for a day other than today) and the day is set for those. Never edit those
+  tags by hand: change the title or the description, then run it.
+- **What the check holds** (`node tools/seo.mjs`, one of the seven): a title of 60 characters at most and a
+  description of 50 to 165, neither used twice; one main heading a page; each page naming its own address on
+  www.careervive.io; the tags exactly as the tool writes them; a thumbnail for every page, 1200 by 630 and 300 KB at
+  most; the thank-you page and the not-found page kept out of search and every other page found; the sitemap listing
+  exactly the pages that should be found; `robots.txt` naming the sitemap; the `CNAME` file; and every forwarding
+  page forwarding at once to a page that exists, saying where it moved to. The older addresses all still answer:
+  nothing that was on the site before the launch was taken away.
+- **Titles name the thing first**, then say what it is for in plain words, then "| CareerVive". Six were shortened
+  on the day so that a search result shows them whole.
+- **Not changed:** the pictures on the films (`img/film-*.webp`), which are frames of the films themselves; the
+  words on any page; `consent.js`; the CV score form.
+- **After a release,** the sitemap is at `https://www.careervive.io/sitemap.xml`. Giving that address to Google
+  Search Console once (Sitemaps, Add a new sitemap) asks Google to read the new pages sooner; it finds them without
+  it too.
 
 ## The films, and the two ways to start (22 December 2026)
 
