@@ -73,8 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
     out.push(mk('What I’d recommend', full ? 'Ready for the future of work' : 'What you get with the AI training', m, ['ai'], true));
     return out;
   }
+  // A thing in a list, with what it holds. Beside others, what is sold in the app says until when its price holds; on its own, the card says it.
+  const named = (p, k) => { const rise = p.items.length > 1 && ITEMS[k].app ? O.rise(ITEMS[k].slug) : '';
+    return `<span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}${rise ? `<small>${rise}</small>` : ''}</span>`; };
   // What is in a chosen programme, line by line. With one thing in it the price above is that thing's price, so the line does not say it again.
-  const itemRows = p => p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span>${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');
+  const itemRows = p => p.items.map(k => `<li>${named(p, k)}${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');
   const leftNote = p => p.left.length ? `Not in this one yet: ${p.left.map(n => NEED[n]).join(', ')}. You can add any of it later.` : 'This covers everything you chose.';
 
   let PK = [], FX = [], shown = [0, 0, 0], way = 'sets';
@@ -92,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
     <article class="card pkg${p.best ? ' best' : ''}">
       ${p.tag ? `<p class="tag">${p.tag}</p>` : ''}<h3>${p.title}</h3>
-      <ul class="items${one ? ' one' : ''}">${p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span><b${one ? ' class="price"' : ''}>${gbp(price(k))}</b></li>`).join('')}</ul>
+      <ul class="items${one ? ' one' : ''}">${p.items.map(k => `<li>${named(p, k)}<b${one ? ' class="price"' : ''}>${gbp(price(k))}</b></li>`).join('')}</ul>
       ${one ? '' : `<p class="price">${gbp(p.t)}</p>`}
       ${rise ? `<p class="small">${rise}</p>` : ''}
       ${i === 0 && p.t > S.budget ? `<p class="small">This is a little over your amount. It’s the smallest step that makes a difference.</p>` : ''}
