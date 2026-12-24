@@ -111,7 +111,10 @@ address it names in four places.
 - **`assets/offers.js`** is the one price file. No page types a price by hand: it marks the place
   (`data-price="your-cv"`, `data-rise="your-cv"`, `data-plan="member"`) and the file writes it in. The two CV
   packages and the three plans are sold in the app, whose own price list is the truth for them; read the top of
-  `offers.js` before changing a price.
+  `offers.js` before changing a price. `llms.txt`, which AI assistants read, has no script to fill a price in, so its
+  prices are typed: `node tools/prices.mjs` fails until each of them is one `offers.js` holds. From 12 January 2027 it also
+  fails until the ended £99 and £199 are taken out of `llms.txt`. Aneal's client records keep
+  the same list for what he sells himself (`packages.py` there), and its own test compares it with `offers.js`.
 - **`assets/fonts/`** holds the fonts. Nothing on the site is loaded from another website.
 - **`img/`** holds the photographs. The files in `img/og/` are the thumbnails, the picture shown
   when a page is shared or listed (1200 by 630): the page's own City photograph, the name CareerVive and the name of
@@ -483,7 +486,8 @@ count is the `ar-reads` element beside the date; a new article gets it by keepin
 
 - 22 November 2026: the site moved from Kajabi to this repository. `privacy.html` and `terms.html` hold Aneal's own
   text from the Kajabi pages, word for word (the Privacy Notice last updated 22 November 2026, the Terms 26 July
-  2026). The webinar page is gone (Aneal: "no more webinar"); its address forwards. The film on
+  2026). On 24 December 2026 two old prices came out of the Terms, £300 for the hour and £39.99 for the CV Engine, and
+  nothing else in them changed but their date: they already say that prices are as stated on this site. The webinar page is gone (Aneal: "no more webinar"); its address forwards. The film on
   `/cv-score-introduction` is `media/how-your-score-works.mp4` (2 minutes 36 seconds, 28 MB, Aneal's own film).
 - The logo, `img/cv-logo.png`, is a 228 pixel image. Swap in the original artwork when it is available.
 - Nothing here changes what the CRM does with a CV, the consent words or anything a client is charged. If a change

@@ -10,8 +10,11 @@
  *   - the one programme sold in the app does not carry the app's button, or shows the date line when it should not;
  *   - "build your own": for any amount from nothing to £7,000, at either level, a programme's total is not the sum
  *     of its lines, the first programme is over the amount when a smaller one exists, or more than three are shown;
+ *   - a button offers an amount below the smallest first step, or someone who says they already know where they're
+ *     going is given the Career Pack first, before or after the day the lower CV price ends;
  *   - choosing a programme does not show it back with its price, or the WhatsApp message does not carry the
  *     programme, each line with its price, and the level;
+ *   - a programme that holds one of the app's CVs beside other things does not say until when that price holds;
  *   - while enquiries are switched off (as they ship), the form to the CRM is shown.
  *
  * It needs Playwright and its Chromium. Nothing leaves this machine.
@@ -126,7 +129,52 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
   await ctx.close();
 }
 
-/* 4. On a phone the calculator fits */
+/* 4. The amounts offered as buttons, and what someone who knows where they're going is given: before the lower price ends and after. */
+for (const [now, when, lowest] of [[BEFORE, 'before the lower price ends', I['your-cv'].gbp.lower], [AFTER, 'once the lower price has ended', I['your-cv'].gbp.regular]]) {
+  const { ctx, page } = await open(now);
+  await page.click('#tabOwn');
+  const amounts = await page.evaluate(() => [...document.querySelectorAll('#bchips .chip')].map(c => c.textContent));
+  same(amounts, [100, 250, 500, 1000, 1500, 2500, 4000, 6500].filter(n => n >= lowest).map(n => O.fmt(n)), 'no button is for less than the smallest first step (' + when + ')');
+  ok(!(await page.evaluate(() => document.getElementById('wayOwn').textContent)).includes('from ' + O.fmt(lowest === I['your-cv'].gbp.lower ? I['your-cv'].gbp.regular : I['your-cv'].gbp.lower)), 'the line under the amount names today\'s smallest price (' + when + ')');
+  await page.evaluate(() => document.querySelector('.chips[data-key="clarity"] .chip[data-v="know"]').click());
+  const pack = [], over = [];
+  for (let amount = lowest; amount <= 1000; amount += 25) {
+    await page.fill('#budget', String(amount)); await page.dispatchEvent('#budget', 'input');
+    const first = (await cards(page, 'pkgs'))[0];
+    if (first.lines.some(l => /Career Pack/.test(l[0]))) pack.push(amount);
+    if (num(first.total) > amount) over.push(amount);
+  }
+  same([pack, over], [[], []], 'someone who already knows where they\'re going is never given the Career Pack first, nor anything over their amount (' + when + ')');
+  await page.fill('#budget', '500'); await page.dispatchEvent('#budget', 'input');
+  same(num((await cards(page, 'pkgs'))[0].total), I['cv-linkedin'].gbp, 'at £500 they are given the CV and LinkedIn written with Aneal (' + when + ')');
+  await ctx.close();
+}
+
+/* 5. A programme made of more than one thing says until when the app's price in it holds, once, and only while it does. */
+for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true], [AFTER, 'once the lower price has ended', false]]) {
+  const { ctx, page } = await open(now);
+  await page.click('#tabOwn');
+  const said = { 'your-cv': 'until 11 January, then ' + O.fmt(I['your-cv'].gbp.regular), 'cv-career-pack': 'until 11 January, then ' + O.fmt(I['cv-career-pack'].gbp.regular) };
+  const seen = { 'your-cv': 0, 'cv-career-pack': 0 }, wrong = []; let mix = 0, choose = null;
+  for (let amount = 50; amount <= 7000; amount += 50) {
+    await page.fill('#budget', String(amount)); await page.dispatchEvent('#budget', 'input');
+    const C = await page.evaluate(() => [...document.querySelectorAll('#pkgs .pkg')].map((c, i) => ({ i, own: Boolean(c.querySelector('[data-go]')), all: c.textContent, lines: [...c.querySelectorAll('.items li')].map(li => [li.querySelector('span').firstChild.textContent, [...li.querySelectorAll('small')].map(s => s.textContent)]) })));
+    for (const c of C) {
+      const app = c.lines.filter(l => /on the Job Search OS$/.test(l[0])), slug = app.length && /Career Pack/.test(app[0][0]) ? 'cv-career-pack' : 'your-cv';
+      const times = (c.all.match(/until \d+ [A-Z][a-z]+, then £\d+/g) || []);
+      if (JSON.stringify(times) !== JSON.stringify(lower && app.length ? [said[slug]] : [])) wrong.push(amount + ': ' + c.lines.map(l => l[0]).join(' + ') + ' says ' + JSON.stringify(times));
+      if (app.length) { seen[slug]++; if (c.lines.length > 1) { mix++; if (lower && !app[0][1].includes(said[slug])) wrong.push(amount + ': not beside its own line'); if (!choose && c.own && slug === 'cv-career-pack') choose = { amount, i: c.i }; } }
+    }
+  }
+  same(wrong.slice(0, 5), [], 'every programme with the app\'s CV in it says until when that price holds, once, and only while it does (' + when + ')');
+  ok(seen['your-cv'] > 0 && seen['cv-career-pack'] > 0 && mix > 3 && choose, 'and both of the app\'s prices, and programmes that mix them with others, were read (' + when + ')', JSON.stringify({ seen, mix, choose }));
+  await page.fill('#budget', String(choose.amount)); await page.dispatchEvent('#budget', 'input');
+  await page.click('#pkgs [data-go="' + choose.i + '"]'); await page.waitForTimeout(100);
+  same(await page.evaluate(() => [...document.querySelectorAll('#goList li')].flatMap(li => [...li.querySelectorAll('small')].map(s => s.textContent)).filter(t => /^until /.test(t))), lower ? [said['cv-career-pack']] : [], 'the programme shown back once it is chosen says it too (' + when + ')');
+  await ctx.close();
+}
+
+/* 6. On a phone the calculator fits */
 {
   const { ctx, page } = await open(BEFORE, 360, 640);
   await page.click('#tabOwn'); await page.fill('#budget', '1500'); await page.dispatchEvent('#budget', 'input');

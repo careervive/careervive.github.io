@@ -32,7 +32,7 @@ import { root, sitePages, htmlFiles, withShell } from './shell.mjs';
 
 const LEGAL = {
   'privacy.html': '94572b12e766ac82b8ba7bc3452b0a5ee7864a2e5b523d2d3b6ee24d9aa78444',
-  'terms.html': 'b552fd52af871f4243be16cb7a06b43fb77398f6c04a1503ad86cf78163b5735',
+  'terms.html': '4a0d708da34b5c736886af2e15a256b675ae5128751219d49c516f2a2cf62252',
 };
 /* Blocks carried over from the live site as they are, each held to its fingerprint. The CRM reads the CV form's fields
    by name and the form's script decides what a visitor is told, so neither changes without Aneal's yes; the script on

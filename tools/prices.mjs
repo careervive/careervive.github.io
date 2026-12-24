@@ -9,17 +9,20 @@
  *     ends, or a plan's monthly or three-monthly price. The list is looked for beside this repository
  *     (../CareerVive-CRM/src/lib/core/stripe-prices.json), or wherever APP_PRICES points. When it is not here, the
  *     check says so and carries on with the rest;
+ *   - the one price of Aneal's own that the app types, in its CV score email, is not this file's (when the app is here);
  *   - the rule for the date is broken: a millisecond before the instant the lower price shows with the one line that
  *     may stand beside it ("until 11 January, then £149"), and from the instant on the regular price shows with no line;
  *   - a page marks a price this file does not hold, so nothing would be written there;
  *   - what a page shows before its scripts run is a price that can go out of date: a plan's price typed differently
  *     from this file, or the lower price of an app item typed into the page;
- *   - the prices a page gives to search engines are not this file's.
+ *   - the prices a page gives to search engines are not this file's;
+ *   - llms.txt, which AI assistants read, names a price this file does not hold, or leaves one out (Ready for the
+ *     future of work among them, a sum of two); or still gives the lower CV price once it has ended.
  *
  * It reads files only. It asks nothing of Stripe, the app or the CRM.
  */
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { root, sitePages } from './shell.mjs';
 
@@ -36,8 +39,10 @@ ok(Number.isFinite(end), 'the instant the lower price ends is a real instant', O
 /* 1. Against the app's own list, when it is here. */
 const appList = process.env.APP_PRICES || join(root, '..', 'CareerVive-CRM', 'src', 'lib', 'core', 'stripe-prices.json');
 let compared = false;
-if (existsSync(appList)) {
-  const app = JSON.parse(readFileSync(appList, 'utf8')); compared = true;
+const app = existsSync(appList) ? JSON.parse(readFileSync(appList, 'utf8')) : null;
+if (app && !app.cv) console.log('The app\'s price list on this computer is an older copy with no CV prices in it (' + appList + ').');
+if (app && app.cv) {
+  compared = true;
   ok(Date.parse(app.cv.christmasEnds) === end, 'the lower price ends at the same instant on the site and in the app', O.ends + ' against ' + app.cv.christmasEnds);
   for (const [slug, tier] of [['your-cv', 'cv'], ['cv-career-pack', 'full']]) {
     ok(O.items[slug].gbp.lower === app.cv.tiers[tier].christmas.gbp, slug + ': the lower price is the app\'s', O.items[slug].gbp.lower + ' against ' + app.cv.tiers[tier].christmas.gbp);
@@ -50,6 +55,10 @@ if (existsSync(appList)) {
     ok(O.plans[key].quarter === app.plans[key].quarterly.gbp, key + ': the three-monthly price is the app\'s', O.plans[key].quarter + ' against ' + app.plans[key].quarterly.gbp);
   }
   ok(Object.keys(O.plans).every(k => app.plans[k]), 'the site names no plan the app does not sell', Object.keys(O.plans).join(', '));
+  // The app's CV score email types one price of Aneal's own: the CV written one to one with him.
+  const email = join(dirname(appList), 'score-email-words.ts');
+  const own = existsSync(email) ? /SCORE_EMAIL_ONE_TO_ONE_GBP\s*=\s*(\d+)/.exec(readFileSync(email, 'utf8')) : null;
+  if (own) ok(Number(own[1]) === O.items['cv-linkedin'].gbp, 'the app\'s CV score email says the same price for a CV written with Aneal', own[1] + ' against ' + O.items['cv-linkedin'].gbp);
 }
 
 /* 2. The rule for the date. */
@@ -103,5 +112,35 @@ for (const f of sitePages()) {
 }
 ok(marks > 0, 'the pages mark their prices for the price file to fill');
 
+/* 4. llms.txt, the page AI assistants read, has no script to fill a price in: every figure typed there is held to the file.
+   While the lower CV price is on it says both prices and the day between them. From the moment that price ends it must say
+   the regular one alone, so from then this check fails until someone takes the ended price out. */
+{
+  const text = readFileSync(join(root, 'llms.txt'), 'utf8'), day = O.rise('your-cv', end - 1).replace(/^until (.*), then .*$/, '$1') + ' ' + new Date(end - 1).getUTCFullYear();
+  // Ready for the future of work is three months of coaching with the AI training, so its two prices are sums.
+  const sums = O.levels.map(l => O.price('coaching-3-months', l) + O.price('ai-training'));
+  const faults = (words, at) => {
+    const lower = O.lowerOn(at), nums = x => (typeof x === 'number' ? [x] : !lower && 'lower' in x ? [x.regular] : Object.values(x)), out = [];
+    const held = new Set([...Object.values(O.items).flatMap(i => nums(i.gbp)), ...Object.values(O.plans).flatMap(p => [p.month, p.quarter]), ...sums]);
+    const typed = (words.match(/£\d[\d,]*(?![\d,k])/g) || []).map(x => Number(x.replace(/[£,]/g, '')));
+    const strange = typed.filter(n => !held.has(n)), missing = [...held].filter(n => !typed.includes(n));
+    if (!typed.length || strange.length) out.push('a price the price file does not hold: ' + strange.join(', '));
+    if (missing.length) out.push('a price in the file is not there: ' + missing.join(', '));
+    for (const slug of ['your-cv', 'cv-career-pack']) {
+      const g = O.items[slug].gbp, line = lower ? O.fmt(g.lower) + ' until ' + day + ', then ' + O.fmt(g.regular) : O.fmt(g.regular);
+      if (!words.includes(O.items[slug].name) || !words.includes(line)) out.push(O.items[slug].name + ' does not say ' + line);
+    }
+    if (!lower && words.includes(' until ' + day)) out.push('it still gives the CV prices that ended with ' + day + ': write the regular price alone');
+    return out;
+  };
+  const now = faults(text, Date.now()), tidied = text.replace(new RegExp('£\\d+ until ' + day + ', then (£\\d+)', 'g'), '$1');
+  ok(now.length === 0, 'llms.txt: every price in it is right today, and every price is there', now.join('; '));
+  const both = O.lowerOn(Date.now()) ? text : null;      // the pair: read a moment before the end, and at it
+  if (both) {
+    ok(faults(both, end - 1).length === 0 && faults(both, end).length > 0, 'llms.txt: from the moment the lower price ends, this check asks for the ended price to be taken out', faults(both, end).join('; '));
+    ok(faults(tidied, end).length === 0 && faults(tidied, end - 1).length > 0 && tidied !== both, 'llms.txt: with the regular prices alone it is right from that moment, and not before', faults(tidied, end).join('; '));
+  }
+}
+
 if (fails.length) { console.log('FAILED (' + fails.length + ' of ' + checks + '):'); for (const x of fails) console.log('  ' + x); process.exit(1); }
-console.log((compared ? '' : 'The app\'s price list is not on this computer, so the two were not compared.\n') + 'RESULT: ALL PASS (' + checks + ' checks on the prices' + (compared ? ', compared with the app\'s own list' : '') + ')');
+console.log((compared ? '' : 'The app\'s price list was not compared with this one.\n') + 'RESULT: ALL PASS (' + checks + ' checks on the prices' + (compared ? ', compared with the app\'s own list' : '') + ')');
