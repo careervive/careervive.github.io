@@ -60,7 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const needs = [...(S.clarity === 'options' ? ['direction'] : []), ...S.pos, ...S.find];
     const R = RUNGS.map(r => ({ ...r, t: total(r.items) })).sort((a, b) => a.t - b.t);     // in order of what each comes to today
     let b = 0; R.forEach((r, i) => { if (r.t <= S.budget) b = i; });
-    if (R[b].id === 'cvdir' && S.clarity === 'know') b = R.findIndex(r => r.id === 'cv');
+    // Someone who already knows where they're going is given the largest step within their amount with no Career Pack in it.
+    if (S.clarity === 'know') while (b > 0 && R[b].items.includes('cvdir')) b -= 1;
     let m = R.length - 1;
     for (let i = b + 1; i < R.length; i++) { if (R[i].t >= R[b].t * 1.4) { m = i; break; } }
     const top = b === R.length - 1;
@@ -72,8 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
     out.push(mk('What I’d recommend', full ? 'Ready for the future of work' : 'What you get with the AI training', m, ['ai'], true));
     return out;
   }
+  // A thing in a list, with what it holds. Beside others, what is sold in the app says until when its price holds; on its own, the card says it.
+  const named = (p, k) => { const rise = p.items.length > 1 && ITEMS[k].app ? O.rise(ITEMS[k].slug) : '';
+    return `<span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}${rise ? `<small>${rise}</small>` : ''}</span>`; };
   // What is in a chosen programme, line by line. With one thing in it the price above is that thing's price, so the line does not say it again.
-  const itemRows = p => p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span>${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');
+  const itemRows = p => p.items.map(k => `<li>${named(p, k)}${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');
   const leftNote = p => p.left.length ? `Not in this one yet: ${p.left.map(n => NEED[n]).join(', ')}. You can add any of it later.` : 'This covers everything you chose.';
 
   let PK = [], FX = [], shown = [0, 0, 0], way = 'sets';
@@ -91,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
     <article class="card pkg${p.best ? ' best' : ''}">
       ${p.tag ? `<p class="tag">${p.tag}</p>` : ''}<h3>${p.title}</h3>
-      <ul class="items${one ? ' one' : ''}">${p.items.map(k => `<li><span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}</span><b${one ? ' class="price"' : ''}>${gbp(price(k))}</b></li>`).join('')}</ul>
+      <ul class="items${one ? ' one' : ''}">${p.items.map(k => `<li>${named(p, k)}<b${one ? ' class="price"' : ''}>${gbp(price(k))}</b></li>`).join('')}</ul>
       ${one ? '' : `<p class="price">${gbp(p.t)}</p>`}
       ${rise ? `<p class="small">${rise}</p>` : ''}
       ${i === 0 && p.t > S.budget ? `<p class="small">This is a little over your amount. It’s the smallest step that makes a difference.</p>` : ''}
@@ -133,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   }));
   const bud = $('#budget'), bch = $('#bchips');
-  [100, 250, 500, 1000, 1500, 2500, 4000, 6500].forEach(v => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = gbp(v); c.dataset.v = v; bch.appendChild(c); });
+  // No button for an amount below the price of your CV, the smallest first step: £100 goes by itself when that price is £149.
+  [100, 250, 500, 1000, 1500, 2500, 4000, 6500].filter(v => v >= price('cv')).forEach(v => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = gbp(v); c.dataset.v = v; bch.appendChild(c); });
   const tidy = () => { bud.value = S.budget ? S.budget.toLocaleString('en-GB') : ''; $('#berr').hidden = S.budget > 0; };
   function setBudget(v) { const t = String(v).replace(/,/g, ''), k = /\d\s*k\b/i.test(t) ? 1000 : 1; S.budget = Math.min(99999, Math.max(0, Math.round((parseFloat(t.replace(/[^0-9.]/g, '')) || 0) * k))); $$('.chip', bch).forEach(c => c.setAttribute('aria-pressed', +c.dataset.v === S.budget)); if (S.budget > 0) $('#berr').hidden = true; render(); }
   bud.addEventListener('input', () => setBudget(bud.value)); bud.addEventListener('blur', tidy);
