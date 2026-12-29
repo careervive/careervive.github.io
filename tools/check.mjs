@@ -31,7 +31,7 @@ import { join } from 'node:path';
 import { root, sitePages, htmlFiles, withShell } from './shell.mjs';
 
 const LEGAL = {
-  'privacy.html': '94572b12e766ac82b8ba7bc3452b0a5ee7864a2e5b523d2d3b6ee24d9aa78444',
+  'privacy.html': '77d20ba7155526d822a671e82ca8d6e59359d718739adf287c3638936bf6f6f6',
   'terms.html': '4a0d708da34b5c736886af2e15a256b675ae5128751219d49c516f2a2cf62252',
 };
 /* Blocks carried over from the live site as they are, each held to its fingerprint. The CRM reads the CV form's fields
