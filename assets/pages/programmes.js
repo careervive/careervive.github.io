@@ -16,14 +16,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- What can go in a programme ---------- */
   const LEVELS = { m: 'up-to-100k', d: '100k-plus' };
+  // "holds" names something that comes inside a thing at no extra price: every coaching programme holds the AI training.
   const ITEMS = {
     cv:      { slug: 'your-cv', app: true, n: 'Your CV, written on the Job Search OS' },
     cvdir:   { slug: 'cv-career-pack', app: true, n: 'Your CV and Career Pack, on the Job Search OS', s: 'Your CV, and your career options for the future job market.' },
     session: { slug: 'single-session', n: 'One hour with me, on what matters most to you', m: 'One hour with Aneal, on what matters most to you' },
     cvli:    { slug: 'cv-linkedin', n: 'Your CV and LinkedIn, written with me', m: 'Your CV and LinkedIn, written with Aneal' },
     deep:    { slug: 'deep-dive', n: 'The Deep Dive with me', m: 'The Deep Dive with Aneal', s: 'Your direction and your stories, drawn out in conversation.' },
-    m1:      { slug: 'coaching-1-month', n: 'Month one of coaching', s: 'Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.' },
-    c3:      { slug: 'coaching-3-months', n: 'Three months of coaching', s: 'Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
+    m1:      { slug: 'coaching-1-month', holds: 'ai', n: 'Month one of coaching', m: 'Month one of coaching, with the four week AI training included', s: 'Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.' },
+    c3:      { slug: 'coaching-3-months', holds: 'ai', n: 'Three months of coaching', m: 'Three months of coaching, with the four week AI training included', s: 'Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
     ai:      { slug: 'ai-training', n: 'AI training, four weeks', s: 'With online learning, tied to your own career and the level you’re going for.' }
   };
   const RUNGS = [
@@ -45,12 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
     { slug: 'set-written-with-aneal', mt: 'Your CV and LinkedIn, written with Aneal', items: ['cvli'], note: 'I write both with you.' },
     { slug: 'set-deep-dive', items: ['deep'], note: 'One to one with me.' },
     { slug: 'set-one-month', items: ['m1'], note: 'Four weeks, one to one with me.' },
-    { slug: 'set-three-months', items: ['c3'], note: 'Three months, one to one with me.' },
-    { slug: 'set-future', items: ['c3', 'ai'], best: true, note: 'Three months, one to one with me, with the AI training.' }
+    { slug: 'set-three-months', items: ['c3'], best: true, note: 'Three months, one to one with me.' }
   ];
   // A single session, chosen from its own card. The card is a proposal, in the page between its two marks; without it this is never used.
   // Its line already says it is one to one, so nothing is said under it.
   const SESSION = { slug: 'own', title: O.items['single-session'].name, items: ['session'], left: [], note: '' };
+  // The AI training on its own, from its card under the coaching programmes.
+  const TRAINING = { slug: 'own', title: 'AI training, four weeks', items: ['ai'], left: [], note: '' };
+  const SINGLES = { session: SESSION, ai: TRAINING };
   const S = { level: 'm', budget: 500, clarity: 'options', pos: [], find: [] };
   const price = k => O.price(ITEMS[k].slug, LEVELS[S.level]);
   const total = items => items.reduce((a, k) => a + price(k), 0);
@@ -67,15 +70,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const top = b === R.length - 1;
     const mk = (tag, title, r, extra, best) => { const items = [...R[r].items, ...extra]; return { slug: 'own', tag, title, items, t: total(items), best, left: needs.filter(n => !R[r].covers.includes(n)) }; };
     const out = [mk('Your amount', 'What you get today', b, [], false)];
-    // The two names that speak of a search and of the future of work go only on what holds them: three months of coaching.
-    const full = R[m].id === 'c3';
-    if (!top) out.push(mk('A step further', full ? 'More support for your search' : 'What you get with more', m, [], false));
-    out.push(mk('What I’d recommend', full ? 'Ready for the future of work' : 'What you get with the AI training', m, ['ai'], true));
+    // What Aneal recommends always comes with the AI training. Every coaching programme holds it, so a step further that is
+    // coaching is the recommendation itself, and nothing is added to it. A smaller step has the training added at its own
+    // price, unless month one of coaching, which holds it, comes to the same or less: then that is what he recommends.
+    const holds = r => R[r].items.some(k => ITEMS[k].holds === 'ai'), name = r => R[r].id === 'c3' ? 'More support for your search' : 'What you get with coaching';
+    if (top) return [mk('What I’d recommend', name(b), b, [], true)];
+    if (holds(m)) { out.push(mk('What I’d recommend', name(m), m, [], true)); return out; }
+    out.push(mk('A step further', 'What you get with more', m, [], false));
+    const month = R.findIndex(r => r.id === 'm1');
+    out.push(R[month].t <= R[m].t + price('ai') ? mk('What I’d recommend', name(month), month, [], true) : mk('What I’d recommend', 'What you get with the AI training', m, ['ai'], true));
     return out;
   }
   // A thing in a list, with what it holds. Beside others, what is sold in the app says until when its price holds; on its own, the card says it.
   const named = (p, k) => { const rise = p.items.length > 1 && ITEMS[k].app ? O.rise(ITEMS[k].slug) : '';
-    return `<span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}${rise ? `<small>${rise}</small>` : ''}</span>`; };
+    const held = ITEMS[k].holds ? `<small class="held">The four week AI training is included, worth ${gbp(price(ITEMS[k].holds))}.</small>` : '';
+    return `<span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}${held}${rise ? `<small>${rise}</small>` : ''}</span>`; };
   // What is in a chosen programme, line by line. With one thing in it the price above is that thing's price, so the line does not say it again.
   const itemRows = p => p.items.map(k => `<li>${named(p, k)}${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');
   const leftNote = p => p.left.length ? `Not in this one yet: ${p.left.map(n => NEED[n]).join(', ')}. You can add any of it later.` : 'This covers everything you chose.';
@@ -117,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function render() {
     PK = build();
-    $('#pkgs').innerHTML = PK.map(card).join('');
+    $('#pkgs').innerHTML = PK.map(card).join(''); $('#pkgs').classList.toggle('two', PK.length < 3);
     $$('#pkgs .pkg .price').forEach((el, i) => { tween(el, shown[i] || PK[i].t, PK[i].t); });
     shown = PK.map(p => p.t);
     fillSets();
@@ -150,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let chosen = null;
   [$('#pkgs'), $('#sets')].forEach(c => c.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return; const fixed = c.id === 'sets';
-    const p = b.dataset.go === 'session' ? { ...SESSION, t: total(SESSION.items) } : (fixed ? FX : PK)[+b.dataset.go];
+    const one = SINGLES[b.dataset.go], p = one ? { ...one, t: total(one.items) } : (fixed ? FX : PK)[+b.dataset.go];
     // The salary question stands beside the coaching programmes, so its answer goes in the message only with one of those, or with Build my own.
     const asked = !fixed || p.items.some(k => k === 'm1' || k === 'c3');
     const msg = `Hi Aneal, I’d like to go ahead with this programme.\n\n${p.mt || p.title}: ${gbp(p.t)}\n${p.items.map(k => '- ' + (ITEMS[k].m || ITEMS[k].n) + ' (' + gbp(price(k)) + ')').join('\n')}${asked ? `\n\nThe role I’m going for pays: ${S.level === 'm' ? 'up to £100k' : '£100k or more'}` : ''}${fixed ? '' : '\nAmount I entered: ' + gbp(S.budget)}`;

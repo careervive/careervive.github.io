@@ -11,11 +11,18 @@ html:not(.js) .ways,html:not(.js) #waySets{display:none}
 
 /* A programme card: its name, what you get, its price, its button. The price and the button sit at the foot, so a row of cards lines up. */
 .pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g3);align-items:stretch}
+/* Two programmes in a row; one alone takes the row */
+.pkgs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pkgs.two>.pkg:only-child{grid-column:1/-1}
+@media (min-width:861px){.pkgs.two>.pkg:only-child .btn{align-self:flex-start}}
 .items{display:flex;flex-direction:column;gap:var(--g1)}
 .pkg .items{flex:1}
 .items li{display:flex;justify-content:space-between;gap:var(--g2);border-top:1px solid var(--line);padding-top:var(--g1)}
 .items li b{font:var(--t-label);white-space:nowrap;text-align:right;font-variant-numeric:lining-nums tabular-nums}
 .items li small{display:block;font:var(--t-small)}
+.items.one li small{margin-top:var(--g1)}
+/* What comes inside at no extra price is said a little stronger than the rest of the line */
+.items li small.held{font:var(--t-label)}
 .items li span,.items li small{text-wrap:pretty}
 .items:not(.one) li{align-items:baseline}
 /* One thing in the programme: its line and its price are the card's own, said once */
@@ -70,7 +77,7 @@ details.more[open]>summary::after{transform:rotate(45deg)}
 }
 
 @media (max-width:860px){
-  .panel,.morein,.pkgs,.single{grid-template-columns:minmax(0,1fr)}
+  .panel,.morein,.pkgs,.pkgs.two,.single{grid-template-columns:minmax(0,1fr)}
   .panel,#go{padding:var(--g2)}
   .single{gap:var(--g2)}
   .single>div{gap:var(--g2)}

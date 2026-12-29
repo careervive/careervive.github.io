@@ -490,6 +490,11 @@ count is the `ar-reads` element beside the date; a new article gets it by keepin
 
 ## Earlier notes
 
+- 29 December 2026: Aneal decided that the AI training (four weeks, £1,000) is part of every coaching programme, and of
+  nothing else. So "Ready for the future of work", which was three months of coaching with the training for £1,000 more,
+  came off `/programmes`; three months of coaching is the one he recommends; the training has its own card there, for
+  anyone who wants it alone; and "Build my own" never charges for it beside coaching. `holds` in
+  `assets/pages/programmes.js` says so, and `tools/builder.mjs` checks it.
 - 22 November 2026: the site moved from Kajabi to this repository. `privacy.html` and `terms.html` hold Aneal's own
   text from the Kajabi pages, word for word (the Privacy Notice last updated 22 November 2026, the Terms 26 July
   2026). On 24 December 2026 two old prices came out of the Terms, £300 for the hour and £39.99 for the CV Engine, and
