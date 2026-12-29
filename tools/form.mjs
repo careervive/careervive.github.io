@@ -81,7 +81,11 @@ const text = (page, id) => page.evaluate(i => (document.getElementById(i) || {})
   ok(!(await shown(page, 'cvs-next')) && !(await shown(page, 'cvs-later')), 'the "After that" line and "Send it later" go once a file is chosen');
   ok(!(await shown(page, 'cvs-file-error')), 'the file message clears');
   const labels = await page.evaluate(() => [...document.querySelectorAll('#cv-send-form label.cvs-l')].map(l => l.textContent.trim()));
-  same(labels, ['The job you want', "Your email, if it's not the one on your CV", 'A second role (optional)', 'Your industry (optional)', 'What is it that you actually want solving? (optional)'], 'the five labels, word for word');
+  same(labels, ['The job you want', 'What is it that you actually want solving? (optional)', "Your email, if it's not the one on your CV", 'A second role (optional)', 'Your industry (optional)'], 'the five labels, word for word');
+  // Since 29 Dec 2026 "Tell me more" is always open (Aneal: "I dont think this should be a drop down ... Then we get more
+  // data"): it was folded away until then, with the question about what they want solving last inside it.
+  ok(!(await page.$('#cv-send-form details, #cv-send-form summary')) && (await text(page, 'cvs-more-label')) === 'Tell me more (optional)', '"Tell me more (optional)" is a heading, with nothing to open');
+  same(await page.evaluate(() => ['cvs-brief', 'cvs-email', 'cvs-role2', 'cvs-industry'].map(id => { const e = document.getElementById(id); return e.getClientRects().length > 0 && e.checkVisibility() && !e.required; })), [true, true, true, true], 'the four boxes under it show as soon as a CV is added, and none has to be filled in');
   const small = await page.evaluate(() => [...document.querySelectorAll('#cvs-rest > p.cvs-small:not(.cvs-err)')].map(p => p.textContent.trim()));
   same(small, ["Your score, your report and the text of your CV go into your own space on the CareerVive platform. You'll get an email with a link to open it, and one reminder a day later. The link lasts 7 days. If you don't open it, it's all deleted after 30 days. Once you open it, it stays in your account until you delete it. Read the privacy notice."], 'the words under the button about where the CV goes, word for word');
   ok(await page.evaluate(() => { const b = document.getElementById('cvs-submit'), r = b.getBoundingClientRect(); return b.textContent === 'Get my CV scored' && r.height >= 44 && r.width > 100; }), 'the button reads "Get my CV scored" and is big enough to tap');
@@ -93,7 +97,6 @@ const text = (page, id) => page.evaluate(i => (document.getElementById(i) || {})
   await page.click('#cvs-submit');
   same(await text(page, 'cvs-error'), "Please paste the advert's words rather than its link, or type the job title.", 'a link in the job box is refused');
   await page.fill('#cvs-role1', 'Head of Operations');
-  await page.evaluate(() => { document.getElementById('cvs-more').open = true; });
   await page.fill('#cvs-email', 'not-an-email');
   await page.click('#cvs-submit');
   same(await text(page, 'cvs-error'), 'Please check your email address.', 'an email that is not one is refused');
@@ -106,12 +109,14 @@ const text = (page, id) => page.evaluate(i => (document.getElementById(i) || {})
   const { ctx, page, posts } = await open('/cv-score', () => ({ status: 200, body: { ok: true, run_id: 'r1' } }));
   await page.setInputFiles('#cvs-file', PDF);
   await page.fill('#cvs-role1', 'Head of Operations');
+  await page.fill('#cvs-brief', 'A move up, and I keep stopping at interview.');
   await Promise.all([page.waitForURL(base + '/cv-score-introduction'), page.click('#cvs-submit')]);
   same(posts.length, 1, 'one post for one press');
   same(posts[0] && posts[0].url(), CRM + '/public/send-cv', 'the CV goes to /public/send-cv on the CRM');
   ok(/^multipart\/form-data/.test((posts[0] && posts[0].headers()['content-type']) || ''), 'it is posted as a form with a file');
-  same(posts[0] && fieldsOf(posts[0]), ['file', 'target_role_1', 'email', 'target_role_2', 'industry', 'brief', 'website'], 'exactly the seven fields the CRM reads, by name, and no other');
+  same(posts[0] && fieldsOf(posts[0]), ['file', 'target_role_1', 'brief', 'email', 'target_role_2', 'industry', 'website'], 'exactly the seven fields the CRM reads, by name, and no other');
   same(posts[0] && [valueOf(posts[0], 'target_role_1'), valueOf(posts[0], 'website')], ['Head of Operations', ''], 'the job as typed, and the robot trap left empty');
+  same(posts[0] && valueOf(posts[0], 'brief'), 'A move up, and I keep stopping at interview.', 'what they want solving is sent as they wrote it, so the CRM shows it on their record');
   const kept = await page.evaluate(() => [sessionStorage.getItem('cvs-score-page'), /^\d{13}$/.test(sessionStorage.getItem('cvs-sent') || '')]);
   same(kept, ['/cv-score', true], 'the page after the form is told a CV has just been sent');
   await ctx.close();
@@ -123,7 +128,7 @@ const text = (page, id) => page.evaluate(i => (document.getElementById(i) || {})
   await page.setInputFiles('#cvs-file', PDF);
   await page.check('#cvs-notsure');
   await Promise.all([page.waitForURL(base + '/cv-score-introduction'), page.click('#cvs-submit')]);
-  same(posts[0] && fieldsOf(posts[0]), ['file', 'target_role_1', 'not_sure', 'email', 'target_role_2', 'industry', 'brief', 'website'], 'ticked, not_sure is sent and no job is asked for');
+  same(posts[0] && fieldsOf(posts[0]), ['file', 'target_role_1', 'not_sure', 'brief', 'email', 'target_role_2', 'industry', 'website'], 'ticked, not_sure is sent and no job is asked for');
   same(posts[0] && valueOf(posts[0], 'not_sure'), '1', 'not_sure is sent as 1');
   await ctx.close();
 }
@@ -145,7 +150,7 @@ const text = (page, id) => page.evaluate(i => (document.getElementById(i) || {})
   const { ctx, page } = await open('/cv-score', () => ({ status: 422, body: { ok: false, need_email: true, detail: "Your CV doesn't show an email address. Please add yours, so I can send you your report." } }));
   await page.setInputFiles('#cvs-file', PDF); await page.fill('#cvs-role1', 'Head of Operations'); await page.click('#cvs-submit');
   await page.waitForFunction(() => !document.getElementById('cvs-error').hidden);
-  same([await page.evaluate(() => document.getElementById('cvs-more').open), await text(page, 'cvs-error')], [true, "Your CV doesn't show an email address. Please add yours, so I can send you your report."], '"Tell me more" opens and the CRM\'s own words show');
+  same([await shown(page, 'cvs-email'), await text(page, 'cvs-error')], [true, "Your CV doesn't show an email address. Please add yours, so I can send you your report."], 'the email box and the CRM\'s own words show');
   same(await page.evaluate(() => [document.activeElement.id, document.getElementById('cvs-submit').disabled, document.getElementById('cvs-submit').textContent]), ['cvs-email', false, 'Get my CV scored'], 'the email box is ready to type in and the button is back');
   await ctx.close();
 }
@@ -199,8 +204,7 @@ for (const [body, want] of [[{ detail: 'That file is over 10 MB. Please send a s
   await page.click(toForm);
   ok(await page.waitForFunction(() => { const r = document.getElementById('cvs-drop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, null, { timeout: 4000 }).then(() => true, () => false), 'on a 360 by 640 phone that link brings the "Add your CV" box on to the screen');
   await page.setInputFiles('#cvs-file', PDF);
-  await page.evaluate(() => { document.getElementById('cvs-more').open = true; });
-  const small = await page.evaluate(() => [...document.querySelectorAll('#cvs-card textarea, #cvs-card input:not(.cvs-hp):not(.cvs-file):not([type=checkbox]), #cvs-card button, #cvs-card summary, #cvs-card label.cvs-check, #cvs-drop')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [e.id || e.className, Math.round(r.width), Math.round(r.height)]; }).filter(x => x[1] < 44 || x[2] < 44));
+  const small = await page.evaluate(() => [...document.querySelectorAll('#cvs-card textarea, #cvs-card input:not(.cvs-hp):not(.cvs-file):not([type=checkbox]), #cvs-card button, #cvs-card label.cvs-check, #cvs-drop')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [e.id || e.className, Math.round(r.width), Math.round(r.height)]; }).filter(x => x[1] < 44 || x[2] < 44));
   same(small, [], 'every box and button in the form is at least 44 by 44');
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the open form does not make the page scroll sideways');
   same(await page.evaluate(() => [...document.querySelectorAll('#cvs-card textarea, #cvs-card input[type=text], #cvs-card input[type=email]')].map(e => parseFloat(getComputedStyle(e).fontSize)).filter(s => s < 16)), [], 'the boxes are set in 16px or more, so an iPhone does not zoom in on them');

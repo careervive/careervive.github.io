@@ -172,12 +172,12 @@ It is the same contract as the Kajabi page it first replaced, so the CRM needs n
 - Replies the page understands:
   - any 2xx reply: the person goes on to `/cv-score-introduction`;
   - a 2xx reply with `already_analysed: true`: the card says they already have their score and links to app.careervive.io;
-  - a failed reply with `need_email: true`: the email box opens and shows the reply's `detail`;
+  - a failed reply with `need_email: true`: the email box is ready to type in and shows the reply's `detail`;
   - any other failed reply: the card shows `detail`, or "Your CV could not be sent. Please try again in a moment."
 - Before moving on, the page stores `cvs-score-page` and `cvs-sent` in the tab's session storage. The next page uses `cvs-sent` to count one Meta Lead, and only if the Meta pixel (`fbq`) is on the page.
 - The CRM answers only the web addresses on its allowed list (`CVA_CORS_ORIGINS`). A copy of the site on any other address cannot send a CV or show a reader count.
 
-`node tools/form.mjs` proves all of this in a browser, and the cookie choice with it (82 checks). No CV is ever sent to the real CRM by a check.
+`node tools/form.mjs` proves all of this in a browser, and the cookie choice with it (85 checks). No CV is ever sent to the real CRM by a check.
 
 ## Fewer words, and what we solve first (23 December 2026)
 

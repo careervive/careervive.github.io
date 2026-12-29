@@ -39,7 +39,7 @@ const LEGAL = {
    the page after it counts the one Meta Lead and plays his film. In the page each block sits between
    <!-- kept:NAME --> and <!-- /kept:NAME -->. tools/form.mjs proves the same thing by driving the form in a browser. */
 const KEPT = {
-  'cv-score.html': { form: '469590c2a86a539d174795d1b22bdabf6ffd7d0ad3082ee2ad6dc78ec53fb542', 'form-script': '08e150be89aeedce8689a7877084101474e3660ba1debb339b8e48459e09d904' },
+  'cv-score.html': { form: 'ce93204110c096ba41b00219670b4230f48a8c41cf9c6bb97c77581c84c269aa', 'form-script': '216f690c4a131043de789efb6bd81fe97b4f2c64b0f946bc0c5a62b4fd98c0b2' },
   'cv-score-introduction.html': { 'after-script': '6c353afc5921200408222b436d9f1acbfc4e53d4ac7bcd882d7a466e3c9c9c7b' },
 };
 const ENTRIES = ['home', 'app', 'coaching', 'rise', 'reposition', 'build', 'one-to-one', 'training', 'programmes', 'cv-score', 'thanks', 'results', 'about', 'articles', 'legal', 'other'];
