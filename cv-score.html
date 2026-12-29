@@ -163,17 +163,17 @@
 <label class="cvs-l" for="cvs-role1">The job you want</label>
 <textarea id="cvs-role1" name="target_role_1" rows="1" maxlength="4000" placeholder="Job title, or paste the advert"></textarea>
 <label class="cvs-check" for="cvs-notsure"><input type="checkbox" id="cvs-notsure" name="not_sure" value="1"><span>I'm not sure what I want next<small>I'll score your CV against the roles you have already done.</small></span></label>
-<details class="cvs-more" id="cvs-more">
-<summary id="cvs-more-label"><span>Tell me more (optional)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+<div class="cvs-more" role="group" aria-labelledby="cvs-more-label">
+<p class="cvs-more-h" id="cvs-more-label">Tell me more (optional)</p>
+<label class="cvs-l" for="cvs-brief">What is it that you actually want solving? (optional)</label>
+<textarea id="cvs-brief" name="brief" rows="3" maxlength="2000" placeholder="The move you want to make, and what is getting in the way."></textarea>
 <label class="cvs-l" for="cvs-email">Your email, if it's not the one on your CV</label>
 <input type="email" id="cvs-email" name="email" autocomplete="email" inputmode="email">
 <label class="cvs-l" for="cvs-role2">A second role (optional)</label>
 <input type="text" id="cvs-role2" name="target_role_2" placeholder="Programme Manager">
 <label class="cvs-l" for="cvs-industry">Your industry (optional)</label>
 <input type="text" id="cvs-industry" name="industry" placeholder="Finance, sport, tech">
-<label class="cvs-l" for="cvs-brief">What is it that you actually want solving? (optional)</label>
-<textarea id="cvs-brief" name="brief" rows="3" maxlength="2000" placeholder="The move you want to make, and what is getting in the way."></textarea>
-</details>
+</div>
 <input class="cvs-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit" class="cvs-submit" id="cvs-submit">Get my CV scored</button>
 <p class="cvs-small cvs-err" id="cvs-error" role="alert" hidden></p>
@@ -317,14 +317,14 @@
 <script>
 // The CV score form. It sends the CV to the CRM (data-service + data-path on the card with id "cvs-card"), which creates
 // the contact and starts the analysis. The CRM reads the email and the name off the CV. A CV with no email on it is
-// answered "need_email", and the email box opens. A new send goes on to the page named in data-thanks.
+// answered "need_email", and the email box is ready to type in. A new send goes on to the page named in data-thanks.
 (function () {
   var card = document.getElementById('cvs-card');
   var form = document.getElementById('cv-send-form');
   if (!card || !form) return;
   var $ = function (id) { return document.getElementById(id); };
   var input = $('cvs-file'), drop = $('cvs-drop'), main = $('cvs-drop-main'), sub = $('cvs-drop-sub'), rest = $('cvs-rest'), next = $('cvs-next');
-  var fileErr = $('cvs-file-error'), err = $('cvs-error'), btn = $('cvs-submit'), done = $('cvs-done'), role = $('cvs-role1'), more = $('cvs-more'), emailBox = $('cvs-email');
+  var fileErr = $('cvs-file-error'), err = $('cvs-error'), btn = $('cvs-submit'), done = $('cvs-done'), role = $('cvs-role1'), emailBox = $('cvs-email');
   var later = $('cvs-later'), laterOpen = $('cvs-later-open'), laterForm = $('cv-later-form'), laterErr = $('cvl-error'), laterBtn = $('cvl-submit');
   var preview = card.getAttribute('data-preview') === '1'; // the mock-up preview: nothing is sent anywhere
   var service = (card.getAttribute('data-service') || '').replace(/\/$/, '');
@@ -402,7 +402,7 @@
     if (problem) { show(fileErr, problem); input.focus(); return; }
     if (!form.target_role_1.value.trim() && !notSure) { say('Please type the job you want, or tick the box if you are not sure.', role); return; }
     if (/https?:\/\/|www\./i.test(form.target_role_1.value)) { say("Please paste the advert's words rather than its link, or type the job title.", role); return; }
-    if (emailBox.value.trim() && !EMAIL.test(emailBox.value.trim())) { more.open = true; say('Please check your email address.', emailBox); return; }
+    if (emailBox.value.trim() && !EMAIL.test(emailBox.value.trim())) { say('Please check your email address.', emailBox); return; }
     if (preview) { onward(); return; }
     btn.disabled = true; btn.textContent = 'Sending your CV';
     var reset = function () { btn.disabled = false; btn.textContent = 'Get my CV scored'; };
@@ -410,7 +410,7 @@
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; }); })
       .then(function (o) {
         var detail = typeof o.body.detail === 'string' && o.body.detail ? o.body.detail : '';
-        if (!o.res.ok && o.body.need_email) { more.open = true; say(detail || 'Please check your email address.', emailBox); reset(); return; }
+        if (!o.res.ok && o.body.need_email) { say(detail || 'Please check your email address.', emailBox); reset(); return; }
         if (!o.res.ok) throw new Error(detail);
         if (o.body.already_analysed) { finish('cvs-done-again'); return; }
         if (card.getAttribute('data-thanks')) { onward(); return; }

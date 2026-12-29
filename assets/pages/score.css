@@ -99,11 +99,9 @@
 .cvs-check{display:flex;gap:var(--g2);align-items:flex-start;min-height:44px;padding-block:var(--g1);cursor:pointer}
 .cvs-check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--btn)}
 .cvs-check small{display:block;font:var(--t-small);color:var(--muted)}
-.cvs-more{border-block:1px solid var(--line)}
-.cvs-more[open]{padding-bottom:var(--g2)}
-.cvs-more summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;font:var(--t-label);list-style:none}
-.cvs-more summary::-webkit-details-marker{display:none}
-.cvs-more[open] summary svg{transform:rotate(180deg)}
+/* Always open since 29 December 2026 (Aneal: "I dont think this should be a drop down"), so people see what they can add */
+.cvs-more{border-block:1px solid var(--line);padding-block:var(--g2)}
+.cvs-more-h{font:var(--t-head)}
 .cvs-more .cvs-l{display:block;margin:var(--g2) 0 var(--g1)}
 .cvs-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .cvs-submit{font:var(--t-label);background:var(--btn);color:var(--on-btn);box-shadow:var(--glow);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:12px 24px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;margin-top:var(--g1);transition:transform .15s ease-out}
