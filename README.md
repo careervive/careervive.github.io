@@ -87,7 +87,7 @@ and has far less to read. What that means for anyone working on the site:
 | `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through | `thanks` |
 | `/results`, `/about` | | Reviews, and Aneal's story | `results`, `about` |
 | `/articles/` | `articles/index.html` | The list of articles, newest first | `articles` |
-| `/articles/human-intelligence-is-about-to-evolve` | in `articles/` | The article, 20 December 2026 | `articles` |
+| `/articles/human-intelligence-is-about-to-evolve` | in `articles/` | The article, 20 December 2026, updated 29 December 2026 | `articles` |
 | `/privacy`, `/terms` | | The legal pages | `legal` |
 | any address that is not there | `404.html` | "This page has moved on", with "Find where to start" | `other` |
 
@@ -470,7 +470,9 @@ The article of 20 December 2026 is Aneal's own text. Its figures were checked ag
 press release for the Future of Jobs Report 2027. Six edits he agreed are in the text: "the days between Christmas
 and January" for "two or three weeks", "displaced" for "lost" (the report's word), and four cuts (a question, a
 saying, one clause that claimed the report's support, and the last line of the washing machine paragraph), with "I
-think" added to one line of his own reasoning. Its first address,
+think" added to one line of his own reasoning. On 29 December 2026 it was updated for the new year at his request: the
+old and the new job market, the ten skills of the report as a table (`ar-table`), knowing how to use AI as the bare
+minimum, and four sources named and linked at its foot. Its title, its address and its first date stayed. Its first address,
 `/articles/where-the-jobs-are-going-in-2027`, forwards to it.
 
 ### The reader count on an article
