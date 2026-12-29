@@ -72,6 +72,7 @@ export const PAGES = [
   { file: 'privacy.html', thumb: 'og/privacy.jpg', words: 'Privacy', photo: 'cv-bridge.jpg', name: 'Privacy' },
   { file: 'terms.html', thumb: 'og/terms.jpg', words: 'Terms', photo: 'cv-bridge.jpg', name: 'Terms' },
   { file: 'cv-score-introduction.html', thumb: 'og/careervive.jpg', words: BRAND, find: false },
+  { file: 'start.html', thumb: 'og/careervive.jpg', words: BRAND, find: false },
   { file: '404.html', thumb: 'og/careervive.jpg', words: BRAND, find: false },
 ];
 export const ACCENT = YELLOW;
