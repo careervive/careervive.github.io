@@ -85,6 +85,7 @@ and has far less to read. What that means for anyone working on the site:
 | `/programmes` | `programmes.html` | Every programme with its price, and "build your own" around a budget | `programmes` |
 | `/cv-score` | `cv-score.html` | Where the adverts land: a free score, or your CV written for you (see "The films, and the two ways to start") | `cv-score` |
 | `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through | `thanks` |
+| `/start` | `start.html` | One link for a newsletter's button or a profile: learn AI, find your next role, or read the article, and the 1-2-1 call. Not listed by search engines | `other` |
 | `/results`, `/about` | | Reviews, and Aneal's story | `results`, `about` |
 | `/articles/` | `articles/index.html` | The list of articles, newest first | `articles` |
 | `/articles/human-intelligence-is-about-to-evolve` | in `articles/` | The article, 20 December 2026, updated 29 December 2026 | `articles` |
