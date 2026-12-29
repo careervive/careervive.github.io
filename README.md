@@ -490,6 +490,9 @@ count is the `ar-reads` element beside the date; a new article gets it by keepin
 
 ## Earlier notes
 
+- 29 December 2026: Aneal asked for the button at the top right of every page to say "Work with me" and open `/start`,
+  the page with the ways to work with him. It said "Free CV score" before. The score is still first in "Start here" at
+  the foot of every page, in the "What we do" menu, and on its own buttons across the site.
 - 29 December 2026: Aneal decided that the AI training (four weeks, £1,000) is part of every coaching programme, and of
   nothing else. So "Ready for the future of work", which was three months of coaching with the training for £1,000 more,
   came off `/programmes`; three months of coaching is the one he recommends; the training has its own card there, for
