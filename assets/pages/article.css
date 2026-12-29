@@ -46,12 +46,12 @@
 .ar-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--g2);counter-reset:s}
 .ar-steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g2);align-items:start;padding:var(--g3);font:var(--t-body);line-height:1.6;text-wrap:pretty}
 .ar-steps li::before{content:counter(s);font:var(--t-head);color:var(--muted);font-variant-numeric:lining-nums}
-/* The article's own invitation keeps the filled button, as the author placed it. The closing card under the
-   article carries the outlined one, so no screen shows two filled buttons. */
+/* An invitation inside the article: its words, then a button. The page's one filled button is the 1-2-1 chat with Aneal;
+   the CV score beside it carries the outlined one, so no screen shows two filled buttons. */
 .ar-cta{padding:var(--g3);display:flex;flex-wrap:wrap;gap:var(--g2) var(--g3);align-items:center;justify-content:space-between}
 .ar-cta p{flex:1 1 280px}
-.ar-cta .cv-btn{font:var(--t-body);font-weight:700;background:var(--btn);color:var(--on-btn);box-shadow:var(--glow);border:1.5px solid var(--btn-line);border-radius:999px;min-height:48px;padding:10.5px 24.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .15s ease-out}
-.ar-cta .cv-btn:active{transform:scale(.97)}
+.ar-keep{white-space:nowrap}
+.ar-cta .btn:not(.ghost){color:var(--on-btn)}
 .ar-col p.ar-end{font:var(--t-title);line-height:1.2;margin-top:var(--g3);text-wrap:balance}
 .ar-by{display:flex;gap:var(--g2);align-items:center}
 .ar-by img{width:64px;height:64px;border-radius:50%;object-fit:cover}
@@ -81,7 +81,7 @@
   .ar-table{padding:var(--g1) var(--g2)}
   .ar-table thead th:last-child{width:6em}
   .ar-steps li{grid-template-columns:28px minmax(0,1fr);padding:var(--g2)}
-  .ar-cta .cv-btn{flex:1 1 100%;min-height:52px}
+  .ar-cta .btn{flex:1 1 100%;min-height:52px}
   .ar-meta span+span{border-left:0;padding-left:0}
   /* The photograph stands at the left of the author line and the words wrap beside it, never under it */
   .ar-top .ar-meta{position:relative;min-height:40px;padding-left:56px;gap:0 var(--g2)}

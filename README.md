@@ -472,7 +472,10 @@ and January" for "two or three weeks", "displaced" for "lost" (the report's word
 saying, one clause that claimed the report's support, and the last line of the washing machine paragraph), with "I
 think" added to one line of his own reasoning. On 29 December 2026 it was updated for the new year at his request: the
 old and the new job market, the ten skills of the report as a table (`ar-table`), knowing how to use AI as the bare
-minimum, and four sources named and linked at its foot. Its title, its address and its first date stayed. Its first address,
+minimum, and four sources named and linked at its foot. Its title, its address and its first date stayed. The same day
+he asked for readers to be able to book a 1-2-1 chat with him from it, clearly and easily: a link at its opening, a
+button after the three stories, one in its closing card and the bar at the foot of a phone all open his 20-minute
+Vision Call in Calendly. Everywhere else on the site that call is still by invitation, after a CV. Its first address,
 `/articles/where-the-jobs-are-going-in-2027`, forwards to it.
 
 ### The reader count on an article
