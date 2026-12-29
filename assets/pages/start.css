@@ -1,0 +1,13 @@
+/* The page of three links (/start), for a newsletter's one button or a profile's one link. The choices are in the opening:
+   three buttons one under the other, each with one line under it. The first is the filled one. Reviews and the 1-2-1
+   call follow, in the site's own pieces. */
+#top .trust{border-top:0;padding-top:0;margin-bottom:var(--g1)}
+.picks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--g2);width:100%;max-width:440px}
+.picks li{display:flex;flex-direction:column;gap:6px}
+.picks .btn{width:100%}
+.picks .small{text-wrap:pretty}
+.picks-or{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--g1)}
+@media (max-width:860px){
+  .picks{max-width:none}
+  .picks .small,.open .picks-or{text-align:center;justify-content:center}
+}

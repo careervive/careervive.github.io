@@ -85,6 +85,7 @@ and has far less to read. What that means for anyone working on the site:
 | `/programmes` | `programmes.html` | Every programme with its price, and "build your own" around a budget | `programmes` |
 | `/cv-score` | `cv-score.html` | Where the adverts land: a free score, or your CV written for you (see "The films, and the two ways to start") | `cv-score` |
 | `/cv-score-introduction` | `cv-score-introduction.html` | Where a person lands once their CV has gone through | `thanks` |
+| `/start` | `start.html` | One link for a newsletter's button or a profile: coaching, learn AI, or read the article, then three reviews and the 1-2-1 call. Not listed by search engines | `other` |
 | `/results`, `/about` | | Reviews, and Aneal's story | `results`, `about` |
 | `/articles/` | `articles/index.html` | The list of articles, newest first | `articles` |
 | `/articles/human-intelligence-is-about-to-evolve` | in `articles/` | The article, 20 December 2026, updated 29 December 2026 | `articles` |
@@ -472,7 +473,10 @@ and January" for "two or three weeks", "displaced" for "lost" (the report's word
 saying, one clause that claimed the report's support, and the last line of the washing machine paragraph), with "I
 think" added to one line of his own reasoning. On 29 December 2026 it was updated for the new year at his request: the
 old and the new job market, the ten skills of the report as a table (`ar-table`), knowing how to use AI as the bare
-minimum, and four sources named and linked at its foot. Its title, its address and its first date stayed. Its first address,
+minimum, and four sources named and linked at its foot. Its title, its address and its first date stayed. The same day
+he asked for readers to be able to book a 1-2-1 chat with him from it, clearly and easily: a link at its opening, a
+button after the three stories, one in its closing card and the bar at the foot of a phone all open his 20-minute
+Vision Call in Calendly. Everywhere else on the site that call is still by invitation, after a CV. Its first address,
 `/articles/where-the-jobs-are-going-in-2027`, forwards to it.
 
 ### The reader count on an article
@@ -486,6 +490,14 @@ count is the `ar-reads` element beside the date; a new article gets it by keepin
 
 ## Earlier notes
 
+- 29 December 2026: Aneal asked for the button at the top right of every page to say "Work with me" and open `/start`,
+  the page with the ways to work with him. It said "Free CV score" before. The score is still first in "Start here" at
+  the foot of every page, in the "What we do" menu, and on its own buttons across the site.
+- 29 December 2026: Aneal decided that the AI training (four weeks, £1,000) is part of every coaching programme, and of
+  nothing else. So "Ready for the future of work", which was three months of coaching with the training for £1,000 more,
+  came off `/programmes`; three months of coaching is the one he recommends; the training has its own card there, for
+  anyone who wants it alone; and "Build my own" never charges for it beside coaching. `holds` in
+  `assets/pages/programmes.js` says so, and `tools/builder.mjs` checks it.
 - 22 November 2026: the site moved from Kajabi to this repository. `privacy.html` and `terms.html` hold Aneal's own
   text from the Kajabi pages, word for word (the Privacy Notice last updated 22 November 2026, the Terms 26 July
   2026). On 24 December 2026 two old prices came out of the Terms, £300 for the hour and £39.99 for the CV Engine, and

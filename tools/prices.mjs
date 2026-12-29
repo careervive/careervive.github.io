@@ -16,8 +16,8 @@
  *   - what a page shows before its scripts run is a price that can go out of date: a plan's price typed differently
  *     from this file, or the lower price of an app item typed into the page;
  *   - the prices a page gives to search engines are not this file's;
- *   - llms.txt, which AI assistants read, names a price this file does not hold, or leaves one out (Ready for the
- *     future of work among them, a sum of two); or still gives the lower CV price once it has ended.
+ *   - llms.txt, which AI assistants read, names a price this file does not hold, or leaves one out; or still
+ *     gives the lower CV price once it has ended.
  *
  * It reads files only. It asks nothing of Stripe, the app or the CRM.
  */
@@ -117,11 +117,9 @@ ok(marks > 0, 'the pages mark their prices for the price file to fill');
    the regular one alone, so from then this check fails until someone takes the ended price out. */
 {
   const text = readFileSync(join(root, 'llms.txt'), 'utf8'), day = O.rise('your-cv', end - 1).replace(/^until (.*), then .*$/, '$1') + ' ' + new Date(end - 1).getUTCFullYear();
-  // Ready for the future of work is three months of coaching with the AI training, so its two prices are sums.
-  const sums = O.levels.map(l => O.price('coaching-3-months', l) + O.price('ai-training'));
   const faults = (words, at) => {
     const lower = O.lowerOn(at), nums = x => (typeof x === 'number' ? [x] : !lower && 'lower' in x ? [x.regular] : Object.values(x)), out = [];
-    const held = new Set([...Object.values(O.items).flatMap(i => nums(i.gbp)), ...Object.values(O.plans).flatMap(p => [p.month, p.quarter]), ...sums]);
+    const held = new Set([...Object.values(O.items).flatMap(i => nums(i.gbp)), ...Object.values(O.plans).flatMap(p => [p.month, p.quarter])]);
     const typed = (words.match(/£\d[\d,]*(?![\d,k])/g) || []).map(x => Number(x.replace(/[£,]/g, '')));
     const strange = typed.filter(n => !held.has(n)), missing = [...held].filter(n => !typed.includes(n));
     if (!typed.length || strange.length) out.push('a price the price file does not hold: ' + strange.join(', '));
