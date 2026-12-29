@@ -8,8 +8,11 @@
  *   - a ready-made programme does not come to the sum of what is in it, at either level, before or after the day
  *     the lower CV price ends;
  *   - the one programme sold in the app does not carry the app's button, or shows the date line when it should not;
+ *   - the AI training is not said to be included, with its worth, in every programme with coaching in it, or is charged
+ *     for beside coaching; or its own card does not choose it at its own price;
  *   - "build your own": for any amount from nothing to £7,000, at either level, a programme's total is not the sum
- *     of its lines, the first programme is over the amount when a smaller one exists, or more than three are shown;
+ *     of its lines, the first programme is over the amount when a smaller one exists, more than three are shown, or the
+ *     one recommended costs as much as month one of coaching (which holds the AI training) and holds less;
  *   - a button offers an amount below the smallest first step, or someone who says they already know where they're
  *     going is given the Career Pack first, before or after the day the lower CV price ends;
  *   - choosing a programme does not show it back with its price, or the WhatsApp message does not carry the
@@ -49,12 +52,14 @@ async function open(now, w = 1280, h = 900) {
   return { ctx, page, errors };
 }
 /* Every programme card in a list: its words, its total, its lines and its button. */
-const cards = (page, id) => page.evaluate(i => [...document.querySelectorAll('#' + i + ' .pkg')].map(c => ({
+const HELD = 'The four week AI training is included, worth ' + O.fmt(I['ai-training'].gbp) + '.';
+const coached = c => c.lines.some(l => /of coaching$/.test(l[0]));
+const cards = (page, id) => page.evaluate(([i, HELD]) => [...document.querySelectorAll('#' + i + ' .pkg')].map(c => ({
   tag: (c.querySelector('.tag') || { textContent: '' }).textContent, title: c.querySelector('h3').textContent, total: c.querySelector('.price').textContent,
   lines: [...c.querySelectorAll('.items li')].map(li => [li.querySelector('span').firstChild.textContent, li.querySelector('b').textContent]),
-  small: [...c.querySelectorAll('p.small')].map(p => p.textContent),
+  small: [...c.querySelectorAll('p.small')].map(p => p.textContent), holds: c.textContent.split(HELD).length - 1, best: c.classList.contains('best'),
   btn: (() => { const b = c.querySelector('.btn'); return [b.tagName, b.textContent, b.getAttribute('href') || '', b.classList.contains('ghost')]; })(),
-})), id);
+})), [id, HELD]);
 const level = async (page, v) => { await page.evaluate(x => document.querySelector('.chips[data-key="level"] .chip[data-v="' + x + '"]').click(), v); };
 
 /* 1. The ready-made programmes, at both levels, before and after the lower CV price ends. */
@@ -63,14 +68,15 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
   for (const [lv, key, name] of [['m', 'up-to-100k', 'up to £100k'], ['d', '100k-plus', '£100k or more']]) {
     await level(page, lv);
     const C = await cards(page, 'sets'), pack = lower ? I['cv-career-pack'].gbp.lower : I['cv-career-pack'].gbp.regular;
-    const want = [pack, I['cv-linkedin'].gbp, I['deep-dive'].gbp, I['coaching-1-month'].gbp[key], I['coaching-3-months'].gbp[key], I['coaching-3-months'].gbp[key] + I['ai-training'].gbp];
-    same(C.map(c => num(c.total)), want, 'the six ready-made programmes come to the price file\'s prices (' + name + ', ' + when + ')');
+    const want = [pack, I['cv-linkedin'].gbp, I['deep-dive'].gbp, I['coaching-1-month'].gbp[key], I['coaching-3-months'].gbp[key]];
+    same(C.map(c => num(c.total)), want, 'the five ready-made programmes come to the price file\'s prices (' + name + ', ' + when + ')');
     ok(C.every(c => num(c.total) === c.lines.reduce((a, l) => a + num(l[1]), 0)), 'each comes to the sum of its lines (' + name + ', ' + when + ')');
+    same(C.map(c => c.holds), [0, 0, 0, 1, 1], 'both coaching programmes say the AI training is included and what it is worth, once, and no other does (' + name + ', ' + when + ')');
     ok(C.every(c => /^£[\d,]+$/.test(c.total) && c.lines.every(l => /^£[\d,]+$/.test(l[1]))), 'every price is written as pounds (' + name + ', ' + when + ')');
     same(C[0].btn.slice(0, 3), ['A', I['cv-career-pack'].button, I['cv-career-pack'].url], 'the one sold in the app carries the app\'s own button (' + when + ')');
     same(C[0].small.filter(s => /^until /.test(s)), lower ? ['until 11 January, then ' + O.fmt(I['cv-career-pack'].gbp.regular)] : [], 'its date line shows only while the lower price is on (' + when + ')');
     ok(C.slice(1).every(c => c.btn[0] === 'BUTTON' && c.btn[1] === 'Choose this programme'), 'every other one is chosen here and sent to Aneal (' + when + ')');
-    same(C.map(c => c.btn[3]), [true, true, true, true, true, false], 'one filled button among them: the one Aneal recommends (' + when + ')');
+    same(C.map(c => c.btn[3]), [true, true, true, true, false], 'one filled button among them: the one Aneal recommends (' + when + ')');
   }
   same(errors, [], 'the page logs no error (' + when + ')');
   await ctx.close();
@@ -94,13 +100,17 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
         same(await page.evaluate(() => { const e = document.getElementById('berr'); return [e.hidden, e.textContent]; }), [false, 'Type an amount in pounds, or choose one below.'], 'left with no amount, the page asks for one in plain words (' + lv + ')');
         continue;
       }
-      if (C.length < 2 || C.length > 3) bad.push(amount + ': ' + C.length + ' programmes');
+      if (C.length < 1 || C.length > 3) bad.push(amount + ': ' + C.length + ' programmes');
       for (const c of C) { if (num(c.total) !== c.lines.reduce((a, l) => a + num(l[1]), 0)) bad.push(amount + ': ' + c.tag + ' is not the sum of its lines'); if (!/^£[\d,]+$/.test(c.total)) bad.push(amount + ': ' + c.total); }
       const first = num(C[0].total);
       if (first > amount && first !== smallest) bad.push(amount + ': the first programme is ' + first);
       if (first < last) bad.push(amount + ': a larger amount gives a smaller programme');
       if (C.length === 3 && !(num(C[1].total) > first)) bad.push(amount + ': the step further is not further');
-      if (!C[C.length - 1].lines.some(l => /AI training/.test(l[0]))) bad.push(amount + ': the recommended programme has no AI training');
+      const rec = C[C.length - 1], month = I['coaching-1-month'].gbp[lv === 'm' ? 'up-to-100k' : '100k-plus'], added = c => c.lines.some(l => /^AI training/.test(l[0]));
+      if (!rec.best || C.filter(c => c.best).length !== 1) bad.push(amount + ': the last programme, and only that one, is the recommended one');
+      if (!added(rec) && !coached(rec)) bad.push(amount + ': the recommended programme has no AI training');
+      if (!coached(rec) && num(rec.total) >= month) bad.push(amount + ': the recommended programme costs as much as a month of coaching and holds less');
+      for (const c of C) { if (coached(c) && added(c)) bad.push(amount + ': the AI training is charged for beside coaching that holds it'); if (c.holds !== (coached(c) ? 1 : 0)) bad.push(amount + ': ' + c.tag + ' says ' + c.holds + ' times that the AI training is included'); }
       last = first;
     }
     same(bad.slice(0, 5), [], 'every amount from £50 to £7,000 gives programmes that add up (' + (lv === 'm' ? 'up to £100k' : '£100k or more') + ')');
@@ -122,10 +132,20 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
   same([go.open, go.list, go.p, go.n], [true, true, O.fmt(I['coaching-1-month'].gbp['up-to-100k']), 1], 'choosing a programme shows it back with its price and what is in it');
   const msg = decodeURIComponent(go.wa.replace('https://wa.me/447568916666?text=', ''));
   ok(go.wa.startsWith('https://wa.me/447568916666?text='), 'the message goes to Aneal\'s WhatsApp');
-  same(msg.split('\n'), ['Hi Aneal, I’d like to go ahead with this programme.', '', go.t + ': £1,500', '- Month one of coaching (£1,500)', '', 'The role I’m going for pays: up to £100k', 'Amount I entered: £2,500'], 'the message carries the programme, each line with its price, the level and the amount');
+  same(msg.split('\n'), ['Hi Aneal, I’d like to go ahead with this programme.', '', go.t + ': £1,500', '- Month one of coaching, with the four week AI training included (£1,500)', '', 'The role I’m going for pays: up to £100k', 'Amount I entered: £2,500'], 'the message carries the programme, each line with its price, the level and the amount');
   same([go.form, go.ghost, go.or], [true, false, true], 'with enquiries switched off, WhatsApp is the one way to send it and no form to the CRM is shown');
   await page.click('#goBack'); await page.waitForTimeout(100);
   same(await page.evaluate(() => [document.getElementById('go').hidden, document.getElementById('pkgs').hidden]), [true, false], '"Back" returns to the programmes');
+  await ctx.close();
+}
+
+/* The AI training on its own, from its card under the coaching programmes */
+{
+  const { ctx, page, errors } = await open(BEFORE);
+  await page.click('#sets [data-go="ai"]'); await page.waitForTimeout(150);
+  const got = await page.evaluate(() => [document.getElementById('goT').textContent, document.getElementById('goP').textContent, decodeURIComponent(document.getElementById('wa').href.split('?text=')[1]).split('\n')]);
+  same(got, ['AI training, four weeks', O.fmt(I['ai-training'].gbp), ['Hi Aneal, I’d like to go ahead with this programme.', '', 'AI training, four weeks: £1,000', '- AI training, four weeks (£1,000)']], 'the AI training can be chosen on its own, at its own price');
+  same(errors, [], 'and choosing it logs no error');
   await ctx.close();
 }
 
@@ -179,7 +199,7 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
   const { ctx, page } = await open(BEFORE, 360, 640);
   await page.click('#tabOwn'); await page.fill('#budget', '1500'); await page.dispatchEvent('#budget', 'input');
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'on a 360 wide phone the calculator does not scroll sideways');
-  ok((await cards(page, 'pkgs')).length === 3, 'and shows its three programmes');
+  same((await cards(page, 'pkgs')).map(c => num(c.total)), [I['coaching-1-month'].gbp['up-to-100k'], I['coaching-3-months'].gbp['up-to-100k']], 'and for £1,500 it shows both coaching programmes, with nothing added to either');
   await ctx.close();
 }
 
