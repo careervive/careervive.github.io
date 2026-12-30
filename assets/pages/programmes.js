@@ -16,15 +16,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- What can go in a programme ---------- */
   const LEVELS = { m: 'up-to-100k', d: '100k-plus' };
-  // "holds" names something that comes inside a thing at no extra price: every coaching programme holds the AI training.
+  // "holds" names something that comes inside a thing at no extra price: every coaching programme holds the AI training,
+  // four weeks of it with one month of coaching and twelve with three (Aneal, 30 December 2026). "held" is the line that says so.
   const ITEMS = {
     cv:      { slug: 'your-cv', app: true, n: 'Your CV, written on the Job Search OS' },
     cvdir:   { slug: 'cv-career-pack', app: true, n: 'Your CV and Career Pack, on the Job Search OS', s: 'Your CV, and your career options for the future job market.' },
     session: { slug: 'single-session', n: 'One hour with me, on what matters most to you', m: 'One hour with Aneal, on what matters most to you' },
     cvli:    { slug: 'cv-linkedin', n: 'Your CV and LinkedIn, written with me', m: 'Your CV and LinkedIn, written with Aneal' },
     deep:    { slug: 'deep-dive', n: 'The Deep Dive with me', m: 'The Deep Dive with Aneal', s: 'Your direction and your stories, drawn out in conversation.' },
-    m1:      { slug: 'coaching-1-month', holds: 'ai', n: 'Month one of coaching', m: 'Month one of coaching, with the four week AI training included', s: 'Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.' },
-    c3:      { slug: 'coaching-3-months', holds: 'ai', n: 'Three months of coaching', m: 'Three months of coaching, with the four week AI training included', s: 'Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
+    m1:      { slug: 'coaching-1-month', holds: 'ai', held: () => `The four week AI training is included, worth ${gbp(price('ai'))}.`, n: 'Month one of coaching', m: 'Month one of coaching, with the four week AI training included', s: 'Four weekly one-hour sessions with me: your direction, stories, CV, LinkedIn and search strategy.' },
+    c3:      { slug: 'coaching-3-months', holds: 'ai', held: () => 'The twelve week AI training is included.', n: 'Three months of coaching', m: 'Three months of coaching, with the twelve week AI training included', s: 'Month one: four weekly one-hour sessions with me on your direction, stories, CV, LinkedIn and search strategy. Months two and three: your search, cover letters, application questions and interview preparation.' },
     ai:      { slug: 'ai-training', n: 'AI training, four weeks', s: 'With online learning, tied to your own career and the level you’re going for.' }
   };
   const RUNGS = [
@@ -83,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   // A thing in a list, with what it holds. Beside others, what is sold in the app says until when its price holds; on its own, the card says it.
   const named = (p, k) => { const rise = p.items.length > 1 && ITEMS[k].app ? O.rise(ITEMS[k].slug) : '';
-    const held = ITEMS[k].holds ? `<small class="held">The four week AI training is included, worth ${gbp(price(ITEMS[k].holds))}.</small>` : '';
+    const held = ITEMS[k].held ? `<small class="held">${ITEMS[k].held()}</small>` : '';
     return `<span>${ITEMS[k].n}${ITEMS[k].s ? `<small>${ITEMS[k].s}</small>` : ''}${held}${rise ? `<small>${rise}</small>` : ''}</span>`; };
   // What is in a chosen programme, line by line. With one thing in it the price above is that thing's price, so the line does not say it again.
   const itemRows = p => p.items.map(k => `<li>${named(p, k)}${p.items.length > 1 ? `<b>${gbp(price(k))}</b>` : ''}</li>`).join('');

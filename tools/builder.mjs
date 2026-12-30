@@ -52,12 +52,14 @@ async function open(now, w = 1280, h = 900) {
   return { ctx, page, errors };
 }
 /* Every programme card in a list: its words, its total, its lines and its button. */
-const HELD = 'The four week AI training is included, worth ' + O.fmt(I['ai-training'].gbp) + '.';
+// One month of coaching holds four weeks of the AI training, with its worth; three months holds twelve, with none said.
+const HELD = ['The four week AI training is included, worth ' + O.fmt(I['ai-training'].gbp) + '.', 'The twelve week AI training is included.'];
+const holding = c => c.lines.some(l => l[0] === 'Month one of coaching') ? '1,0' : c.lines.some(l => l[0] === 'Three months of coaching') ? '0,1' : '0,0';
 const coached = c => c.lines.some(l => /of coaching$/.test(l[0]));
 const cards = (page, id) => page.evaluate(([i, HELD]) => [...document.querySelectorAll('#' + i + ' .pkg')].map(c => ({
   tag: (c.querySelector('.tag') || { textContent: '' }).textContent, title: c.querySelector('h3').textContent, total: c.querySelector('.price').textContent,
   lines: [...c.querySelectorAll('.items li')].map(li => [li.querySelector('span').firstChild.textContent, li.querySelector('b').textContent]),
-  small: [...c.querySelectorAll('p.small')].map(p => p.textContent), holds: c.textContent.split(HELD).length - 1, best: c.classList.contains('best'),
+  small: [...c.querySelectorAll('p.small')].map(p => p.textContent), holds: HELD.map(x => c.textContent.split(x).length - 1).join() + (c.textContent.split('AI training is included').length > 2 ? ' twice' : ''), best: c.classList.contains('best'),
   btn: (() => { const b = c.querySelector('.btn'); return [b.tagName, b.textContent, b.getAttribute('href') || '', b.classList.contains('ghost')]; })(),
 })), [id, HELD]);
 const level = async (page, v) => { await page.evaluate(x => document.querySelector('.chips[data-key="level"] .chip[data-v="' + x + '"]').click(), v); };
@@ -71,7 +73,7 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
     const want = [pack, I['cv-linkedin'].gbp, I['deep-dive'].gbp, I['coaching-1-month'].gbp[key], I['coaching-3-months'].gbp[key]];
     same(C.map(c => num(c.total)), want, 'the five ready-made programmes come to the price file\'s prices (' + name + ', ' + when + ')');
     ok(C.every(c => num(c.total) === c.lines.reduce((a, l) => a + num(l[1]), 0)), 'each comes to the sum of its lines (' + name + ', ' + when + ')');
-    same(C.map(c => c.holds), [0, 0, 0, 1, 1], 'both coaching programmes say the AI training is included and what it is worth, once, and no other does (' + name + ', ' + when + ')');
+    same(C.map(c => c.holds), ['0,0', '0,0', '0,0', '1,0', '0,1'], 'one month of coaching says the four week AI training is included and what it is worth, three months says the twelve week one, each once, and no other does (' + name + ', ' + when + ')');
     ok(C.every(c => /^£[\d,]+$/.test(c.total) && c.lines.every(l => /^£[\d,]+$/.test(l[1]))), 'every price is written as pounds (' + name + ', ' + when + ')');
     same(C[0].btn.slice(0, 3), ['A', I['cv-career-pack'].button, I['cv-career-pack'].url], 'the one sold in the app carries the app\'s own button (' + when + ')');
     same(C[0].small.filter(s => /^until /.test(s)), lower ? ['until 11 January, then ' + O.fmt(I['cv-career-pack'].gbp.regular)] : [], 'its date line shows only while the lower price is on (' + when + ')');
@@ -110,7 +112,7 @@ for (const [now, when, lower] of [[BEFORE, 'before the lower price ends', true],
       if (!rec.best || C.filter(c => c.best).length !== 1) bad.push(amount + ': the last programme, and only that one, is the recommended one');
       if (!added(rec) && !coached(rec)) bad.push(amount + ': the recommended programme has no AI training');
       if (!coached(rec) && num(rec.total) >= month) bad.push(amount + ': the recommended programme costs as much as a month of coaching and holds less');
-      for (const c of C) { if (coached(c) && added(c)) bad.push(amount + ': the AI training is charged for beside coaching that holds it'); if (c.holds !== (coached(c) ? 1 : 0)) bad.push(amount + ': ' + c.tag + ' says ' + c.holds + ' times that the AI training is included'); }
+      for (const c of C) { if (coached(c) && added(c)) bad.push(amount + ': the AI training is charged for beside coaching that holds it'); if (c.holds !== holding(c)) bad.push(amount + ': ' + c.tag + ' says ' + c.holds + ' of the AI training it holds, not ' + holding(c)); }
       last = first;
     }
     same(bad.slice(0, 5), [], 'every amount from £50 to £7,000 gives programmes that add up (' + (lv === 'm' ? 'up to £100k' : '£100k or more') + ')');
