@@ -502,6 +502,9 @@ count is the `ar-reads` element beside the date; a new article gets it by keepin
   weeks, unless they go for a 3month packagem then its 12 eeks"), as the CRM's emails already say. The site said four weeks
   for both. "Worth £1,000" is said of the four weeks alone, which is what that price buys on its own; there is no price for
   the twelve. `held` in `assets/pages/programmes.js` is each programme's line, and `tools/builder.mjs` checks both.
+- 30 December 2026: the Privacy Notice says that Grok drafts "the personal note, follow-up emails and replies", where it said
+  "the personal note and follow-up emails". Aneal approved it that day, because Grok is to draft his answer when someone writes
+  back to him. The app's own notice changes by the same words, and the CRM does it only once both are live.
 - 22 November 2026: the site moved from Kajabi to this repository. `privacy.html` and `terms.html` hold Aneal's own
   text from the Kajabi pages, word for word (the Privacy Notice last updated 22 November 2026, the Terms 26 July
   2026). On 24 December 2026 two old prices came out of the Terms, £300 for the hour and £39.99 for the CV Engine, and
