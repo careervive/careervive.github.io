@@ -498,6 +498,10 @@ count is the `ar-reads` element beside the date; a new article gets it by keepin
   came off `/programmes`; three months of coaching is the one he recommends; the training has its own card there, for
   anyone who wants it alone; and "Build my own" never charges for it beside coaching. `holds` in
   `assets/pages/programmes.js` says so, and `tools/builder.mjs` checks it.
+- 30 December 2026: the training is four weeks with one month of coaching and twelve weeks with three ("the AI training is 4
+  weeks, unless they go for a 3month packagem then its 12 eeks"), as the CRM's emails already say. The site said four weeks
+  for both. "Worth £1,000" is said of the four weeks alone, which is what that price buys on its own; there is no price for
+  the twelve. `held` in `assets/pages/programmes.js` is each programme's line, and `tools/builder.mjs` checks both.
 - 22 November 2026: the site moved from Kajabi to this repository. `privacy.html` and `terms.html` hold Aneal's own
   text from the Kajabi pages, word for word (the Privacy Notice last updated 22 November 2026, the Terms 26 July
   2026). On 24 December 2026 two old prices came out of the Terms, £300 for the hour and £39.99 for the CV Engine, and
